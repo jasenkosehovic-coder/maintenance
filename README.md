@@ -1,4 +1,4 @@
-# Airplane project
+# CamoMaintenance project
 
 ## Prerequisites
 
@@ -48,7 +48,7 @@ With Maven, by executing the spring-boot maven plugin's run task:
 
 The backend should be successfully started and available on:
 
-http://localhost:8080/airplane
+http://localhost:8080/camo
 
 ## Running the docker image for mysql database
 

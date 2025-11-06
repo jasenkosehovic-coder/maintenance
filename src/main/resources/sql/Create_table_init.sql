@@ -1,6 +1,8 @@
 -- CREATE DATABASE camo_maintenance;
 
 -- use camo_maintenance;
+ALTER USER 'jasa_amer'@'%' IDENTIFIED WITH mysql_native_password BY 'sokop123';
+FLUSH PRIVILEGES;
 
 CREATE TABLE companies (
     company_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,

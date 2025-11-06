@@ -1,13 +1,13 @@
-package com.itteam.aircraft.airplane;
+package com.itteam.camo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class AirplaneApplication {
+public class CamoMaintenance {
 
 	public static void main(String[] args) {
-		SpringApplication.run(AirplaneApplication.class, args);
+		SpringApplication.run(CamoMaintenance.class, args);
 	}
 
 }

@@ -13,8 +13,8 @@
 		<relativePath/>
 	</parent>
 
-	<groupId>com.itteam.aircraft</groupId>
-	<artifactId>airplane</artifactId>
+	<groupId>com.itteam.camo</groupId>
+	<artifactId>CamoMaintenance</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>airplane</name>
 

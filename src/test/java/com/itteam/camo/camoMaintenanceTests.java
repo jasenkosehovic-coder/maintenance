@@ -1,10 +1,10 @@
-package com.itteam.aircraft.airplane;
+package com.itteam.camo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class AirplaneApplicationTests {
+class camoMaintenanceTests {
 
 	@Test
 	void contextLoads() {

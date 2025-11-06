@@ -1,6 +1,6 @@
-package com.itteam.aircraft.airplane.repositories;
+package com.itteam.camo.repositories;
 
-import com.itteam.aircraft.airplane.entites.Users;
+import com.itteam.camo.entites.Users;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

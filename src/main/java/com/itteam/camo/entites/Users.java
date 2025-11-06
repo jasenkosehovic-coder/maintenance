@@ -1,4 +1,4 @@
-package com.itteam.aircraft.airplane.entites;// default package
+package com.itteam.camo.entites;// default package
 // Generated 12 Sept 2025, 11:51:06 by Hibernate Tools 5.4.11.Final
 
 import jakarta.persistence.*;
