@@ -108,3 +108,17 @@ CREATE TABLE `user_aircrafts` (
   CONSTRAINT `fk_user_aircrafts_aircraft` FOREIGN KEY (`aircraft_id`) REFERENCES `aircraft` (`aircraft_id`),
   CONSTRAINT `fk_user_aircrafts_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE user_message (
+    code VARCHAR(50) NOT NULL,
+    description VARCHAR(250),
+    message VARCHAR(350),
+    date_from DATE,
+    date_to DATE NULL,
+    type_message VARCHAR(10),
+    `sys_created_by` varchar(255),
+  	`sys_created_date` timestamp DEFAULT CURRENT_TIMESTAMP,
+  	`sys_modified_by` varchar(255),
+  	`sys_modified_date` timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

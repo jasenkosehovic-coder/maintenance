@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background-color: #F5F5F5;
+        }
+        .header {
+          background-color: #E9E9E9;
+          padding: 10px;
+          text-align: center;
+        }
+        .content {
+          padding: 20px;
+        }
+        .footer {
+          background-color: #E9E9E9;
+          padding: 10px;
+          text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+Poštovani/poštovana,
+<br/>
+<br/>
+<span th:text="${emailContent}">No Content </span><a th:if="${linkUrl != ''}" th:href="${linkUrl}">poveznici.</a>
+<span th:text=" ${deadLineText}"></span>
+<br/>
+<br/>
+<span>Ova poruka je proslijeđena automatski, molimo Vas da ne odgovarate na ovu poruku!</span>
+<br/>
+<br/>
+<br/>
+S poštovanjem,
+<br/>
+<h2>IT Team Sarajevo</h2>
+<br/>
+<h4>Adresa e-poste: informatika@it-sarajevo.ba</h4>
+<h4>Besplatni telefon: 0000 0000</h4>
+<img src="cid:footerImage" alt="Footer Image"/>
+</body>
+</html>
