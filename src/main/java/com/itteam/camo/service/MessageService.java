@@ -70,7 +70,7 @@ public class MessageService {
         return result;
     }
 
-    public List<String> getMsgListBySifPoruke(String code) {
+    public List<String> getMessageListByCode(String code) {
         UserMessage k = userMessageRepository.findByCode(code);
 
         if (k == null || k.getMessage() == null) {

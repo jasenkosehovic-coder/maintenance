@@ -28,7 +28,7 @@ public class PdfHelper {
             throw new BadRequestException(MessageUtil.getMessage(ConstMsgId.VALID_PDF_FILE));
         }
         if (!PdfHelper.hasPdfFormat(file)) {
-            throw new BadRequestException(MessageUtil.getMessage(ConstMsgId.VALID_PDF_FORMAT));
+            throw new BadRequestException(MessageUtil.getMessage(ConstMsgId.VALID_PDF_FILE));
         }
         if (file.getSize() <= 1000) {
             throw new BadRequestException(MessageUtil.getMessage(ConstMsgId.FILE_SIZE_ERROR_SMALL));

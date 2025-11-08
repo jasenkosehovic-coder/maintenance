@@ -8,7 +8,8 @@ public class Const {
 
     public static final String[] TYPE_EXCEL =
             {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel"};
-    public static final String SHEET = "Skriveni";
+    public static final String FE = "FE";
+    public static final String BE = "BE";
     public static final String DATE_FORMAT = "dd.MM.yyyy";
     public static final String DATE_FORMAT_2 = "dd.MM.yyyy.";
     public static final String DATE_FORMAT_3 = "dd.MM.";

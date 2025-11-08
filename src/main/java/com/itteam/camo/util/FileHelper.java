@@ -56,7 +56,7 @@ public class FileHelper {
                 Files.createDirectories(directory);
             } catch (Exception e) {
                 LOG.error("FileHelper::createDirectoryIfNotExists", e);
-                throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.BAD_DIRECTORY_CREATION));
+                throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.BAD_FILE_SAVING));
             }
         }
     }
@@ -65,7 +65,7 @@ public class FileHelper {
         Path directory = Paths.get(directoryPath);
         if (!Files.exists(directory)) {
             LOG.error("FileHelper::checkDirectoryIfExists:DirectoryNotFound {} ", directoryPath);
-            throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.DIRECTORY_NOT_FOUND));
+            throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.DIRECTORY_IS_NULL));
         }
     }
 
@@ -73,7 +73,7 @@ public class FileHelper {
         File rootDir = new File(dirPath);
         if (!rootDir.isDirectory()) {
             LOG.error("FileHelper::countFiles:DirectoryNotFound {}", dirPath);
-            throw new NoContentFoundException(MessageUtil.getMessage(ConstMsgId.DIRECTORY_NOT_FOUND));
+            throw new NoContentFoundException(MessageUtil.getMessage(ConstMsgId.DIRECTORY_IS_NULL));
         }
         File[] files = rootDir.listFiles();
 
@@ -194,7 +194,7 @@ public class FileHelper {
             throw new BadRequestException(error);
         }
         if (!FileHelper.hasFormat(file, type)) {
-            String error = type == FileTypeEnum.ZIP ? MessageUtil.getMessage(ConstMsgId.VALID_ZIP_FORMAT) : MessageUtil.getMessage(ConstMsgId.VALID_XML_FORMAT);
+            String error = type == FileTypeEnum.ZIP ? MessageUtil.getMessage(ConstMsgId.VALID_ZIP_FILE) : MessageUtil.getMessage(ConstMsgId.VALID_XML_FILE);
             throw new BadRequestException(error);
         }
         if (file.getSize() <= 1000) {

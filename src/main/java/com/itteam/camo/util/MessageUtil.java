@@ -18,7 +18,7 @@ public class MessageUtil {
     }
 
     public static List<String> getMsgListBySifPoruke(String sifPoruke) {
-        return messageService.getMsgListBySifPoruke(sifPoruke);
+        return messageService.getMessageListByCode(sifPoruke);
     }
 
     public static String getMessage(String sifPoruke) {

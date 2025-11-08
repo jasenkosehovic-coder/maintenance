@@ -6,10 +6,7 @@ import com.itteam.camo.constants.FileTypeEnum;
 import com.itteam.camo.exception.BadRequestException;
 import com.itteam.camo.exception.FileUploadException;
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.math3.dfp.DfpField;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -25,8 +22,6 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -53,7 +48,7 @@ public class ExcelHelper {
 
     public static void validateExcelFile(MultipartFile file) {
         if (file.isEmpty()) {
-            throw new BadRequestException(MessageUtil.getMessage(ConstMsgId.SELECT_EXCEL_FILE));
+            throw new BadRequestException(MessageUtil.getMessage(ConstMsgId.VALID_EXCEL_FORMAT));
         }
 
         if (!ExcelHelper.isExcelFileExtension(file)) {
@@ -184,13 +179,13 @@ public class ExcelHelper {
         return ret;
     }
 
-    public static Iterator<Row> checkExcelType(InputStream excelIs) {
+    public static Iterator<Row> getRowsBySheet(InputStream excelIs, String sheetName) {
         Iterator<Row> rowIterator;
         Workbook workbook = checkWorkbookType(excelIs);
-        Sheet sheet = workbook.getSheet(Const.SHEET);
+        Sheet sheet = workbook.getSheet(sheetName);
         if (sheet == null) {
             LOG.error("DocumentService::processExcel:SkriveniSheetNotFound {} {}", Const.TIMESTAMP, System.currentTimeMillis());
-            throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.EXCEL_DATA_ERROR), MessageUtil.getMsgListBySifPoruke(ConstMsgId.GRESKE_PRI_UVOZU_EXCELA));
+            throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.EXCEL_DATA_ERROR), MessageUtil.getMsgListBySifPoruke(ConstMsgId.EXCEL_DATA_ERROR));
         }
         rowIterator = sheet.iterator();
         // Skip the header row
@@ -212,7 +207,7 @@ public class ExcelHelper {
             } catch (Exception ex) {
                 LOG.debug("Unable to determine the Excel file format.", ex);
                 LOG.error("DocumentService::processExcel:ExcelFormatNotValid {} {}", Const.TIMESTAMP, System.currentTimeMillis());
-                throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.VALID_EXCEL_FORMAT), MessageUtil.getMsgListBySifPoruke(ConstMsgId.GRESKE_PRI_UVOZU_EXCELA));
+                throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.VALID_EXCEL_FORMAT), MessageUtil.getMsgListBySifPoruke(ConstMsgId.EXCEL_DATA_ERROR));
             }
         }
         return workbook;
