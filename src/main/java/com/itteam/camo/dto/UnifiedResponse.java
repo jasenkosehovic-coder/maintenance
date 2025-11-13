@@ -1,4 +1,4 @@
-package com.itteam.camo.domain;
+package com.itteam.camo.dto;
 
 import lombok.Builder;
 import lombok.Data;

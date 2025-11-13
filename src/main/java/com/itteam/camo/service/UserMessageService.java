@@ -4,7 +4,7 @@ import com.itteam.camo.constants.Const;
 import com.itteam.camo.constants.ConstMsgId;
 import com.itteam.camo.entites.UserMessage;
 import com.itteam.camo.exception.NoContentFoundException;
-import com.itteam.camo.model.UserMessageDTO;
+import com.itteam.camo.dto.UserMessageDTO;
 import com.itteam.camo.repositories.UserMessageRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,13 +15,13 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class MessageService {
+public class UserMessageService {
 
-    private static final Logger LOG = LoggerFactory.getLogger(MessageService.class);
+    private static final Logger LOG = LoggerFactory.getLogger(UserMessageService.class);
     private final UserMessageRepository userMessageRepository;
     private final UserContextService userContextService;
 
-    public MessageService(UserMessageRepository userMessageRepository,
+    public UserMessageService(UserMessageRepository userMessageRepository,
                           UserContextService userContextService) {
         this.userMessageRepository = userMessageRepository;
         this.userContextService = userContextService;

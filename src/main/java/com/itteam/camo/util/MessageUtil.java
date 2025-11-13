@@ -1,7 +1,7 @@
 package com.itteam.camo.util;
 
-import com.itteam.camo.model.UserMessageDTO;
-import com.itteam.camo.service.MessageService;
+import com.itteam.camo.dto.UserMessageDTO;
+import com.itteam.camo.service.UserMessageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,26 +10,26 @@ import java.util.List;
 @Service
 public class MessageUtil {
 
-    private static MessageService messageService;
+    private static UserMessageService userMessageService;
 
     @Autowired
-    MessageUtil(MessageService messageServiceUtil) {
-        MessageUtil.messageService = messageServiceUtil;
+    MessageUtil(UserMessageService userMessageServiceUtil) {
+        MessageUtil.userMessageService = userMessageServiceUtil;
     }
 
     public static List<String> getMsgListBySifPoruke(String sifPoruke) {
-        return messageService.getMessageListByCode(sifPoruke);
+        return userMessageService.getMessageListByCode(sifPoruke);
     }
 
     public static String getMessage(String sifPoruke) {
-        return messageService.getMessage(sifPoruke);
+        return userMessageService.getMessage(sifPoruke);
     }
 
     public static String toStringUtil() {
-        return messageService.toString();
+        return userMessageService.toString();
     }
 
     public static List<UserMessageDTO> getMessagesByType(String type) {
-        return messageService.getMessagesByType(type);
+        return userMessageService.getMessagesByType(type);
     }
 }

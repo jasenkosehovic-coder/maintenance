@@ -1,11 +1,12 @@
 package com.itteam.camo.exception;
 
-import com.itteam.camo.domain.ResponseFactory;
-import com.itteam.camo.domain.UnifiedResponse;
+import com.itteam.camo.dto.ResponseFactory;
+import com.itteam.camo.dto.UnifiedResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
@@ -46,7 +47,7 @@ public class ErrorHandler {
     @ExceptionHandler(UnauthorizedException.class)
     public ResponseEntity<UnifiedResponse<ErrorResponse>> unauthorizedExceptionHandler(UnauthorizedException ex) {
         HttpStatus status = HttpStatus.UNAUTHORIZED;
-        log.error("UnauthorizedException: {}", ex.getMessage(), ex);
+        log.warn("UnauthorizedException: {}", ex.getMessage());
         return ResponseFactory.getResponse(ErrorResponse.builder()
                 .timeStamp(LocalDateTime.now())
                 .status(status.value())
@@ -54,6 +55,45 @@ public class ErrorHandler {
                 .trace(ex.getClass().getTypeName())
                 .messages(Collections.singletonList(ex.getLocalizedMessage()))
                 .exception(ex.getMessage()).build(), status);
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<UnifiedResponse<ErrorResponse>> badCredentialsExceptionHandler(BadCredentialsException ex) {
+        HttpStatus status = HttpStatus.NOT_FOUND;
+        log.warn("BadCredentialsException: {}", ex.getMessage());
+        return ResponseFactory.getResponse(ErrorResponse.builder()
+            .timeStamp(LocalDateTime.now())
+            .status(status.value())
+            .error(status.getReasonPhrase())
+            .trace(ex.getClass().getTypeName())
+            .messages(Collections.singletonList(ex.getLocalizedMessage()))
+            .exception(ex.getMessage()).build(), status);
+    }
+
+    @ExceptionHandler(AuthorizationFailedException.class)
+    public ResponseEntity<UnifiedResponse<ErrorResponse>> authorizationExceptionHandler(AuthorizationFailedException ex) {
+        HttpStatus status = HttpStatus.UNAUTHORIZED;
+        log.warn("AuthorizationFailedException: {}", ex.getMessage());
+        return ResponseFactory.getResponse(ErrorResponse.builder()
+            .timeStamp(LocalDateTime.now())
+            .status(status.value())
+            .error(status.getReasonPhrase())
+            .trace(ex.getClass().getTypeName())
+            .messages(Collections.singletonList(ex.getLocalizedMessage()))
+            .exception(ex.getMessage()).build(), status);
+    }
+
+    @ExceptionHandler(AuthenticationFailedException.class)
+    public ResponseEntity<UnifiedResponse<ErrorResponse>> authenticationExceptionHandler(AuthenticationFailedException ex) {
+        HttpStatus status = HttpStatus.NOT_FOUND;
+        log.warn("AuthenticationFailedException: {}", ex.getMessage());
+        return ResponseFactory.getResponse(ErrorResponse.builder()
+            .timeStamp(LocalDateTime.now())
+            .status(status.value())
+            .error(status.getReasonPhrase())
+            .trace(ex.getClass().getTypeName())
+            .messages(Collections.singletonList(ex.getLocalizedMessage()))
+            .exception(ex.getMessage()).build(), status);
     }
 
     @ExceptionHandler(ReportExportException.class)

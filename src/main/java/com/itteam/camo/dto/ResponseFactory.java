@@ -1,4 +1,4 @@
-package com.itteam.camo.domain;
+package com.itteam.camo.dto;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

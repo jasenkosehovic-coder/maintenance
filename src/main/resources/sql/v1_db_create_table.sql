@@ -1,5 +1,7 @@
 CREATE DATABASE `camo_maintenance` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
--- camo_maintenance.companies definition
+-- use camo_maintenance;
+ALTER USER 'jasa_amer'@'%' IDENTIFIED WITH mysql_native_password BY 'sokop123';
+FLUSH PRIVILEGES;
 
 CREATE TABLE `companies` (
   `company_id` int NOT NULL AUTO_INCREMENT,
@@ -29,9 +31,11 @@ CREATE TABLE `users` (
   `sys_created_date` datetime(6) DEFAULT NULL,
   `sys_modified_by` varchar(255) DEFAULT NULL,
   `sys_modified_date` datetime(6) DEFAULT NULL,
-  `active` varchar(100) NOT NULL DEFAULT '1',
+  `active` int NOT NULL DEFAULT 1,
   `last_login` datetime(6) DEFAULT NULL,
+  `refresh_Token` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`user_id`),
+  UNIQUE KEY `users_UN` (`user_name`),
   KEY `fk_users_company` (`company_id`),
   CONSTRAINT `fk_users_company` FOREIGN KEY (`company_id`) REFERENCES `companies` (`company_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

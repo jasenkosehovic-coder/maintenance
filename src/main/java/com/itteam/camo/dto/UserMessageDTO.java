@@ -1,4 +1,4 @@
-package com.itteam.camo.model;
+package com.itteam.camo.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
