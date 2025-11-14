@@ -38,7 +38,7 @@ public class SecurityConfig {
                 "/swagger-resources/**",
                 "/webjars/**"
             ).permitAll()
-            .requestMatchers("/api/**").permitAll()
+            .requestMatchers("/api/**").permitAll()//TODO this is just for developing
             .anyRequest().authenticated()
         )
         .addFilterBefore(jwtAuthFilter,

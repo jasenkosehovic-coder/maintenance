@@ -80,6 +80,6 @@ public class AppInfoController {
         .subject("Test CAMO mail")
         .recipient(new String[]{"jasenko.sehovic@gmail.com"})
         .sendFrom("jasenko@email.com").build();
-    mailService.sendMail(notificationEmail);
+    //mailService.sendMail(notificationEmail);//TODO this is for testing only sending email
   }
 }

@@ -1,7 +1,5 @@
 package com.itteam.camo.security;
 
-import com.itteam.camo.security.CustomUserDetailsService;
-import com.itteam.camo.security.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
