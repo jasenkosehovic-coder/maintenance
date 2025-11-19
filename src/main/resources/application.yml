@@ -1,0 +1,63 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /camo
+  ssl:
+    enabled: false
+    key-store: classpath:ssl/keystore-local.p12
+    key-store-password: rgfi123
+    key-store-type: PKCS12
+    key-alias: camo-local
+  tomcat:
+    uri-encoding: UTF-8
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  application:
+    name: camo
+  h2:
+    console:
+      enabled: false
+  datasource:
+    url: jdbc:mysql://localhost:3306/camo_maintenance?useSSL=false&serverTimezone=UTC
+    username: jasa_amer
+    password: sokop123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: 284dfaa9047fee
+    password: 38d74f71a021ad
+logging:
+  pattern:
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS z} %5p ${PID:- } --- [%t] %-40.40logger{39} : %m%n%wEx'
+  level:
+    com.itteam: DEBUG
+    org.springframework: INFO
+    org.springframework.security: INFO
+    org.hibernate: INFO
+    java.net.URL: INFO
+    sun.net.www.protocol.http: INFO
+    org.apache.commons.httpclient: INFO
+jwt:
+  secret: this_is_a_very_secure_secret_key_1234567890987654321
+  expirationMs: 60000
+  refreshTokenMs: 86400000
+  header: AUTHORIZATION
+  required-ssl: false
+cors-configuration:
+  allowedOrigins: "*"
+  allowedHeaders: "*"
+  allowedMethods: "*"
+  exposedHeaders: "*"
+  allowCredentials: false
+app:
+  frontend:
+    baseUrl: "https://localhost:8080"

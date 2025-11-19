@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fontFamilies>
+    <fontFamily name="DejaVuSans">
+        <normal><![CDATA[fonts/DejaVu/DejaVuSans.ttf]]></normal>
+        <bold><![CDATA[fonts/DejaVu/DejaVuSans-Bold.ttf]]></bold>
+        <italic><![CDATA[fonts/DejaVu/DejaVuSans-Oblique.ttf]]></italic>
+        <bolditalic><![CDATA[fonts/DejaVu/DejaVuSans-BoldOblique.ttf]]></bolditalic>
+        <pdfEmbedded><![CDATA[true]]></pdfEmbedded>
+        <exportFonts/>
+    </fontFamily>
+</fontFamilies>
