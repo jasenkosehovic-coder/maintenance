@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { AuthGuard } from './auth/auth.guard';
+import { AdminGuard } from './auth/admin.guard';
 
 export const routes: Routes = [
   {
@@ -19,7 +21,7 @@ export const routes: Routes = [
       },
       {
         path: 'theme',
-        loadChildren: () => import('./views/theme/routes').then((m) => m.routes)
+        loadChildren: () => import('./views/theme/routes').then((m) => m.routes),
       },
       {
         path: 'base',
@@ -51,37 +53,46 @@ export const routes: Routes = [
       },
       {
         path: 'pages',
-        loadChildren: () => import('./views/pages/routes').then((m) => m.routes)
+        loadChildren: () => import('./pages/routes').then((m) => m.routes)
       }
     ]
   },
   {
     path: '404',
-    loadComponent: () => import('./views/pages/page404/page404.component').then(m => m.Page404Component),
+    loadComponent: () => import('./pages/page404/page404.component').then(m => m.Page404Component),
     data: {
       title: 'Page 404'
     }
   },
-  {
-    path: '500',
-    loadComponent: () => import('./views/pages/page500/page500.component').then(m => m.Page500Component),
+    {
+    path: '403',
+    loadComponent: () => import('./pages/page403/page403.component').then(m => m.Page403Component),
     data: {
-      title: 'Page 500'
+      title: 'Page 403'
     }
   },
   {
+    path: '500',
+    loadComponent: () => import('./pages/page500/page500.component').then(m => m.Page500Component),
+    data: {
+      title: 'Page 500'
+    },
+    canActivate: [AdminGuard]
+  },
+  {
     path: 'login',
-    loadComponent: () => import('./views/pages/login/login.component').then(m => m.LoginComponent),
+    loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent),
     data: {
       title: 'Login Page'
     }
   },
   {
     path: 'register',
-    loadComponent: () => import('./views/pages/register/register.component').then(m => m.RegisterComponent),
+    loadComponent: () => import('./pages/register/register.component').then(m => m.RegisterComponent),
     data: {
       title: 'Register Page'
-    }
+    },
+    canActivate: [AuthGuard, AdminGuard]
   },
   { path: '**', redirectTo: 'dashboard' }
 ];

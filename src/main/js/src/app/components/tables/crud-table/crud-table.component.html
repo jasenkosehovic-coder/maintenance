@@ -1,0 +1,330 @@
+<!-- WRAPPER sa horizontalnim scrollom -->
+<div class="crud-table-container">
+  <div class="crud-table-scroll">
+    <table cTable hover>
+      <thead>
+        <!-- Header row (select all + actions + kolone) -->
+        <tr>
+          <!-- master checkbox -->
+          <th class="col-checkbox">
+            <input type="checkbox" class="form-check-input" [checked]="isAllSelected" (change)="toggleAll($event)" />
+          </th>
+
+          <!-- actions column -->
+          <th *ngIf="showActionsColumn" style="white-space: nowrap;">
+            Actions
+          </th>
+
+          <th *ngFor="let h of headers" (click)="onHeaderClick(h)" class="col-header">
+            <span class="header-text">
+              {{ h }}
+              <span *ngIf="sortedColumn === h">
+                <ng-container [ngSwitch]="sortDirection">
+                  <span *ngSwitchCase="'asc'">▲</span>
+                  <span *ngSwitchCase="'desc'">▼</span>
+                </ng-container>
+              </span>
+            </span>
+          </th>
+        </tr>
+
+        <!-- Filter row -->
+        <tr>
+          <!-- prazna ćelija za checkboxes -->
+          <th class="col-checkbox">
+            <div class="d-flex justify-content-end align-items-center">
+              <!-- Clear all filters -->
+              <button cButton type="button" class="btn btn-sm btn-outline-secondary" variant="outline"
+                (click)="clearAllFilters()" title="Clear all filters">
+                <svg cIcon name="cilFilterX" size="sm" title="clear all filters"></svg>
+              </button>
+              <!-- Delete checked item -->
+              <button cButton class="btn btn-sm btn-outline-danger me-1" color="danger" variant="outline"
+                (click)="openDeleteMultiple()" title="Delete All" *ngIf="hasSelected && actions.delete">
+                <svg cIcon name="cilTrash" size="sm" title="delete all item from crud table"></svg>
+              </button>
+            </div>
+          </th>
+          <!-- add + delete  -->
+          <th class="col-actions" *ngIf="showActionsColumn">
+            <div class="d-flex justify-content-end align-items-center">
+              <!-- Add item -->
+              <button cButton *ngIf="actions.add" class="btn btn-sm btn-outline-primary me-1" variant="outline"
+                (click)="onAddClick()" title="Add">
+                <svg cIcon name="cilLibraryAdd" size="sm" title="add item into crud table"></svg>
+              </button>
+            </div>
+          </th>
+
+          <th *ngFor="let h of headers" class="col-filter">
+            <ng-container *ngIf="isFilterable(h)">
+              <ng-container [ngSwitch]="getFieldType(h)">
+                <!-- TEXT / EMAIL filter -->
+                <input *ngSwitchCase="'text'" type="text" class="form-control form-control-sm" [(ngModel)]="filters[h]"
+                  (ngModelChange)="onFilterChange()" [placeholder]="'Filter ' + h" />
+                <input *ngSwitchCase="'email'" type="text" class="form-control form-control-sm" [(ngModel)]="filters[h]"
+                  (ngModelChange)="onFilterChange()" [placeholder]="'Filter ' + h" />
+
+                <!-- NUMBER filter -->
+                <input *ngSwitchCase="'number'" type="number" class="form-control form-control-sm"
+                  [(ngModel)]="filters[h]" (ngModelChange)="onFilterChange()" [placeholder]="'='" />
+
+                <!-- BOOLEAN filter: All / Yes / No -->
+                <select *ngSwitchCase="'boolean'" class="form-select form-select-sm" [ngModel]="filters[h] || 'all'"
+                  (ngModelChange)="onBooleanFilterChange(h, $event)">
+                  <option value="all">All</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+
+                <!-- SELECT filter -->
+                <select *ngSwitchCase="'select'" class="form-select form-select-sm" [(ngModel)]="filters[h]"
+                  (ngModelChange)="onFilterChange()">
+                  <option [ngValue]="''">All</option>
+                  <option *ngFor="let opt of getFieldOptions(h)" [ngValue]="opt.value">
+                    {{ opt.label }}
+                  </option>
+                </select>
+
+                <!-- DATE filter (tvoja verzija od–do) -->
+                <div *ngSwitchCase="'date'" class="d-flex flex-column gap-1">
+                  <!-- HIDDEN FROM INPUT -->
+                  <input #fromPicker class="date-filter-hidden-input" type="date"
+                    [ngModel]="getDateFilter(h).from || ''" (ngModelChange)="onDateFilterChange(h, $event, 'from')" />
+
+                  <!-- HIDDEN TO INPUT -->
+                  <input #toPicker class="date-filter-hidden-input" type="date" [ngModel]="getDateFilter(h).to || ''"
+                    (ngModelChange)="onDateFilterChange(h, $event, 'to')" />
+
+                  <!-- FROM/TO ikonice + kratki tekst -->
+                  <div class="d-flex align-items-center">
+                    <button type="button" class="btn btn-sm btn-outline-secondary p-1" cTooltip="From date"
+                      [ngClass]="{ 'date-active': getDateFilter(h).from }" cTooltipPlacement="top"
+                      (click)="openDatePicker(fromPicker)">
+                      <svg cIcon name="cilCalendar" size="sm"></svg>
+                    </button>
+                    <span class="mx-1"> - </span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary p-1" cTooltip="To date"
+                      [ngClass]="{ 'date-active': getDateFilter(h).to }" cTooltipPlacement="top"
+                      (click)="openDatePicker(toPicker)">
+                      <svg cIcon name="cilCalendar" size="sm"></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- default: običan text filter -->
+                <input *ngSwitchDefault type="text" class="form-control form-control-sm" [(ngModel)]="filters[h]"
+                  (ngModelChange)="onFilterChange()" [placeholder]="'Filter ' + h" />
+              </ng-container>
+            </ng-container>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let row of pagedData; trackBy: trackByRowIndex">
+          <!-- row checkbox -->
+          <td class="col-checkbox">
+            <input type="checkbox" class="form-check-input" [checked]="isSelected(row)"
+              (change)="toggleRow(row, $event)" />
+          </td>
+
+          <!-- akcije -->
+          <td class="col-actions" *ngIf="showActionsColumn">
+            <button type="button" *ngIf="actions.edit" class="btn btn-sm btn-outline-primary me-1"
+              (click)="onEditClick(row)">
+              <svg cIcon name="cilPen" size="sm" title="edit item from table"></svg>
+            </button>
+            <button type="button" *ngIf="actions.delete" class="btn btn-sm btn-outline-danger"
+              (click)="openDeleteSingle(row)">
+              <svg cIcon name="cilTrash" size="sm" title="delete item from table"></svg>
+            </button>
+          </td>
+
+          <!-- data columns -->
+          <td *ngFor="let h of headers" [ngClass]="getColClass(h)">
+            <ng-container [ngSwitch]="getFieldType(h)">
+              <!-- boolean kao checkbox -->
+              <input *ngSwitchCase="'boolean'" type="checkbox" class="form-check-input" [checked]="!!row[h]" disabled />
+
+              <!-- ostali tipovi – truncirani tekst -->
+              <span *ngSwitchDefault class="cell-text" [title]="row[h]">
+                {{ row[h] }}
+              </span>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Rows per page + Pagination footer -->
+<div class="d-flex justify-content-between align-items-center">
+  <!-- Rows per page -->
+  <div class="d-flex align-items-center">
+    <select class="form-select form-select-sm me-2" style="width: auto;" [ngModel]="pageSize"
+      (ngModelChange)="onPageSizeChange($event)">
+      <option *ngFor="let size of pageSizeOptions" [value]="size">
+        {{ size }}
+      </option>
+    </select>
+    <!-- Export filtered data -->
+    <button cButton type="button" *ngIf="actions.export" class="btn btn-sm btn-outline-primary me-1 ng-star-inserted"
+      variant="outline" (click)="exportFilteredToCsv()" title="Export filtered to CSV">
+      <svg cIcon name="cilSpreadsheet" size="sm" title="export filtered data"></svg>
+    </button>
+    <button cButton type="button" *ngIf="actions.export" class="btn btn-sm btn-outline-primary me-1 ng-star-inserted" variant="outline"
+      (click)="exportPdf()" title="Export filtered to PDF">
+      <svg cIcon name="cilDescription" size="sm" title="export pdf"></svg>
+    </button>
+  </div>
+
+  <!-- Pagination -->
+  <nav *ngIf="totalPages > 1" aria-label="Table pagination">
+    <ul class="pagination justify-content-end mb-0">
+      <!-- PREV -->
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" type="button" (click)="prevPage()">‹</button>
+      </li>
+      <!-- FIRST always -->
+      <li class="page-item" [class.active]="currentPage === 1">
+        <button class="page-link" type="button" (click)="goToPage(1)">1</button>
+      </li>
+      <!-- LEFT DOTS -->
+      <li class="page-item disabled" *ngIf="hasLeftDots()">
+        <span class="page-link">…</span>
+      </li>
+      <!-- MIDDLE PAGES -->
+      <li class="page-item" *ngFor="let p of paginationPages.slice(1, paginationPages.length - 1)"
+        [class.active]="currentPage === p">
+        <button class="page-link" type="button" (click)="goToPage(p)">
+          {{ p }}
+        </button>
+      </li>
+      <!-- RIGHT DOTS -->
+      <li class="page-item disabled" *ngIf="hasRightDots()">
+        <span class="page-link">…</span>
+      </li>
+      <!-- LAST always -->
+      <li class="page-item" [class.active]="currentPage === totalPages && totalPages > 1">
+        <button class="page-link" type="button" (click)="goToPage(totalPages)">
+          {{ totalPages }}
+        </button>
+      </li>
+      <!-- NEXT -->
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link" type="button" (click)="nextPage()">›</button>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<c-modal [visible]="deleteModalVisible" (visibleChange)="onModalVisibleChange($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirm Deletion</h5>
+    <button (click)="deleteModalVisible = false" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    <p>
+      Are you sure you want to delete
+      <strong *ngIf="deleteMode === 'single' && itemToDelete">
+        item with id: {{ itemToDelete[idField] }} ?
+      </strong>
+      <strong *ngIf="deleteMode === 'multiple'">
+        {{ selectedSet.size }} selected items?
+      </strong>
+    </p>
+  </c-modal-body>
+
+  <c-modal-footer>
+    <button cButton color="secondary" (click)="deleteModalVisible = false">
+      Cancel
+    </button>
+
+    <button cButton color="danger" (click)="confirmDelete()">
+      Delete
+    </button>
+  </c-modal-footer>
+
+</c-modal>
+
+
+<!-- EDIT / ADD MODAL -->
+<c-modal [visible]="editModalVisible" (visibleChange)="onEditModalVisibleChange($event)">
+  <c-modal-header>
+    <h5 cModalTitle>
+      {{ editMode === 'add' ? 'Add item' : 'Edit item' }}
+    </h5>
+    <button cButtonClose (click)="onEditModalVisibleChange(false)"></button>
+  </c-modal-header>
+
+  <c-modal-body>
+    <form #crudForm="ngForm" (ngSubmit)="onSaveEdit(crudForm)">
+      <div *ngFor="let f of fields" class="mb-3" [hidden]="f.visible === false">
+        <label class="form-label">
+          {{ f.label }}
+          <span *ngIf="f.required" class="text-danger">*</span>
+        </label>
+
+        <!-- text / number / email / date -->
+        <input *ngIf="f.type === 'text' || f.type === 'number' || f.type === 'email' || f.type === 'date'"
+          #crudFieldInput #fieldModel="ngModel" class="form-control"
+          [ngClass]="{'is-invalid': isFieldInvalid(crudForm, f)}" [attr.type]="
+    f.type === 'text'
+      ? 'text'
+      : (f.type === 'number'
+          ? 'number'
+          : (f.type === 'email'
+              ? 'email'
+              : 'date'))" [name]="f.key" [(ngModel)]="editModel[f.key]" [required]="!!f.required"
+          [readonly]="editMode === 'edit' && !!f.readOnly" [placeholder]="f.placeholder" [attr.min]="getMinAttr(f)"
+          [attr.max]="getMaxAttr(f)" [attr.pattern]="f.pattern || null" (ngModelChange)="onFieldChange(f, fieldModel)"
+          [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''" cTooltipPlacement="top"
+          cTooltipTrigger="hover" />
+
+
+        <!-- boolean -->
+        <div *ngIf="f.type === 'boolean'" class="form-check">
+          <input #crudFieldInput class="form-check-input" type="checkbox" [name]="f.key"
+            [(ngModel)]="editModel[f.key]" />
+          <label class="form-check-label">
+            {{ f.label }}
+          </label>
+        </div>
+
+        <!-- select -->
+        <select *ngIf="f.type === 'select'" #crudFieldInput class="form-select"
+          [ngClass]="{'is-invalid': isFieldInvalid(crudForm, f)}" [name]="f.key" [(ngModel)]="editModel[f.key]"
+          [required]="!!f.required" [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''"
+          cTooltipPlacement="top" cTooltipTrigger="hover">
+          <option [ngValue]="null">-- select --</option>
+          <option *ngFor="let opt of f.options || []" [ngValue]="opt.value">
+            {{ opt.label }}
+          </option>
+        </select>
+
+        <!-- error ispod polja -->
+        <div *ngIf="isFieldInvalid(crudForm, f)" class="invalid-feedback d-block">
+          {{ getFieldErrorMessage(crudForm, f) }}
+        </div>
+      </div>
+
+      <button type="submit" class="d-none"></button>
+    </form>
+  </c-modal-body>
+
+  <c-modal-footer>
+    <button cButton color="secondary" variant="outline" type="button" (click)="onEditModalVisibleChange(false)"
+      [disabled]="isSubmitting">
+      Cancel
+    </button>
+
+    <button cButton color="primary" type="button" (click)="onSaveEdit(crudForm)"
+      [disabled]="isSubmitting || crudForm.invalid">
+      <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2" role="status"></span>
+      Save
+    </button>
+  </c-modal-footer>
+</c-modal>

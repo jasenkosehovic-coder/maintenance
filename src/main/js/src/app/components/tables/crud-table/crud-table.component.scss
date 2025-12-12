@@ -1,0 +1,201 @@
+.date-filter-hidden-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  pointer-events: none;
+}
+
+.crud-table-container {
+  width: 100%;
+}
+
+.crud-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 4px;
+}
+
+/* sprečava lomljenje header teksta */
+.col-header,
+.col-filter {
+  white-space: nowrap;
+}
+
+/* checkbox i actions fiksne širine */
+.col-checkbox {
+  width: 20px;
+  min-width: 20px;
+}
+
+.col-actions {
+  width: 80px;
+  min-width: 80px;
+  white-space: nowrap;
+}
+
+/* širine po tipu kolone */
+.col-text {
+  max-width: 200px;
+  min-width: 160px;
+}
+
+/* generična ćelija sa trunciranjem */
+.cell-text {
+  display: inline-block;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-number {
+  max-width: 100px;
+  min-width: 70px;
+  text-align: center;
+}
+
+.col-email {
+  max-width: 200px;
+  min-width: 120px;
+}
+
+.col-boolean {
+  text-align: center;
+  width: 70px;
+  min-width: 70px;
+}
+
+.col-select {
+  max-width: 200px;
+  min-width: 120px;
+  text-align: center;
+}
+
+.col-date {
+  max-width: 140px;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* manji tekst u date filteru */
+.date-filter-text {
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========================= */
+/*  HEADER RED (first row)   */
+/* ========================= */
+
+thead tr:first-child {
+  background-color: #51607a;          // svijetloplava pozadina
+  border-bottom: 2px solid #bcd3ff;
+
+  th {
+    font-weight: 600;
+    color: #1b3a66;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    white-space: nowrap;
+  }
+}
+
+/* ========================= */
+/*  FILTER RED (second row)  */
+/* ========================= */
+
+thead tr:nth-child(2) {
+  background-color: #6074a3;          // lagana nijansa
+  border-bottom: 2px solid #5b73ae;
+
+  th {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  input,
+  select {
+    background-color: #ffffff;
+    border: 1px solid #bcd3ff;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  input::placeholder {
+    color: #a6b8d9;
+  }
+}
+
+/* ========================= */
+/*  DATE FILTER BUTTONS      */
+/* ========================= */
+
+.date-btn {
+  border: 1px solid #bcd3ff;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.date-btn svg {
+  color: #4d6da8;
+}
+
+/* Active state – WHEN DATE IS SET */
+.date-btn.date-active {
+  background-color: #4d6da8;
+  border-color: #3c5585;
+}
+
+.date-btn.date-active svg {
+  color: white !important;
+}
+
+// boja headera + filter reda
+:host ::ng-deep table thead tr:first-child {
+  background-color: #f0f4ff;
+}
+
+:host ::ng-deep table thead tr:nth-child(2) {
+  background-color: #f8f9fc;
+}
+
+// kalendar aktivan filter
+.date-active {
+  background-color: #b7c6dc !important;
+  border-color: #0d6efd !important;
+  color: #fff !important;
+}
+
+.date-active svg {
+  color: #fff !important;
+}
+
+/* Hover efekat */
+.date-btn:hover {
+  background-color: #d9e5ff;
+}
+
+.date-btn.date-active:hover {
+  background-color: #3c5585;
+}
+
+/* Tekst pored ikonice (selected date) */
+.date-filter-text {
+  font-size: 0.75rem;
+  color: #4a5b78;
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

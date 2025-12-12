@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { NgScrollbar } from 'ngx-scrollbar';
-
 import { IconDirective } from '@coreui/icons-angular';
 import {
   ContainerComponent,
@@ -14,9 +13,10 @@ import {
   SidebarToggleDirective,
   SidebarTogglerDirective
 } from '@coreui/angular';
-
 import { DefaultFooterComponent, DefaultHeaderComponent } from './';
 import { navItems } from './_nav';
+import { AuthService } from '../../auth/shared/auth.service';
+import { INavDataWithRoles } from './nav-data-roles';
 
 function isOverflown(element: HTMLElement) {
   return (
@@ -44,9 +44,25 @@ function isOverflown(element: HTMLElement) {
     NgScrollbar,
     RouterOutlet,
     RouterLink,
-    ShadowOnScrollDirective
+    ShadowOnScrollDirective,
+
   ]
 })
 export class DefaultLayoutComponent {
-  public navItems = [...navItems];
+    public filteredNavItems: INavDataWithRoles[] = [];
+
+  constructor(private authService: AuthService) {
+
+    const userRoles = this.authService.getRoles();
+
+    this.filteredNavItems = navItems.map(item => ({
+      ...item,
+      children: item.children?.filter(child =>
+        !child.roles || child.roles.some(r => userRoles.includes(r))
+      )
+    })).filter(item =>
+      (!item.roles || item.roles.some(r => userRoles.includes(r))) &&
+      (!item.children || item.children.length > 0)
+    );
+  }
 }

@@ -1,14 +1,35 @@
-import { INavData } from '@coreui/angular';
+import { INavDataWithRoles } from './nav-data-roles';
 
-export const navItems: INavData[] = [
+export const navItems: INavDataWithRoles[] = [
   {
     name: 'Dashboard',
     url: '/dashboard',
     iconComponent: { name: 'cil-speedometer' },
     badge: {
       color: 'info',
-      text: 'NEW'
+      text: ''
     }
+  },
+  {
+    name: 'CAMO',
+    title: true
+  },
+  {
+    name: 'Maintenance',
+    url: '/pages',
+    iconComponent: { name: 'cil-bell' },
+    children: [
+      {
+        name: 'Test',
+        url: '/pages/test',
+        icon: 'nav-icon-bullet',
+      },
+    ]
+  },
+  {
+    name: 'Table',
+    url: '/pages/table',
+    iconComponent: { name: 'cil-notes' },
   },
   {
     title: true,
@@ -17,13 +38,21 @@ export const navItems: INavData[] = [
   {
     name: 'Colors',
     url: '/theme/colors',
-    iconComponent: { name: 'cil-drop' }
+    iconComponent: { name: 'cil-drop' },
+    badge: {
+      color: 'info',
+      text: 'adminGuard'
+    }
   },
   {
     name: 'Typography',
     url: '/theme/typography',
     linkProps: { fragment: 'headings' },
-    iconComponent: { name: 'cil-pencil' }
+    iconComponent: { name: 'cil-pencil' },
+    badge: {
+      color: 'info',
+      text: 'authGuard'
+    }
   },
   {
     name: 'Components',
@@ -52,7 +81,7 @@ export const navItems: INavData[] = [
           color: 'danger',
           text: 'PRO'
         },
-        attributes: { target: '_blank' }
+        attributes: { target: '_blank' },
       },
       {
         name: 'Cards',
@@ -374,7 +403,7 @@ export const navItems: INavData[] = [
     iconComponent: { name: 'cil-calculator' },
     badge: {
       color: 'info',
-      text: 'NEW'
+      text: ''
     }
   },
   {
@@ -394,11 +423,17 @@ export const navItems: INavData[] = [
       {
         name: 'Register',
         url: '/register',
-        icon: 'nav-icon-bullet'
+        icon: 'nav-icon-bullet',
+        roles: ['admin']
       },
       {
         name: 'Error 404',
         url: '/404',
+        icon: 'nav-icon-bullet'
+      },
+      {
+        name: 'Error 403',
+        url: '/403',
         icon: 'nav-icon-bullet'
       },
       {

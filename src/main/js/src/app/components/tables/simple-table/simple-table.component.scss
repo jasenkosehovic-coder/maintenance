@@ -1,0 +1,131 @@
+.crud-table-container {
+  width: 100%;
+}
+
+.crud-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 4px;
+}
+
+/* sprečava lomljenje header teksta */
+.col-header,
+.col-filter {
+  white-space: nowrap;
+}
+
+/* checkbox i actions fiksne širine */
+.col-checkbox {
+  width: 20px;
+  min-width: 20px;
+}
+
+.col-actions {
+  width: 80px;
+  min-width: 80px;
+  white-space: nowrap;
+}
+
+/* širine po tipu kolone */
+.col-text {
+  max-width: 200px;
+  min-width: 160px;
+}
+
+/* generična ćelija sa trunciranjem */
+.cell-text {
+  display: inline-block;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-number {
+  max-width: 100px;
+  min-width: 70px;
+  text-align: center;
+}
+
+.col-email {
+  max-width: 200px;
+  min-width: 120px;
+}
+
+.col-boolean {
+  text-align: center;
+  width: 70px;
+  min-width: 70px;
+}
+
+.col-select {
+  max-width: 200px;
+  min-width: 120px;
+  text-align: center;
+}
+
+.col-date {
+  max-width: 140px;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* manji tekst u date filteru */
+.date-filter-text {
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========================= */
+/*  HEADER RED (first row)   */
+/* ========================= */
+
+thead tr:first-child {
+  background-color: #51607a;
+  border-bottom: 2px solid #bcd3ff;
+
+  th {
+    font-weight: 600;
+    color: #1b3a66;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    white-space: nowrap;
+  }
+}
+
+/* ========================= */
+/*  FILTER RED (second row)  */
+/* ========================= */
+
+thead tr:nth-child(2) {
+  background-color: #6074a3;
+  border-bottom: 2px solid #5b73ae;
+
+  th {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  input,
+  select {
+    background-color: #ffffff;
+    border: 1px solid #bcd3ff;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  input::placeholder {
+    color: #a6b8d9;
+  }
+}
+
+// boja headera + filter reda
+:host ::ng-deep table thead tr:first-child {
+  background-color: #f0f4ff;
+}
+
+:host ::ng-deep table thead tr:nth-child(2) {
+  background-color: #f8f9fc;
+}

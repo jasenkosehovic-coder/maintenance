@@ -1,11 +1,35 @@
 import { Routes } from '@angular/router';
+import { AdminGuard } from '../auth/admin.guard';
+import { AuthGuard } from '../auth/auth.guard';
 
 export const routes: Routes = [
+  {
+    path: 'table',
+    loadComponent: () => import('./test-crud-table/test-crud-table.component').then(m => m.TestCrudTableComponent),
+    data: {
+      title: 'Table'
+    },
+    
+  },
+    {
+    path: 'test',
+    loadComponent: () => import('./test-table/test.component').then(m => m.TestComponent),
+    data: {
+      title: 'Test'
+    },
+  },
   {
     path: '404',
     loadComponent: () => import('./page404/page404.component').then(m => m.Page404Component),
     data: {
       title: 'Page 404'
+    }
+  },
+    {
+    path: '403',
+    loadComponent: () => import('./page403/page403.component').then(m => m.Page403Component),
+    data: {
+      title: 'Page 403'
     }
   },
   {
