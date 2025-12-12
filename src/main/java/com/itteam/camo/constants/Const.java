@@ -16,16 +16,22 @@ public class Const {
     public static final String DATE_FORMAT_4 = "yyyyMMdd";
     public static final String DATE_FORMAT_HH_MM = "dd.MM.yyyy. HH:mm";
     public static final String DATE_FORMAT_HH_MM_SS = "dd.MM.yyyy. HH:mm:ss";
-    public static final String NOT_FOUND = "Traženi resurs ne postoji.";
-    public static final String NO_CONTENT = "Traženi podatak ne postoji.";
+    public static final String NOT_FOUND = "Resource not found.";
+    public static final String NO_CONTENT = "No content data.";
     public static final String TIMESTAMP = " ~ time(ms): ";
-    public static final String UNKNOWN = "NEPOZNAT";
+    public static final String UNKNOWN = "UNKNOWN";
 
     public static final String DATE_FORMAT_YYYY_MM_DD = "yyyy-MM-dd";
 
     //tipovi grešaka
-    public static final String WARNING = "Upozorenje";
-    public static final String ERROR = "Greška";
-    public static final String IZUZETAK = "Obrazložiti razlog prihvaćanja podatka";
+    public static final String WARNING = "Warning";
+    public static final String ERROR = "Error";
+    public static final String EXCEPTION = "Exception";
+
+    //placeholders for user messages
+    public static final String USER_NAME = "USER_NAME";
+    public static final String FIRST_NAME = "FIRST_NAME";
+    public static final String LAST_NAME = "OIB_SUBJ";
+    public static final String USER_ID = "MBS_SUBJ";
 
 }

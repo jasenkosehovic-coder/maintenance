@@ -21,7 +21,7 @@ import java.util.Arrays;
  * Application info controller.
  */
 @RestController
-@RequestMapping("/api/appinfo")
+@RequestMapping("/api/v1/appinfo")
 public class AppInfoController {
 
   private static final Logger LOG = LoggerFactory.getLogger(AppInfoController.class);

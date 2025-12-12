@@ -26,3 +26,11 @@ INSERT INTO camo_maintenance.user_message (code,message,date_from,type_message)
 	VALUES ('ERROR_CONVERSION','Document conversion error!','2025-11-01','BE');
 INSERT INTO camo_maintenance.user_message (code,message,date_from,type_message)
 	VALUES ('EXCEL_DATA_ERROR','There are errors in the Excel file!','2025-11-01','BE');
+INSERT INTO camo_maintenance.user_message (code,message,date_from,type_message)
+	VALUES ('ACCOUNT_LOCKED','Account is temporarily locked due to too many failed login attempts for user [USER_NAME]','2025-11-01','BE');
+INSERT INTO camo_maintenance.user_message (code,message,date_from,sys_created_date,type_message)
+	VALUES ('INVALID_UN_PASS','Invalid username or password','2025-11-01','2025-11-25 17:36:58','BE');
+INSERT INTO camo_maintenance.user_message (code,message,date_from,sys_created_date,type_message)
+	VALUES ('INVALID_USER','User not found [USER_NAME]','2025-11-01','2025-11-25 17:36:58','BE');
+INSERT INTO camo_maintenance.user_message (code,message,date_from,type_message)
+	VALUES ('ERROR_SENDING_MAIL','Exception occurred when sending mail to: ','2025-11-01','BE');

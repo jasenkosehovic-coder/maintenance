@@ -184,7 +184,7 @@ public class ExcelHelper {
         Workbook workbook = checkWorkbookType(excelIs);
         Sheet sheet = workbook.getSheet(sheetName);
         if (sheet == null) {
-            LOG.error("DocumentService::processExcel:SkriveniSheetNotFound {} {}", Const.TIMESTAMP, System.currentTimeMillis());
+            LOG.error("DocumentService::processExcel:HiddenSheetNotFound {} {}", Const.TIMESTAMP, System.currentTimeMillis());
             throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.EXCEL_DATA_ERROR), MessageUtil.getMsgListBySifPoruke(ConstMsgId.EXCEL_DATA_ERROR));
         }
         rowIterator = sheet.iterator();

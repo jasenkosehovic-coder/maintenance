@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -90,8 +91,7 @@ public class UserMessageService {
     public List<UserMessageDTO> getMessagesByType(String type) {
         List<UserMessage> messages = userMessageRepository.findByTypeMessage(type);
         if (messages == null || messages.isEmpty()) {
-            LOG.error("MessageService::getMessagesByType:FE messages not found {} {}", Const.TIMESTAMP, System.currentTimeMillis());
-            throw new NoContentFoundException(Const.NO_CONTENT);
+            return new ArrayList<>();
         }
 
         Map<String, String> placeholders = userContextService.getPlaceholdersByUser();

@@ -6,7 +6,7 @@ public enum ErrorType {
 
     WARNING(2, Const.WARNING),
     ERROR(1, Const.ERROR),
-    EXCEPTION(0, Const.IZUZETAK);
+    EXCEPTION(0, Const.EXCEPTION);
 
     private final int number;
     private final String text;
