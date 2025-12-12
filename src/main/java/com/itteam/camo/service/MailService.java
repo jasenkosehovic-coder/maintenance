@@ -1,5 +1,6 @@
 package com.itteam.camo.service;
 
+import com.itteam.camo.constants.ConstMsgId;
 import com.itteam.camo.exception.BusinessRuleException;
 import com.itteam.camo.model.NotificationEmail;
 import lombok.AllArgsConstructor;
@@ -20,6 +21,8 @@ public
 class MailService {
 
   private final JavaMailSender mailSender;
+  private final UserMessageService userMessageService;
+
 
   @Async
   public void sendMail(NotificationEmail notificationEmail) {
@@ -40,7 +43,7 @@ class MailService {
     } catch (MailException e) {
       log.error("Exception occurred when sending mail", e);
       throw new BusinessRuleException(
-          "Exception occurred when sending mail to " + Arrays.stream(notificationEmail.getRecipient()).findFirst());
+          userMessageService.getMessage(ConstMsgId.ERROR_SENDING_MAIL) + Arrays.stream(notificationEmail.getRecipient()).findFirst());
     }
   }
 }

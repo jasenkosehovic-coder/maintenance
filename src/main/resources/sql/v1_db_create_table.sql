@@ -126,3 +126,14 @@ CREATE TABLE user_message (
   	`sys_modified_date` timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE camo_maintenance.revoked_tokens (
+	id INTEGER auto_increment NOT NULL,
+	token varchar(200) NOT NULL,
+	sys_created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP  NULL,
+	sys_modified_date TIMESTAMP  on update CURRENT_TIMESTAMP NULL,
+	CONSTRAINT revoked_tokens_PK PRIMARY KEY (id)
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_0900_ai_ci;

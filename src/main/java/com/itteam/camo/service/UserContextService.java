@@ -1,5 +1,9 @@
 package com.itteam.camo.service;
 
+import static com.itteam.camo.constants.Const.*;
+
+import com.itteam.camo.entites.Users;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -10,25 +14,30 @@ public class UserContextService {
 
     private final Map<String, Map<String, String>> userPlaceholders = new ConcurrentHashMap<>();
 
-    private String getCurrentUserOib() {
-        return "";
+    private String getCurrentUser() {
+        return SecurityContextHolder.getContext().getAuthentication().getName();
     }
 
     public void updatePlaceholder(String key, String value) {
         userPlaceholders
-                .computeIfAbsent(getCurrentUserOib(), k -> new ConcurrentHashMap<>())
+                .computeIfAbsent(getCurrentUser(), k -> new ConcurrentHashMap<>())
                 .put(key, value);
     }
 
-    public void updatePlaceholder(String key, String value, String oib) {
+    public void updatePlaceholder(String key, String value, String user) {
         userPlaceholders
-                .computeIfAbsent(oib, k -> new ConcurrentHashMap<>())
+                .computeIfAbsent(user, k -> new ConcurrentHashMap<>())
                 .put(key, value);
     }
 
-
+    public void setPlaceholder(Users user) {
+        updatePlaceholder(USER_NAME, user.getUserName());
+        updatePlaceholder(FIRST_NAME, user.getUserFirstName());
+        updatePlaceholder(LAST_NAME, user.getUserLastName());
+        updatePlaceholder(USER_ID, user.getUserId().toString());
+    }
     public Map<String, String> getPlaceholdersByUser() {
-        return userPlaceholders.getOrDefault(getCurrentUserOib(), Map.of());
+        return userPlaceholders.getOrDefault(getCurrentUser(), Map.of());
     }
 
     public Map<String, String> getPlaceholdersByOib(String oib) {
@@ -36,11 +45,15 @@ public class UserContextService {
     }
 
     public String getPlaceholderByKey(String key) {
-        Map<String, String> placeholders = userPlaceholders.getOrDefault(getCurrentUserOib(), Map.of());
+        Map<String, String> placeholders = userPlaceholders.getOrDefault(getCurrentUser(), Map.of());
         return placeholders.get(key);
     }
 
+    public void clearUserPlaceholder(String userName) {
+        userPlaceholders.remove(userName);
+    }
+
     public void clearUserPlaceholder() {
-        userPlaceholders.remove(getCurrentUserOib());
+        userPlaceholders.remove(getCurrentUser());
     }
 }

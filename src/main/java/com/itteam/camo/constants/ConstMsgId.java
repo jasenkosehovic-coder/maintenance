@@ -20,4 +20,8 @@ public class ConstMsgId {
     public static final String DIRECTORY_IS_NULL = "DIRECTORY_IS_NULL";
     public static final String ERROR_CONVERSION = "ERROR_CONVERSION";
     public static final String EXCEL_DATA_ERROR = "EXCEL_DATA_ERROR";
+    public static final String ACCOUNT_LOCKED = "ACCOUNT_LOCKED";
+    public static final String INVALID_UN_PASS = "INVALID_UN_PASS";
+    public static final String INVALID_USER = "INVALID_USER";
+    public static final String ERROR_SENDING_MAIL = "ERROR_SENDING_MAIL";
 }

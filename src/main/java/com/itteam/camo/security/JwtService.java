@@ -6,6 +6,7 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 import com.itteam.camo.config.JwtConfigProperties;
+import com.itteam.camo.entites.Users;
 import lombok.AllArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -13,7 +14,9 @@ import org.springframework.stereotype.Service;
 import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import javax.crypto.SecretKey;
 
 @Service
@@ -29,8 +32,35 @@ public class JwtService {
     return Keys.hmacShaKeyFor(keyBytes);
   }
 
+  public String generateAccessToken(String username, List<String> roles) {
+    return Jwts.builder()
+        .subject(username)
+        .claim("roles", roles)
+        .issuedAt(new Date())
+        .expiration(new Date(System.currentTimeMillis() + jwtConfigProperties.getExpirationMs()))
+        .signWith(getSignKey())
+        .compact();
+  }
+
+  public String generateRefreshToken(String username) {
+    return Jwts.builder()
+        .subject(username)
+        .issuedAt(new Date())
+        .expiration(new Date(System.currentTimeMillis() + jwtConfigProperties.getRefreshTokenMs()))
+        .signWith(getSignKey())
+        .compact();
+  }
+
   public String extractUsername(String token) {
-    return extractAllClaims(token).getSubject();
+    return extractClaim(token, Claims::getSubject);
+  }
+
+  public Date extractExpiration(String token) {
+    return extractClaim(token, Claims::getExpiration);
+  }
+
+  public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
+    return claimsResolver.apply(extractAllClaims(token));
   }
 
   private Claims extractAllClaims(String token) {
@@ -41,30 +71,11 @@ public class JwtService {
         .getPayload();
   }
 
-  private boolean isTokenExpired(String token) {
-    return extractAllClaims(token).getExpiration().before(new Date());
+  public boolean isTokenNotExpired(String token) {
+    return extractExpiration(token).after(new Date());
   }
 
-  public String generateAccessToken(UserDetails userDetails) {
-    return buildToken(new HashMap<>(), userDetails, jwtConfigProperties.getExpirationMs());
-  }
-
-  public String generateRefreshToken(UserDetails userDetails) {
-    return buildToken(new HashMap<>(), userDetails, 1000L * 60 * 60 * 24 * 7);
-  }
-
-  private String buildToken(Map<String, Object> claims, UserDetails userDetails, long expiration) {
-    return Jwts.builder()
-        .claims(claims)
-        .subject(userDetails.getUsername())
-        .issuedAt(new Date(System.currentTimeMillis()))
-        .expiration(new Date(System.currentTimeMillis() + expiration))
-        .signWith(getSignKey())
-        .compact();
-  }
-
-  public boolean isTokenValid(String token, UserDetails userDetails) {
-    final String username = extractUsername(token);
-    return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
+  public boolean isRefreshTokenValid(String token, Users user) {
+    return token.equals(user.getRefreshToken()) && isTokenNotExpired(token);
   }
 }
