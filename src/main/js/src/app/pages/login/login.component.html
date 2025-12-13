@@ -5,34 +5,49 @@
         <c-card-group>
           <c-card class="p-4">
             <c-card-body>
-              <form cForm>
+              <form cForm (ngSubmit)="onSubmit()" #loginForm="ngForm">
                 <h1>Login</h1>
                 <p class="text-body-secondary">Sign In to your account</p>
+                <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+                  {{ errorMessage }}
+                </div>
                 <c-input-group class="mb-3">
                   <span cInputGroupText>
                     <svg cIcon name="cilUser"></svg>
                   </span>
-                  <input autoComplete="username" cFormControl placeholder="Username" />
+                  <input
+                    [(ngModel)]="username"
+                    autoComplete="username"
+                    cFormControl
+                    name="username"
+                    placeholder="Username"
+                    required
+                    [disabled]="loading"
+                  />
                 </c-input-group>
                 <c-input-group class="mb-4">
                   <span cInputGroupText>
                     <svg cIcon name="cilLockLocked"></svg>
                   </span>
                   <input
+                    [(ngModel)]="password"
                     autoComplete="current-password"
                     cFormControl
+                    name="password"
                     placeholder="Password"
                     type="password"
+                    required
+                    [disabled]="loading"
                   />
                 </c-input-group>
                 <c-row>
                   <c-col xs="6">
-                    <button cButton class="px-4" color="primary">
-                      Login
+                    <button cButton class="px-4" color="primary" type="submit" [disabled]="loading || loginForm.invalid">
+                      {{ loading ? 'Logging in...' : 'Login' }}
                     </button>
                   </c-col>
                   <c-col class="text-end" xs="6">
-                    <button cButton class="px-0" color="link">
+                    <button cButton class="px-0" color="link" type="button">
                       Forgot password?
                     </button>
                   </c-col>
