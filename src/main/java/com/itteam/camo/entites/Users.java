@@ -34,6 +34,7 @@ public class Users implements java.io.Serializable {
   private String refreshToken;
   private Set<UserAircrafts> userAircraftses = new HashSet<UserAircrafts>(0);
   private Set<UserRoles> userRoleses = new HashSet<UserRoles>(0);
+  private LocalDateTime licenceActiveUntil;
 
   public Users() {
   }
@@ -176,4 +177,12 @@ public class Users implements java.io.Serializable {
     this.userRoleses = userRoleses;
   }
 
+  @Column(name = "licence_active_until", length = 26)
+  public LocalDateTime getLicenceActiveUntil() {
+    return this.licenceActiveUntil;
+  }
+
+  public void setLicenceActiveUntil(LocalDateTime licenceActiveUntil) {
+    this.licenceActiveUntil = licenceActiveUntil;
+  }
 }

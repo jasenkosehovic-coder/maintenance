@@ -34,6 +34,7 @@ CREATE TABLE `users` (
   `active` int NOT NULL DEFAULT 1,
   `last_login` datetime(6) DEFAULT NULL,
   `refresh_Token` varchar(255) DEFAULT NULL,
+  `licence_active_until` date DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `users_UN` (`user_name`),
   KEY `fk_users_company` (`company_id`),

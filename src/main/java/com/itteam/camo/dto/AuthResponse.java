@@ -1,12 +1,11 @@
 package com.itteam.camo.dto;
 
-import lombok.Data;
-
 import java.util.List;
+import java.util.Date;
 
 public record AuthResponse(
     String authenticationToken,
     String refreshToken,
-    Data expiresAt,
+    Date expiresAt,
     String username,
     List<String> roles) { }

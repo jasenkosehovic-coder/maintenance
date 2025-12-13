@@ -29,19 +29,19 @@ public class UserMessageService {
     }
 
     public String toString() {
-        String result = "";
+        StringBuilder strBuilder = new StringBuilder();
         Map<String, String> placeholders = userContextService.getPlaceholdersByUser();
         for (Map.Entry<String, String> entry : placeholders.entrySet()) {
-            result += "[" + entry.getKey() + "]:" + entry.getValue() + "; ";
+            strBuilder.append("[" + entry.getKey() + "]:" + entry.getValue() + "; ");
         }
-        return result;
+        return strBuilder.toString();
     }
 
     public String getMessage(String code) {
         UserMessage k = userMessageRepository.findByCode(code);
 
         if (k == null || k.getMessage() == null) {
-            LOG.warn("MessageServiceUtil::getMessage:NoMsgFound:id:{} {} {}", code, Const.TIMESTAMP, System.currentTimeMillis());
+            LOG.warn("MessageServiceUtil::getMessage:NoMsgFound:id:{}", code);
             k = userMessageRepository.findByCode(ConstMsgId.UNKNOWN_MESSAGE);
             if (k == null)
                 return Const.NOT_FOUND;

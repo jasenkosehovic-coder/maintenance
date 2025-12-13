@@ -31,10 +31,11 @@ public class UserContextService {
     }
 
     public void setPlaceholder(Users user) {
-        updatePlaceholder(USER_NAME, user.getUserName());
-        updatePlaceholder(FIRST_NAME, user.getUserFirstName());
-        updatePlaceholder(LAST_NAME, user.getUserLastName());
-        updatePlaceholder(USER_ID, user.getUserId().toString());
+        String username = user.getUserName();
+        updatePlaceholder(USER_NAME, username, username);
+        updatePlaceholder(FIRST_NAME, user.getUserFirstName(), username);
+        updatePlaceholder(LAST_NAME, user.getUserLastName(), username);
+        updatePlaceholder(USER_ID, user.getUserId().toString(), username);
     }
     public Map<String, String> getPlaceholdersByUser() {
         return userPlaceholders.getOrDefault(getCurrentUser(), Map.of());
