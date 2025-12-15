@@ -6,6 +6,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@PreAuthorize("hasRole('admin')")
 @RequestMapping("/api/v1/admin")
 public class AdminController {
 
@@ -16,7 +17,6 @@ public class AdminController {
   }
 
   @PostMapping("/revoke")
-  @PreAuthorize("hasRole('admin')")
   public ResponseEntity<String> revokeToken(@RequestBody String accessToken) {
     authService.revokeAccessToken(accessToken);
     return ResponseEntity.ok("Token revoked successfully");

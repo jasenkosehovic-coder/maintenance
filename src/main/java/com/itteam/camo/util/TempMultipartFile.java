@@ -23,7 +23,7 @@ public class TempMultipartFile implements MultipartFile {
 
     @Override
     public String getName() {
-        return null;
+        return "";
     }
 
     @Override

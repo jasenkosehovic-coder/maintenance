@@ -48,12 +48,12 @@ logging:
     org.apache.commons.httpclient: INFO
 jwt:
   secret: this_is_a_very_secure_secret_key_1234567890987654321
-  expirationMs: 30000
-  refreshTokenMs: 86400000
+  expirationMs: 300000 #5 min
+  refreshTokenMs: 600000 #10 min
   header: AUTHORIZATION
   required-ssl: false
   maxAttempt: 5
-  lockTime: 900000
+  lockTime: 180000 #3 min
 cors-configuration:
   allowedOrigins: "*"
   allowedHeaders: "*"

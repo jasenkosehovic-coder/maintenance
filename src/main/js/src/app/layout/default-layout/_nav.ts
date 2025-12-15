@@ -424,7 +424,7 @@ export const navItems: INavDataWithRoles[] = [
         name: 'Register',
         url: '/register',
         icon: 'nav-icon-bullet',
-        roles: ['admin']
+        roles: ['admin'] // Example of role-based access visible to admin
       },
       {
         name: 'Error 404',

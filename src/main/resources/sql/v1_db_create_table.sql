@@ -34,6 +34,7 @@ CREATE TABLE `users` (
   `active` int NOT NULL DEFAULT 1,
   `last_login` datetime(6) DEFAULT NULL,
   `refresh_Token` varchar(255) DEFAULT NULL,
+  `licence_active_until` date DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `users_UN` (`user_name`),
   KEY `fk_users_company` (`company_id`),
@@ -129,7 +130,7 @@ CREATE TABLE user_message (
 
 CREATE TABLE camo_maintenance.revoked_tokens (
 	id INTEGER auto_increment NOT NULL,
-	token varchar(200) NOT NULL,
+	token varchar(512) NOT NULL,
 	sys_created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP  NULL,
 	sys_modified_date TIMESTAMP  on update CURRENT_TIMESTAMP NULL,
 	CONSTRAINT revoked_tokens_PK PRIMARY KEY (id)

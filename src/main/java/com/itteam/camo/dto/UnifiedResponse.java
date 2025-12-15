@@ -7,5 +7,5 @@ import lombok.Data;
 @Builder
 public class UnifiedResponse<Response> {
   Response response;
-  boolean isSuccesefull = true;
+  boolean isSuccessful;
 }

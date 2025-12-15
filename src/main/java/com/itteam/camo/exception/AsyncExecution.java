@@ -11,7 +11,6 @@ public class AsyncExecution implements AsyncUncaughtExceptionHandler {
 
     @Override
     public void handleUncaughtException(Throwable ex, Method method, Object... params) {
-        LOG.error("Unexpected asynchronous exception at : "
-                + method.getDeclaringClass().getName() + "." + method.getName(), ex);
+        LOG.error("Unexpected asynchronous exception at : {} {} {}", method.getDeclaringClass().getName(), method.getName(), ex);
     }
 }

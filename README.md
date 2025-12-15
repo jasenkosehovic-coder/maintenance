@@ -50,6 +50,16 @@ The backend should be successfully started and available on:
 
 http://localhost:8080/camo
 
+## Maven repository path
+
+On Windows machines with user names that include non-ASCII characters, Maven can fail to create the default local repository under the user profile with an error similar to:
+
+```
+Could not create local repository at C:\Users\<username>\.m2\repository
+```
+
+To avoid depending on the user profile path, the project configures Maven to store its local repository inside the project directory at `.mvn/repository`. This works with both the Maven Wrapper and standard Maven installations without further setup.
+
 ## Running the docker image for mysql database
 
 Open the terminal on WSL Linux/Ubuntu distributions to pull the image from repository.

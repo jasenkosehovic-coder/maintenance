@@ -142,7 +142,7 @@ public class ExcelHelper {
     }
 
     public static LocalDate covertAnyDateFormatToLocalDate(String date) {
-        String[] parts = null;
+        String[] parts;
         if (date.contains("-")) {
             parts = date.split("-");
         } else if (date.contains(".")) {
@@ -172,10 +172,6 @@ public class ExcelHelper {
         }
         String res = year + month + day;
         LocalDate ret = LocalDate.parse(res, java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
-        if (ret == null) {
-            LOG.error("ExcelHelper::covertAnyDateFormatToLocalDate:Date format is not valid");
-            return null;
-        }
         return ret;
     }
 
@@ -199,10 +195,16 @@ public class ExcelHelper {
         Workbook workbook;
         byte[] fileBytes = null;
         try {
+            if (excelIs == null)
+                throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.VALID_EXCEL_FORMAT), MessageUtil.getMsgListBySifPoruke(ConstMsgId.EXCEL_DATA_ERROR));
+
             fileBytes = IOUtils.toByteArray(excelIs);
             workbook = new XSSFWorkbook(new ByteArrayInputStream(fileBytes));
         } catch (Exception e) {
             try {
+                if (fileBytes == null)
+                    throw new FileUploadException(MessageUtil.getMessage(ConstMsgId.VALID_EXCEL_FORMAT), MessageUtil.getMsgListBySifPoruke(ConstMsgId.EXCEL_DATA_ERROR));
+
                 workbook = new HSSFWorkbook(new ByteArrayInputStream(fileBytes));
             } catch (Exception ex) {
                 LOG.debug("Unable to determine the Excel file format.", ex);

@@ -32,8 +32,7 @@ public class AuthController {
   }
   @PostMapping("/logout")
   public ResponseEntity<String> logout(@RequestHeader("Username") String username) {
-    String un = SecurityContextHolder.getContext().getAuthentication().getName();
-    authService.logout(un);
+    authService.logout(username);
     return ResponseEntity.ok("Logged out successfully");
   }
 

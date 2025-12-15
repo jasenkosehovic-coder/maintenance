@@ -77,7 +77,7 @@ export const routes: Routes = [
     data: {
       title: 'Page 500'
     },
-    canActivate: [AdminGuard]
+    canActivate: [AuthGuard]// Only authenticated users can access the 500 error page
   },
   {
     path: 'login',
@@ -92,7 +92,7 @@ export const routes: Routes = [
     data: {
       title: 'Register Page'
     },
-    canActivate: [AuthGuard, AdminGuard]
+    canActivate: [AuthGuard, AdminGuard]// Only authenticated admin users can access the register page
   },
   { path: '**', redirectTo: 'dashboard' }
 ];

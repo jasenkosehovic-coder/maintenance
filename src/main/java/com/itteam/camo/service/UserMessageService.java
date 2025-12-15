@@ -3,7 +3,6 @@ package com.itteam.camo.service;
 import com.itteam.camo.constants.Const;
 import com.itteam.camo.constants.ConstMsgId;
 import com.itteam.camo.entites.UserMessage;
-import com.itteam.camo.exception.NoContentFoundException;
 import com.itteam.camo.dto.UserMessageDTO;
 import com.itteam.camo.repositories.UserMessageRepository;
 import org.slf4j.Logger;
@@ -29,19 +28,19 @@ public class UserMessageService {
     }
 
     public String toString() {
-        String result = "";
+        StringBuilder strBuilder = new StringBuilder();
         Map<String, String> placeholders = userContextService.getPlaceholdersByUser();
         for (Map.Entry<String, String> entry : placeholders.entrySet()) {
-            result += "[" + entry.getKey() + "]:" + entry.getValue() + "; ";
+            strBuilder.append("[" + entry.getKey() + "]:" + entry.getValue() + "; ");
         }
-        return result;
+        return strBuilder.toString();
     }
 
     public String getMessage(String code) {
         UserMessage k = userMessageRepository.findByCode(code);
 
         if (k == null || k.getMessage() == null) {
-            LOG.warn("MessageServiceUtil::getMessage:NoMsgFound:id:{} {} {}", code, Const.TIMESTAMP, System.currentTimeMillis());
+            LOG.warn("MessageServiceUtil::getMessage:NoMsgFound:id:{}", code);
             k = userMessageRepository.findByCode(ConstMsgId.UNKNOWN_MESSAGE);
             if (k == null)
                 return Const.NOT_FOUND;
@@ -93,8 +92,8 @@ public class UserMessageService {
         if (messages == null || messages.isEmpty()) {
             return new ArrayList<>();
         }
-
         Map<String, String> placeholders = userContextService.getPlaceholdersByUser();
+        LOG.info("UserMessageService::placeholders::{}", placeholders);
 
         return messages.stream()
                 .map(poruka -> {

@@ -11,7 +11,7 @@ public class ResponseFactory {
   public static <T> ResponseEntity getResponse(T response, HttpStatus statusCode) {
 
     return new ResponseEntity<UnifiedResponse<T>>(UnifiedResponse.<T>builder()
-        .isSuccesefull(statusCode.is2xxSuccessful())
+        .isSuccessful(statusCode.is2xxSuccessful())
         .response(response)
         .build(), statusCode);
   }

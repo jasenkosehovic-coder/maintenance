@@ -38,8 +38,7 @@ class MailService {
     };
     try {
       mailSender.send(messagePreparator);
-      log.info(
-          "Email sent to: " + Arrays.stream(notificationEmail.getRecipient()).findFirst().orElse("No mail address."));
+      log.info("Email sent to: {}", Arrays.stream(notificationEmail.getRecipient()).findFirst().orElse("No mail address."));
     } catch (MailException e) {
       log.error("Exception occurred when sending mail", e);
       throw new BusinessRuleException(
