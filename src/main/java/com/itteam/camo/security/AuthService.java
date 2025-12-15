@@ -14,9 +14,6 @@ import com.itteam.camo.service.UserContextService;
 import com.itteam.camo.service.UserMessageService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -28,7 +25,6 @@ public class AuthService {
 
   private final UsersRepository userRepository;
   private final JwtService jwtService;
-  private final AuthenticationManager authenticationManager;
   private final LoginAttemptService loginAttemptService;
   private final RevokedTokensRepository revokedTokensRepository;
   private final UserMessageService userMessageService;
@@ -37,7 +33,6 @@ public class AuthService {
   public AuthService(
       UsersRepository userRepository,
       JwtService jwtService,
-      AuthenticationManager authenticationManager,
       LoginAttemptService loginAttemptService,
       RevokedTokensRepository revokedTokensRepository,
       UserMessageService userMessageService,
@@ -45,7 +40,6 @@ public class AuthService {
 
     this.userRepository = userRepository;
     this.jwtService = jwtService;
-    this.authenticationManager = authenticationManager;
     this.loginAttemptService = loginAttemptService;
     this.revokedTokensRepository = revokedTokensRepository;
     this.userMessageService = userMessageService;
@@ -54,32 +48,24 @@ public class AuthService {
 
   public LoginData authenticate(AuthRequest request, HttpServletRequest httpRequest) {
 
-    /*String ip = httpRequest.getRemoteAddr();
+    String ip = httpRequest.getRemoteAddr();
     if (loginAttemptService.isBlocked(request.username(), ip)) {
       log.warn("Account is temporarily locked due to too many failed login attempts: {}", request.username());
-      throw new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.ACCOUNT_LOCKED));
-    }*/
-    try {
-      authenticationManager.authenticate(
-          new UsernamePasswordAuthenticationToken(
-              request.username(), request.password()));
-    } catch (BadCredentialsException ex) {
-      //loginAttemptService.loginFailed(request.username(), ip);
-      log.warn("Invalid username or password: {}", request.username());
-      throw new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.INVALID_UN_PASS));
+      throw new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.ACCOUNT_LOCKED) + request.username());
     }
 
-    Users user = userRepository.findByUserAndPass(request.username(), request.password(), LocalDateTime.now())
-        .orElseThrow(() -> new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.INVALID_UN_PASS)));
-
-    //loginAttemptService.loginSucceeded(request.username(), ip);
+    Users user = userRepository.findByUserAndPass(request.username(), request.password(), LocalDateTime.now());
+    if(user == null){
+      loginAttemptService.loginFailed(request.username(), ip);
+      throw new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.INVALID_UN_PASS));
+    }
+    loginAttemptService.loginSucceeded(request.username(), ip);
 
     var roles = user.getUserRoleses().stream()
         .map(ur -> ur.getRoles().getRoleCode())
         .toList();
 
     var accessToken = jwtService.generateAccessToken(user.getUserName(), roles);
-
     var refreshToken = jwtService.generateRefreshToken(user.getUserName());
 
     user.setRefreshToken(refreshToken);
@@ -105,7 +91,7 @@ public class AuthService {
   public AuthResponse refreshToken(String refreshToken) {
     var username = jwtService.extractUsername(refreshToken);
     var user = userRepository.findByUserName(username)
-        .orElseThrow(() -> new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.INVALID_USER)));
+        .orElseThrow(() -> new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.INVALID_USER) + username));
 
     var roles = user.getUserRoleses().stream()
         .map(ur -> ur.getRoles().getRoleCode())
@@ -113,7 +99,7 @@ public class AuthService {
 
     if (!refreshToken.equals(user.getRefreshToken()) ||
         !jwtService.isRefreshTokenValid(refreshToken, user)) {
-      throw new BadCredentialsException("Invalid refresh token");
+      throw new AuthenticationFailedException("Invalid refresh token");
     }
 
     var newAccess = jwtService.generateAccessToken(username, roles);
@@ -136,8 +122,10 @@ public class AuthService {
   }
 
   public void revokeAccessToken(String accessToken) {
-    if (!revokedTokensRepository.existsByToken(accessToken)) {
-      revokedTokensRepository.save(new RevokedTokens(accessToken));
+    String cleanedToken = accessToken.replace("Bearer ", "").trim();
+
+    if (!cleanedToken.isEmpty() && !revokedTokensRepository.existsByToken(cleanedToken)) {
+      revokedTokensRepository.save(new RevokedTokens(cleanedToken));
     }
   }
 }

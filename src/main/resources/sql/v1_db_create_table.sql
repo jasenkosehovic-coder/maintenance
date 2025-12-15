@@ -130,7 +130,7 @@ CREATE TABLE user_message (
 
 CREATE TABLE camo_maintenance.revoked_tokens (
 	id INTEGER auto_increment NOT NULL,
-	token varchar(200) NOT NULL,
+	token varchar(512) NOT NULL,
 	sys_created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP  NULL,
 	sys_modified_date TIMESTAMP  on update CURRENT_TIMESTAMP NULL,
 	CONSTRAINT revoked_tokens_PK PRIMARY KEY (id)

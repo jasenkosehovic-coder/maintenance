@@ -15,7 +15,8 @@ public class UserContextService {
     private final Map<String, Map<String, String>> userPlaceholders = new ConcurrentHashMap<>();
 
     private String getCurrentUser() {
-        return SecurityContextHolder.getContext().getAuthentication().getName();
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null ? authentication.getName() : "anonymous";
     }
 
     public void updatePlaceholder(String key, String value) {
@@ -37,6 +38,7 @@ public class UserContextService {
         updatePlaceholder(LAST_NAME, user.getUserLastName(), username);
         updatePlaceholder(USER_ID, user.getUserId().toString(), username);
     }
+
     public Map<String, String> getPlaceholdersByUser() {
         return userPlaceholders.getOrDefault(getCurrentUser(), Map.of());
     }

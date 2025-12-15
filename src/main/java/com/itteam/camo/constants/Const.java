@@ -32,6 +32,6 @@ public class Const {
     public static final String USER_NAME = "USER_NAME";
     public static final String FIRST_NAME = "FIRST_NAME";
     public static final String LAST_NAME = "OIB_SUBJ";
-    public static final String USER_ID = "MBS_SUBJ";
+    public static final String USER_ID = "USER_ID";
 
 }

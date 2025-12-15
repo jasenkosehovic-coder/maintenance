@@ -13,18 +13,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+import static com.itteam.camo.constants.ConstMsgId.INVALID_USER;
+
 @Slf4j
 @AllArgsConstructor
 @RestController
-@PreAuthorize("hasAnyRole('admin', 'user')")
 @RequestMapping("/api/v1/usermessage")
 public class UserMessageController {
 
   private final UserMessageService userMessageService;
 
+  @PreAuthorize("hasAnyRole('admin', 'user')")
   @GetMapping("/be")
   public ResponseEntity<List<UserMessageDTO>> getUserMessageBe() {
     log.debug("UserMessageController::getUserMessage:entry:BE");
+    log.info("UserMessageService::test user messages::{}", userMessageService.getMessage(INVALID_USER));
     List<UserMessageDTO> messages = userMessageService.getMessagesByType(Const.BE);
     return ResponseEntity.ok(messages);
   }

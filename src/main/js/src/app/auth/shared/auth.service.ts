@@ -113,10 +113,18 @@ export class AuthService {
       });
     }
 
-    localStorage.removeItem('jwtToken');
     localStorage.removeItem('username');
     localStorage.removeItem('refreshToken');
     localStorage.removeItem('expiresAt');
+    localStorage.removeItem('authenticationToken');
+
+    localStorage.removeItem('companyId');
+    localStorage.removeItem('companyName');
+    localStorage.removeItem('firstName');
+    localStorage.removeItem('lastName');
+
+    localStorage.removeItem('roles');
+    localStorage.removeItem('userMessageList');
     this.clearTokenRefreshTimer();
     this.router.navigate(['/login']);
   }

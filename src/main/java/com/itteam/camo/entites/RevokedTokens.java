@@ -24,6 +24,7 @@ public class RevokedTokens implements java.io.Serializable {
 
   public RevokedTokens(String token) {
     this.token = token;
+    this.sysCreatedDate = LocalDateTime.now();
   }
 
   @Id
@@ -36,7 +37,7 @@ public class RevokedTokens implements java.io.Serializable {
     this.id = id;
   }
 
-  @Column(name = "token", nullable = false, length = 200)
+  @Column(name = "token", nullable = false, length = 512)
   public String getToken() {
     return this.token;
   }

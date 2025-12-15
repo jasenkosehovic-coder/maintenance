@@ -32,9 +32,17 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     this.revokedTokensRepository = revokedTokensRepository;
   }
 
+  @SuppressWarnings("null")
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
       throws ServletException, IOException {
+
+    String path = request.getRequestURI();
+    // Skip auth endpoints to avoid touching tokens during login/refresh/logout
+    if (path.contains("/api/v1/auth/")) {
+      chain.doFilter(request, response);
+      return;
+    }
 
     final String authHeader = request.getHeader("Authorization");
     final String jwt;
@@ -64,8 +72,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
               .map(ur -> new SimpleGrantedAuthority("ROLE_" + ur.getRoles().getRoleCode()))
               .collect(Collectors.toList());
 
-          UsernamePasswordAuthenticationToken authToken =
-              new UsernamePasswordAuthenticationToken(username, null, authorities);
+          UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(username, null,
+              authorities);
 
           authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
           SecurityContextHolder.getContext().setAuthentication(authToken);

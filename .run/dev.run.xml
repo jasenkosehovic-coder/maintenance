@@ -2,6 +2,9 @@
   <configuration default="false" name="dev" type="Application" factoryName="Application" editBeforeRun="true" singleton="false">
     <option name="ALTERNATIVE_JRE_PATH" value="21" />
     <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <envs>
+      <env name="-Dfile.encoding" value="UTF-8" />
+    </envs>
     <option name="MAIN_CLASS_NAME" value="com.itteam.camo.CamoMaintenance" />
     <module name="CamoMaintenance" />
     <shortenClasspath name="MANIFEST" />
