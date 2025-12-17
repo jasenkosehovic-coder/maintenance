@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+
+.crew-box {
+  border: 1px dashed #e4e7ed;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.section-box {
+  border: 1px solid #e4e7ed;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.ng-select.is-invalid .ng-select-container {
+  border-color: #e55353;
+}

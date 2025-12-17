@@ -38,7 +38,6 @@ import { AuthService } from '../../auth/shared/auth.service';
     FormsModule,
     NgIf
   ]
-  ]
 })
 export class LoginComponent {
   username = '';
