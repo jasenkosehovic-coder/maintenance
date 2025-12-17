@@ -8,11 +8,6 @@ export interface FlightTypeOption {
   name: string;
 }
 
-export interface CaptainOption {
-  code: string;
-  name: string;
-}
-
 export interface EngineOption {
   id: string;
   name: string;
@@ -29,10 +24,9 @@ export interface ComponentOption {
 }
 
 export interface AtlOptionsResponse {
-  lastAtlNumber: number;
+  lastAtlNumber: string;
   airports: AirportOption[];
   flightTypes: FlightTypeOption[];
-  captains: CaptainOption[];
   engines: EngineOption[];
   ataChapters: AtaChapterOption[];
   components: ComponentOption[];

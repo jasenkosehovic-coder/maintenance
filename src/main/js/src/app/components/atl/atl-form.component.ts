@@ -19,7 +19,6 @@ import { AtlService } from './atl.service';
 import {
   AtlOptionsResponse,
   AtlPayload,
-  CaptainOption,
   AirportOption,
   FlightTypeOption,
   EngineOption,
@@ -56,11 +55,10 @@ export class AtlFormComponent implements OnInit {
   atlForm!: FormGroup;
   airports: AirportOption[] = [];
   flightTypes: FlightTypeOption[] = [];
-  captains: CaptainOption[] = [];
   engines: EngineOption[] = [];
   ataChapters: AtaChapterOption[] = [];
   components: ComponentOption[] = [];
-  nextAtlNumber = 1;
+  nextAtlNumber = "";
   airportSearch = (term: string, item: AirportOption): boolean => {
     if (!term) {
       return true;
@@ -250,11 +248,10 @@ export class AtlFormComponent implements OnInit {
       next: (data: AtlOptionsResponse) => {
         this.airports = data.airports;
         this.flightTypes = data.flightTypes;
-        this.captains = data.captains;
         this.engines = data.engines || [];
         this.ataChapters = data.ataChapters || [];
         this.components = data.components || [];
-        this.nextAtlNumber = data.lastAtlNumber + 1;
+        this.nextAtlNumber = data.lastAtlNumber;
         this.patchAtlNumber();
       },
       error: () => {
@@ -309,13 +306,13 @@ export class AtlFormComponent implements OnInit {
   }
 
   private patchAtlNumber(): void {
-    this.atlForm.get('atlNumber')?.setValue(this.formatAtlNumber(this.nextAtlNumber));
+    this.atlForm.get('atlNumber')?.setValue(this.nextAtlNumber);
   }
 
   private resetForm(saveAtl: boolean): void {
     this.resetOilService();
     this.atlForm.reset({
-      atlNumber: saveAtl ? this.formatAtlNumber(this.nextAtlNumber) : '',
+      atlNumber: saveAtl ? this.atlForm?.get('atlNumber')?.value : '',
       flightNumber: '',
       flightDate: saveAtl ? this.atlForm?.get('flightDate')?.value : '',
       departure: '',
@@ -560,10 +557,6 @@ export class AtlFormComponent implements OnInit {
 
   private pad(value: number): string {
     return value.toString().padStart(2, '0');
-  }
-
-  private formatAtlNumber(value: number): string {
-    return value.toString().padStart(6, '0');
   }
 
   get melCatBDueLabel(): string {

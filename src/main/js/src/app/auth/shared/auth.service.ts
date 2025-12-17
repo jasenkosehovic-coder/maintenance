@@ -67,30 +67,30 @@ export class AuthService {
   }
 
   private storeTokens(response: LoginResponse): void {
-    localStorage.setItem('authenticationToken', response.authenticationToken);
-    localStorage.setItem('username', response.username);
-    localStorage.setItem('refreshToken', response.refreshToken);
-    localStorage.setItem('expiresAt', response.expiresAt.toString());
+    sessionStorage.setItem('authenticationToken', response.authenticationToken);
+    sessionStorage.setItem('username', response.username);
+    sessionStorage.setItem('refreshToken', response.refreshToken);
+    sessionStorage.setItem('expiresAt', response.expiresAt.toString());
   }
 
   private storeDataTokens(response: LoginDataResponse): void {
 
-    localStorage.setItem('authenticationToken', response.authenticationToken);
-    localStorage.setItem('refreshToken', response.refreshToken);
-    localStorage.setItem('expiresAt', response.expiresAt.toString());
-    localStorage.setItem('username', response.username);
+    sessionStorage.setItem('authenticationToken', response.authenticationToken);
+    sessionStorage.setItem('refreshToken', response.refreshToken);
+    sessionStorage.setItem('expiresAt', response.expiresAt.toString());
+    sessionStorage.setItem('username', response.username);
 
-    localStorage.setItem('companyId', response.companyId?.toString() ?? '');
-    localStorage.setItem('companyName', response.companyName ?? '');
-    localStorage.setItem('firstName', response.firstName ?? '');
-    localStorage.setItem('lastName', response.lastName ?? '');
+    sessionStorage.setItem('companyId', response.companyId?.toString() ?? '');
+    sessionStorage.setItem('companyName', response.companyName ?? '');
+    sessionStorage.setItem('firstName', response.firstName ?? '');
+    sessionStorage.setItem('lastName', response.lastName ?? '');
 
     // Roles kao JSON array
     if (response.roles) {
-      localStorage.setItem('roles', JSON.stringify(response.roles));
+      sessionStorage.setItem('roles', JSON.stringify(response.roles));
     }
     if (response.userMessageList) {
-      localStorage.setItem('userMessageList', JSON.stringify(response.userMessageList));
+      sessionStorage.setItem('userMessageList', JSON.stringify(response.userMessageList));
     }
   }
 
@@ -113,18 +113,18 @@ export class AuthService {
       });
     }
 
-    localStorage.removeItem('username');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('expiresAt');
-    localStorage.removeItem('authenticationToken');
+    sessionStorage.removeItem('username');
+    sessionStorage.removeItem('refreshToken');
+    sessionStorage.removeItem('expiresAt');
+    sessionStorage.removeItem('authenticationToken');
 
-    localStorage.removeItem('companyId');
-    localStorage.removeItem('companyName');
-    localStorage.removeItem('firstName');
-    localStorage.removeItem('lastName');
+    sessionStorage.removeItem('companyId');
+    sessionStorage.removeItem('companyName');
+    sessionStorage.removeItem('firstName');
+    sessionStorage.removeItem('lastName');
 
-    localStorage.removeItem('roles');
-    localStorage.removeItem('userMessageList');
+    sessionStorage.removeItem('roles');
+    sessionStorage.removeItem('userMessageList');
     this.clearTokenRefreshTimer();
     this.router.navigate(['/login']);
   }
@@ -136,14 +136,14 @@ export class AuthService {
   }
 
   getJwtToken() {
-    return localStorage.getItem('authenticationToken');
+    return sessionStorage.getItem('authenticationToken');
   }
 
   getUserName() {
-    return localStorage.getItem('username');
+    return sessionStorage.getItem('username');
   }
   getRefreshToken() {
-    return localStorage.getItem('refreshToken');
+    return sessionStorage.getItem('refreshToken');
   }
 
   isLoggedIn(): boolean {
@@ -151,7 +151,7 @@ export class AuthService {
   }
 
   getExpiresAt(): string | null {
-    return localStorage.getItem('expiresAt');
+    return sessionStorage.getItem('expiresAt');
   }
 
   getRolesByJwt(): string[] {
@@ -167,28 +167,28 @@ export class AuthService {
   }
 
   getCompanyId(): number | null {
-    const value = localStorage.getItem('companyId');
+    const value = sessionStorage.getItem('companyId');
     return value ? Number(value) : null;
   }
 
   getCompanyName(): string {
-    return localStorage.getItem('companyName') ?? '';
+    return sessionStorage.getItem('companyName') ?? '';
   }
 
   getFirstName(): string {
-    return localStorage.getItem('firstName') ?? '';
+    return sessionStorage.getItem('firstName') ?? '';
   }
 
   getLastName(): string {
-    return localStorage.getItem('lastName') ?? '';
+    return sessionStorage.getItem('lastName') ?? '';
   }
 
   getRoles(): string[] {
-    return JSON.parse(localStorage.getItem('roles') ?? '[]');
+    return JSON.parse(sessionStorage.getItem('roles') ?? '[]');
   }
 
   getUserMessages(): UserMessageDTO[] {
-    return JSON.parse(localStorage.getItem('userMessageList') ?? '[]');
+    return JSON.parse(sessionStorage.getItem('userMessageList') ?? '[]');
   }
 
 }

@@ -9,10 +9,14 @@ import { environment } from '../../../environments/environment';
 })
 export class AtlService {
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   loadOptions(): Observable<AtlOptionsResponse> {
     return this.http.get<AtlOptionsResponse>('assets/data/atl-data.json');
+  }
+
+  loadAtlOptions(code: string): Observable<AtlOptionsResponse> {
+    return this.http.get<AtlOptionsResponse>(`${environment.apiUrl}/atl/${code}`);
   }
 
   saveAtl(payload: AtlPayload): Observable<unknown> {

@@ -336,13 +336,17 @@
           <h6 class="section-title">Defect and mechanical discrepancies details</h6>
           <div class="row g-3">
             <div class="col-md-3">
-              <label cFormLabel for="ataChapter">ATA chapter</label>
-              <select cSelect id="ataChapter" formControlName="ataChapter">
+              <label cFormLabel for="ataChapter">ATA chapter *</label>
+              <select cSelect id="ataChapter" formControlName="ataChapter" required
+                [class.is-invalid]="isInvalid('defect.ataChapter')">
                 <option value="" disabled>Select ATA chapter</option>
                 <option *ngFor="let chapter of ataChapters" [value]="chapter.code">
                   {{ chapter.code }} - {{ chapter.name }}
                 </option>
               </select>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('defect.ataChapter')">
+                ATA chapter is required.
+              </div>
             </div>
             <div class="col-md-9">
               <label cFormLabel for="defectNotes">Note</label>
@@ -505,8 +509,13 @@
           <h6 class="section-title">Structural repair manual</h6>
           <div class="row g-3">
             <div class="col-12">
-              <label cFormLabel for="srmNote">Note</label>
-              <textarea cFormControl id="srmNote" rows="3" formControlName="note"></textarea>
+              <label cFormLabel for="srmNote">Note *</label>
+              <textarea cFormControl id="srmNote" rows="3" formControlName="note" required
+                [class.is-invalid]="isInvalid('srm.note')">
+              </textarea>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('srm.note')">
+                SRM note is required.
+              </div>
             </div>
           </div>
         </div>
@@ -524,8 +533,13 @@
           <h6 class="section-title">Aircraft maintenance manual</h6>
           <div class="row g-3">
             <div class="col-12">
-              <label cFormLabel for="ammNote">Note</label>
-              <textarea cFormControl id="ammNote" rows="3" formControlName="note"></textarea>
+              <label cFormLabel for="ammNote">Note *</label>
+              <textarea cFormControl id="ammNote" rows="3" formControlName="note" required
+                [class.is-invalid]="isInvalid('amm.note')">
+              </textarea>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('amm.note')">
+                AMM note is required.
+              </div>
             </div>
           </div>
         </div>
