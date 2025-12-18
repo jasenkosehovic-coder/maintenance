@@ -8,13 +8,13 @@
   border-radius: 4px;
 }
 
-/* sprečava lomljenje header teksta */
+/* prevents header text wrapping */
 .col-header,
 .col-filter {
   white-space: nowrap;
 }
 
-/* checkbox i actions fiksne širine */
+/* checkbox i actions fixed width */
 .col-checkbox {
   width: 20px;
   min-width: 20px;
@@ -26,13 +26,13 @@
   white-space: nowrap;
 }
 
-/* širine po tipu kolone */
+/* width per column type */
 .col-text {
   max-width: 200px;
   min-width: 160px;
 }
 
-/* generična ćelija sa trunciranjem */
+/* cell with truncation */
 .cell-text {
   display: inline-block;
   max-width: 190px;
@@ -70,7 +70,7 @@
   text-align: center;
 }
 
-/* manji tekst u date filteru */
+/* data filter */
 .date-filter-text {
   max-width: 80px;
   overflow: hidden;
@@ -79,7 +79,7 @@
 }
 
 /* ========================= */
-/*  HEADER RED (first row)   */
+/*  HEADER (first row)   */
 /* ========================= */
 
 thead tr:first-child {
@@ -96,7 +96,7 @@ thead tr:first-child {
 }
 
 /* ========================= */
-/*  FILTER RED (second row)  */
+/*  FILTER (second row)  */
 /* ========================= */
 
 thead tr:nth-child(2) {
@@ -121,7 +121,7 @@ thead tr:nth-child(2) {
   }
 }
 
-// boja headera + filter reda
+// color for header and filter rows in light theme
 :host ::ng-deep table thead tr:first-child {
   background-color: #f0f4ff;
 }

@@ -9,7 +9,13 @@
   pointer-events: none;
 }
 
+:host {
+  display: contents !important;
+  width: 100%;
+}
+
 .crud-table-container {
+  display: contents !important;
   width: 100%;
 }
 
@@ -19,13 +25,13 @@
   border-radius: 4px;
 }
 
-/* sprečava lomljenje header teksta */
+/* prevents header text wrapping */
 .col-header,
 .col-filter {
   white-space: nowrap;
 }
 
-/* checkbox i actions fiksne širine */
+/* checkbox i actions fixed width */
 .col-checkbox {
   width: 20px;
   min-width: 20px;
@@ -37,13 +43,14 @@
   white-space: nowrap;
 }
 
-/* širine po tipu kolone */
+/* width per column type */
 .col-text {
   max-width: 200px;
-  min-width: 160px;
+  min-width: 110px;
+  text-align: center;
 }
 
-/* generična ćelija sa trunciranjem */
+/* generic cell with truncation */
 .cell-text {
   display: inline-block;
   max-width: 190px;
@@ -81,7 +88,13 @@
   text-align: center;
 }
 
-/* manji tekst u date filteru */
+.col-time {
+  max-width: 110px;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* smaller text in date filter */
 .date-filter-text {
   max-width: 80px;
   overflow: hidden;
@@ -90,11 +103,11 @@
 }
 
 /* ========================= */
-/*  HEADER RED (first row)   */
+/*  HEADER (first row)   */
 /* ========================= */
 
 thead tr:first-child {
-  background-color: #51607a;          // svijetloplava pozadina
+  background-color: #51607a;
   border-bottom: 2px solid #bcd3ff;
 
   th {
@@ -107,11 +120,11 @@ thead tr:first-child {
 }
 
 /* ========================= */
-/*  FILTER RED (second row)  */
+/*  FILTER (second row)  */
 /* ========================= */
 
 thead tr:nth-child(2) {
-  background-color: #6074a3;          // lagana nijansa
+  background-color: #6074a3;
   border-bottom: 2px solid #5b73ae;
 
   th {
@@ -161,7 +174,7 @@ thead tr:nth-child(2) {
   color: white !important;
 }
 
-// boja headera + filter reda
+// Header and Filter background colors
 :host ::ng-deep table thead tr:first-child {
   background-color: #f0f4ff;
 }
@@ -170,7 +183,7 @@ thead tr:nth-child(2) {
   background-color: #f8f9fc;
 }
 
-// kalendar aktivan filter
+// calendar button styles
 .date-active {
   background-color: #b7c6dc !important;
   border-color: #0d6efd !important;
@@ -181,7 +194,7 @@ thead tr:nth-child(2) {
   color: #fff !important;
 }
 
-/* Hover efekat */
+/* Hover effect */
 .date-btn:hover {
   background-color: #d9e5ff;
 }
@@ -190,7 +203,7 @@ thead tr:nth-child(2) {
   background-color: #3c5585;
 }
 
-/* Tekst pored ikonice (selected date) */
+/* (selected date) */
 .date-filter-text {
   font-size: 0.75rem;
   color: #4a5b78;

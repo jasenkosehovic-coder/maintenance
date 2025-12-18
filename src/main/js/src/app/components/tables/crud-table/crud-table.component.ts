@@ -27,10 +27,10 @@ import autoTable from 'jspdf-autotable';
     ModalTitleDirective,
     ButtonCloseDirective,
     ModalBodyComponent,
-    TooltipDirective              // ✅ za tooltip na error
+    TooltipDirective
   ],
   templateUrl: './crud-table.component.html',
-  styleUrl: './crud-table.component.scss',
+  styleUrls: ['./crud-table.component.scss'],
   providers: [IconSetService]
 })
 export class CrudTableComponent implements AfterViewInit {
@@ -50,8 +50,8 @@ export class CrudTableComponent implements AfterViewInit {
   };
   @Input() exportName: string = 'Table Export';
 
-  /** spinner & disable dugmadi tokom request-a */
-  @Input() saving = false;             // ✅ parent može postaviti dok radi API
+  /** spinner & disable request-a */
+  @Input() saving = false;
 
   /** CRUD eventovi (za buduće API pozive / optimistic update) */
   @Output() selectionChange = new EventEmitter<any[]>();
@@ -79,10 +79,9 @@ export class CrudTableComponent implements AfterViewInit {
   editMode: 'add' | 'edit' | null = null;
   editModel: any = {};
   editingIndex: number | null = null;
-  isSubmitting = false; // spinner & disable dugmadi
-  // autofocus na prvo polje
-  @ViewChildren('crudFieldInput') crudFieldInputs!: QueryList<ElementRef<HTMLElement>>; // ✅
-  // mapa: naziv kolone -> { from?: string; to?: string }
+  isSubmitting = false; // spinner & disable
+
+  @ViewChildren('crudFieldInput') crudFieldInputs!: QueryList<ElementRef<HTMLElement>>;
   private dateFilters: Record<string, { from?: string; to?: string }> = {};
 
   constructor(public iconSet: IconSetService) {
@@ -91,6 +90,61 @@ export class CrudTableComponent implements AfterViewInit {
 
   private pad(v: number): string {
     return v < 10 ? '0' + v : '' + v;
+  }
+
+  private toInputTime(value: string | null | undefined): string | null {
+    if (!value) return null;
+
+    const s = String(value).trim();
+
+    if (/^\d{2}:\d{2}$/.test(s)) {
+      return s;
+    }
+
+    // HH:mm:ss -> HH:mm
+    if (/^\d{2}:\d{2}:\d{2}$/.test(s)) {
+      return s.substring(0, 5);
+    }
+
+    // ISO string -> extract HH:mm
+    const tIdx = s.indexOf('T');
+    if (tIdx >= 0 && s.length >= tIdx + 6) {
+      const maybe = s.substring(tIdx + 1, tIdx + 6);
+      if (/^\d{2}:\d{2}$/.test(maybe)) {
+        return maybe;
+      }
+    }
+
+    // H:mm -> pad hour
+    if (/^\d{1,2}:\d{2}$/.test(s)) {
+      const [hh, mi] = s.split(':');
+      const hhn = Number(hh);
+      if (!Number.isNaN(hhn)) {
+        return `${this.pad(hhn)}:${mi}`;
+      }
+    }
+
+    return null;
+  }
+
+  private fromInputTime(value: string | null | undefined): string | null {
+    if (!value) return null;
+    return this.toInputTime(value);
+  }
+
+  private parseTimeToMinutes(value: string | null | undefined): number | null {
+    if (!value) return null;
+
+    const s = String(value).trim();
+    const hhmm = this.toInputTime(s);
+    if (!hhmm) return null;
+
+    const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(hhmm);
+    if (!m) return null;
+
+    const hh = Number(m[1]);
+    const mi = Number(m[2]);
+    return hh * 60 + mi;
   }
 
   private getExportDateTimeString(): string {
@@ -105,7 +159,7 @@ export class CrudTableComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    // fokus nakon što se modal pojavi
+    // fokus modal
     this.focusFirstField();
   }
 
@@ -254,15 +308,15 @@ export class CrudTableComponent implements AfterViewInit {
 
   confirmDelete(): void {
     if (this.deleteMode === 'single' && this.itemToDelete) {
-      // lokalno brisanje
+      // local deletion
       this.data = this.data.filter(d => d !== this.itemToDelete);
-      this.delete.emit(this.itemToDelete);            // ✅ event za parent
+      this.delete.emit(this.itemToDelete);
     }
 
     if (this.deleteMode === 'multiple') {
       const toDelete = Array.from(this.selectedSet);
       this.data = this.data.filter(d => !this.selectedSet.has(d));
-      this.deleteMany.emit(toDelete);                 // ✅ event za parent
+      this.deleteMany.emit(toDelete);
     }
     this.selectedSet.clear();
     this.deleteModalVisible = false;
@@ -282,6 +336,7 @@ export class CrudTableComponent implements AfterViewInit {
     this.fields.forEach(f => {
       if (f.type === 'boolean') this.editModel[f.key] = false;
       else if (f.type === 'date') this.editModel[f.key] = this.toInputDate(null);
+      else if (f.type === 'time') this.editModel[f.key] = this.toInputTime(null) || '';
       else this.editModel[f.key] = '';
     });
 
@@ -293,14 +348,18 @@ export class CrudTableComponent implements AfterViewInit {
     this.editMode = 'edit';
     this.editModel = { ...row };
 
-    // ako je date, konvertuj za input
     this.fields
       .filter(f => f.type === 'date')
       .forEach(f => {
         this.editModel[f.key] = this.toInputDate(this.editModel[f.key]);
       });
 
-    // nađi index
+    this.fields
+      .filter(f => f.type === 'time')
+      .forEach(f => {
+        this.editModel[f.key] = this.toInputTime(this.editModel[f.key]) || '';
+      });
+
     this.editingIndex = this.data.indexOf(row);
     this.editModalVisible = true;
     this.focusFirstField();
@@ -333,7 +392,7 @@ export class CrudTableComponent implements AfterViewInit {
 
     this.isSubmitting = true;
 
-    // pripremi payload
+    // pripare payload
     const payload = { ...this.editModel };
 
     this.fields
@@ -342,7 +401,13 @@ export class CrudTableComponent implements AfterViewInit {
         payload[f.key] = this.fromInputDate(payload[f.key]);
       });
 
-    // ovdje bi inače išao API poziv (optimistic update + EventEmitter)
+    this.fields
+      .filter(f => f.type === 'time')
+      .forEach(f => {
+        payload[f.key] = this.fromInputTime(payload[f.key]);
+      });
+
+    // APT call (optimistic update + EventEmitter)
     if (this.editMode === 'add') {
       this.data = [...this.data, payload];
       this.add.emit(payload);
@@ -359,29 +424,26 @@ export class CrudTableComponent implements AfterViewInit {
     this.editingIndex = null;
   }
 
-  // --------------------- VALIDACIJA & PORUKE ---------------------
+  // --------------------- VALIDATION AND MESSAGES ---------------------
   private toInputDate(value: string | null | undefined): string | null {
     if (!value) return null;
 
-    // ako dolazi kao DD.MM.YYYY -> konverzija u YYYY-MM-DD
+    // DD.MM.YYYY -> konverzija u YYYY-MM-DD
     if (/^\d{2}\.\d{2}\.\d{4}$/.test(value)) {
       const [dd, mm, yyyy] = value.split('.');
       return `${yyyy}-${mm}-${dd}`;
     }
 
-    // ako je ISO (npr. 2025-12-08T12:34:56Z) -> uzmi samo datum
+    // ISO (2025-12-08T12:34:56Z) -> datum
     if (value.includes('T')) {
       return value.substring(0, 10);
     }
-
-    // pod pretpostavkom da je već YYYY-MM-DD
     return value;
   }
 
 
   private fromInputDate(value: string | null | undefined): string | null {
     if (!value) return null;
-    // value je već 'YYYY-MM-DD' iz <input type="date">
     return value;
   }
 
@@ -396,6 +458,8 @@ export class CrudTableComponent implements AfterViewInit {
         return 'Please enter a valid number.';
       case 'date':
         return 'Please enter a valid date.';
+      case 'time':
+        return 'Please enter a valid time (hh:mm).';
       default:
         return 'This field is required.';
     }
@@ -435,7 +499,7 @@ export class CrudTableComponent implements AfterViewInit {
     const value = control.value;
     let errors: any = { ...(control.errors || {}) };
 
-    // ---------- broj: custom min/max ----------
+    // ---------- custom min/max ----------
     if (f.type === 'number') {
       const num =
         value !== null && value !== undefined && value !== ''
@@ -455,7 +519,7 @@ export class CrudTableComponent implements AfterViewInit {
       }
     }
 
-    // ---------- datum: custom min/max ----------
+    // ---------- date: custom min/max ----------
     if (f.type === 'date') {
       delete errors['min'];
       delete errors['max'];
@@ -465,20 +529,16 @@ export class CrudTableComponent implements AfterViewInit {
 
         const s = String(v).trim();
 
-        // očekujemo 'YYYY-MM-DD' (tvoj standard)
         if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
           const [yyyy, mm, dd] = s.split('-');
           return new Date(Number(yyyy), Number(mm) - 1, Number(dd));
         }
-
-        // ako dođe ISO 'YYYY-MM-DDTHH:mm:ss'
         if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
           const iso = s.substring(0, 10);
           const [yyyy, mm, dd] = iso.split('-');
           return new Date(Number(yyyy), Number(mm) - 1, Number(dd));
         }
 
-        // fallback – nepoznat format
         return null;
       };
 
@@ -497,7 +557,34 @@ export class CrudTableComponent implements AfterViewInit {
       }
     }
 
-    // ---------- primijeni rezultate ----------
+    // ---------- time: HH:mm custom validation + min/max ----------
+    if (f.type === 'time') {
+      delete errors['min'];
+      delete errors['max'];
+      delete errors['pattern'];
+
+      const v = value !== null && value !== undefined ? String(value).trim() : '';
+      if (v) {
+        const normalized = this.toInputTime(v);
+        if (!normalized || !/^([01]\d|2[0-3]):([0-5]\d)$/.test(normalized)) {
+          errors['pattern'] = true;
+        } else {
+          const minutes = this.parseTimeToMinutes(normalized);
+          const minMinutes = typeof f.min === 'string' ? this.parseTimeToMinutes(String(f.min)) : null;
+          const maxMinutes = typeof f.max === 'string' ? this.parseTimeToMinutes(String(f.max)) : null;
+
+          if (minutes !== null) {
+            if (minMinutes !== null && minutes < minMinutes) {
+              errors['min'] = { min: f.min, actual: value };
+            }
+            if (maxMinutes !== null && minutes > maxMinutes) {
+              errors['max'] = { max: f.max, actual: value };
+            }
+          }
+        }
+      }
+    }
+
     if (Object.keys(errors).length === 0) {
       control.setErrors(null);
     } else {
@@ -511,17 +598,20 @@ export class CrudTableComponent implements AfterViewInit {
       return null;
     }
 
-    // za date očekujemo string u formatu 'YYYY-MM-DD' ili nešto što možemo srezati na 10 znakova
     if (f.type === 'date') {
       const v = String(f.min);
-      // ako dolazi sa vremenom (ISO), uzmi samo datum
       if (v.length >= 10) {
         return v.substring(0, 10); // yyyy-MM-dd
       }
       return v;
     }
 
-    // za number/email/text => sve je string, HTML min/max svakako su string atributi
+    if (f.type === 'time') {
+      const v = String(f.min);
+      return this.toInputTime(v) || v.substring(0, 5);
+    }
+
+    // for number/email/text => string, HTML min/max string
     return String(f.min);
   }
 
@@ -536,6 +626,11 @@ export class CrudTableComponent implements AfterViewInit {
         return v.substring(0, 10); // yyyy-MM-dd
       }
       return v;
+    }
+
+    if (f.type === 'time') {
+      const v = String(f.max);
+      return this.toInputTime(v) || v.substring(0, 5);
     }
 
     return String(f.max);
@@ -590,6 +685,21 @@ export class CrudTableComponent implements AfterViewInit {
       }
 
       // NUMBER – exact match
+      // TIME -> contains (HH:mm)
+      if (type === 'time') {
+        const term = String(rawFilter ?? '').trim().toLowerCase();
+        if (!term) continue;
+
+        const normalizedTerm = (this.toInputTime(term) || term).toLowerCase();
+
+        result = result.filter(row => {
+          const cell = row[col];
+          const normalizedCell = (this.toInputTime(cell) || (cell != null ? String(cell) : '')).toLowerCase();
+          return normalizedCell.includes(normalizedTerm);
+        });
+        continue;
+      }
+
       if (type === 'number') {
         if (rawFilter === null || rawFilter === undefined || rawFilter === '') continue;
         const target = Number(rawFilter);
@@ -621,7 +731,6 @@ export class CrudTableComponent implements AfterViewInit {
         continue;
       }
 
-      // DATE – od–do, ISO 'yyyy-MM-dd'
       if (type === 'date') {
         const filterObj = rawFilter as { from?: string; to?: string };
         if (!filterObj || (!filterObj.from && !filterObj.to)) continue;
@@ -633,8 +742,7 @@ export class CrudTableComponent implements AfterViewInit {
           const val = row[col];
           if (!val) return false;
 
-          // koristimo postojeću helper metodu koja ti normalizira u 'yyyy-MM-dd'
-          const rowDate = this.toInputDate(val); // već imaš ovu metodu
+          const rowDate = this.toInputDate(val);
           if (!rowDate) return false;
 
           if (from && rowDate < from) return false;
@@ -645,7 +753,6 @@ export class CrudTableComponent implements AfterViewInit {
         continue;
       }
 
-      // DEFAULT – ponašaj se kao text
       const term = String(rawFilter ?? '').trim().toLowerCase();
       if (!term) continue;
       result = result.filter(row => {
@@ -654,7 +761,7 @@ export class CrudTableComponent implements AfterViewInit {
       });
     }
 
-    // 2. date od–do filteri
+    // 2. date frop–to filteri
     for (const [col, range] of Object.entries(this.dateFilters)) {
       if (!range.from && !range.to) continue;
 
@@ -663,9 +770,7 @@ export class CrudTableComponent implements AfterViewInit {
 
         if (!raw) return false;
 
-        // pretpostavljamo da je vrijednost u formatu 'YYYY-MM-DD'
-        // ili 'YYYY-MM-DDTHH:mm:ss'
-        const val: string = String(raw).substring(0, 10); // uzmi samo datum
+        const val: string = String(raw).substring(0, 10);
 
         if (range.from && val < range.from) {
           return false;
@@ -680,7 +785,7 @@ export class CrudTableComponent implements AfterViewInit {
     return result;
   }
 
-  // vrati ili inicijalizuj filter za kolonu
+  // back date filter object
   getDateFilter(col: string): { from?: string; to?: string } {
     if (!this.dateFilters[col]) {
       this.dateFilters[col] = {};
@@ -694,22 +799,19 @@ export class CrudTableComponent implements AfterViewInit {
     this.currentPage = 1;
   }
 
-  // otvori native date picker
+  // open date picker
   openDatePicker(input: HTMLInputElement): void {
-    // moderne verzije Chrome/Edge/Opera imaju showPicker()
     if ((input as any).showPicker) {
       (input as any).showPicker();
     } else {
-      // fallback: fokus + click
       input.focus();
       input.click();
     }
   }
 
   clearAllFilters(): void {
-    // reset text/number/email/select filtera
+    // reset text/number/email/select
     this.filters = {};
-    // reset date od–do filtera
     this.dateFilters = {};
     this.currentPage = 1;
   }
@@ -721,6 +823,8 @@ export class CrudTableComponent implements AfterViewInit {
         return 'col-number';
       case 'date':
         return 'col-date';
+      case 'time':
+        return 'col-time';
       case 'boolean':
         return 'col-boolean';
       case 'email':
@@ -740,7 +844,7 @@ export class CrudTableComponent implements AfterViewInit {
     const total = this.totalPages;
     const current = this.currentPage;
 
-    const maxVisible = 10; // koliko brojeva maksimalno prikazujemo
+    const maxVisible = 10;
 
     if (total <= maxVisible) {
       return Array.from({ length: total }, (_, i) => i + 1);
@@ -748,7 +852,7 @@ export class CrudTableComponent implements AfterViewInit {
 
     const pages: number[] = [];
 
-    pages.push(1); // uvijek prva
+    pages.push(1);
 
     let start = Math.max(2, current - 1);
     let end = Math.min(total - 1, current + 1);
@@ -765,7 +869,7 @@ export class CrudTableComponent implements AfterViewInit {
       pages.push(i);
     }
 
-    pages.push(total); // uvijek zadnja
+    pages.push(total);
 
     return pages;
   }
@@ -784,7 +888,7 @@ export class CrudTableComponent implements AfterViewInit {
     return field?.label || key;
   }
 
-  private formatCellValue(key: string, row: any): string {
+  formatCellValue(key: string, row: any): string {
     const field = this.fields.find(f => f.key === key);
     const value = row[key];
 
@@ -792,40 +896,42 @@ export class CrudTableComponent implements AfterViewInit {
       return value ? 'Yes' : 'No';
     }
 
-    // ako želiš npr. custom format za date, možeš dodati ovdje
     if (field?.type === 'date') {
       return value || '';
+    }
+
+    if (field?.type === 'time') {
+      return this.toInputTime(value) || (value || '');
     }
 
     return value != null ? String(value) : '';
   }
 
   exportFilteredToCsv(): void {
-    // 1. Uzmemo trenutno filtrirane podatke (svi redovi koji prolaze filter)
+    // 1. filtered data
     const rows = this.filteredData;
 
     if (!rows || rows.length === 0) {
-      // nema ništa za eksportovati, možeš tu baciti toastr ili alert
       console.warn('No filtered data to export.');
       return;
     }
 
-    // 2. Headeri (ključevi) → ako želiš da ne exporta npr. 'id', možeš to filtrirati
+    // 2. Header keys
     const exportHeaders = this.headers;
 
-    // 3. Header row (labeli)
+    // 3. Header row (labels)
     const headerLabels = exportHeaders.map(h => this.getHeaderLabel(h));
 
     const csvRows: string[] = [];
 
-    // dodaj header red
+    // add header row
     csvRows.push(
       headerLabels
         .map(v => `"${(v ?? '').toString().replace(/"/g, '""')}"`)
         .join(',')
     );
 
-    // 4. Data redovi
+    // 4. Data rows
     for (const row of rows) {
       const values = exportHeaders.map(h => {
         const cell = this.formatCellValue(h, row);
@@ -835,7 +941,7 @@ export class CrudTableComponent implements AfterViewInit {
       csvRows.push(values.join(','));
     }
 
-    // 5. Napravi blob i download link
+    // 5. create blob and trigger download
     const csvContent = csvRows.join('\r\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
 
@@ -853,8 +959,8 @@ export class CrudTableComponent implements AfterViewInit {
   }
 
   exportPdf(): void {
-    // koristi trenutno FILTRIRANE podatke (bez paginacije, sve stranice)
-    const rows = this.filteredData;   // ako želiš i sort, možeš this.sortedData
+    // filtered data
+    const rows = this.filteredData;
 
     if (!rows || rows.length === 0) {
       return;
@@ -862,7 +968,7 @@ export class CrudTableComponent implements AfterViewInit {
 
     const doc = new jsPDF('l', 'mm', 'a4'); // landscape A4
 
-    // 1) Pripremi meta podatke za header
+    // 1) Pripare header
     const exportDateTime = this.getExportDateTimeString();
     const companyName = sessionStorage.getItem('company') || 'Company';
     const title = this.exportName || 'Table Export';
@@ -874,15 +980,13 @@ export class CrudTableComponent implements AfterViewInit {
     }
     doc.text(`Date: ${exportDateTime}`, 14, 28);
 
-    // 2) Pripremi kolone za autoTable
-    //   - broj kolona (#)
-    //   - NE izbacujemo 'id' – koristimo sve header-e
+    // 2) Pripare columns
     const columns = [
       { header: '#', dataKey: '__idx' },
       ...this.headers.map(h => ({ header: h, dataKey: h }))
     ];
 
-    // 3) Pripremi body: svaki red dobija __idx = redni broj
+    // 3) Pripare body
     const body = rows.map((row, index) => {
       return {
         __idx: index + 1,
@@ -890,7 +994,7 @@ export class CrudTableComponent implements AfterViewInit {
       };
     });
 
-    // 4) Pozovi autoTable sa footerom Page X of Y
+    // 4) footer Page X of Y
     autoTable(doc, {
       columns,
       body,
@@ -906,7 +1010,7 @@ export class CrudTableComponent implements AfterViewInit {
       },
       didDrawPage: (data) => {
         // page footer: Page X of Y
-        const pageCurrent = data.pageNumber;              // ✅
+        const pageCurrent = data.pageNumber;
 
         doc.setFontSize(9);
         const footerText = `Page ${pageCurrent}`;
@@ -919,7 +1023,7 @@ export class CrudTableComponent implements AfterViewInit {
       }
     });
 
-    // 5) Naziv fajla
+    // 5) name file and save
     const safeTitle = (title || 'export').replace(/\s+/g, '_');
     const fileName = `${safeTitle}_${exportDateTime.replace(/[:\s]/g, '-')}.pdf`;
 

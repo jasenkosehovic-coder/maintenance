@@ -1,9 +1,9 @@
-<!-- WRAPPER sa horizontalnim scrollom -->
+<!-- WRAPPER with scroll -->
 <div class="crud-table-container">
   <div class="crud-table-scroll">
     <table cTable hover>
       <thead>
-        <!-- Header row (select all + actions + kolone) -->
+        <!-- Header row (select all + actions + columns) -->
         <tr>
           <!-- master checkbox -->
           <th class="col-checkbox">
@@ -30,7 +30,6 @@
 
         <!-- Filter row -->
         <tr>
-          <!-- prazna ćelija za checkboxes -->
           <th class="col-checkbox">
             <div class="d-flex justify-content-end align-items-center">
               <!-- Clear all filters -->
@@ -69,6 +68,10 @@
                 <input *ngSwitchCase="'number'" type="number" class="form-control form-control-sm"
                   [(ngModel)]="filters[h]" (ngModelChange)="onFilterChange()" [placeholder]="'='" />
 
+                <!-- TIME filter -->
+                <input *ngSwitchCase="'time'" type="time" class="form-control form-control-sm" [(ngModel)]="filters[h]"
+                  (ngModelChange)="onFilterChange()" />
+
                 <!-- BOOLEAN filter: All / Yes / No -->
                 <select *ngSwitchCase="'boolean'" class="form-select form-select-sm" [ngModel]="filters[h] || 'all'"
                   (ngModelChange)="onBooleanFilterChange(h, $event)">
@@ -86,7 +89,7 @@
                   </option>
                 </select>
 
-                <!-- DATE filter (tvoja verzija od–do) -->
+                <!-- DATE filter -->
                 <div *ngSwitchCase="'date'" class="d-flex flex-column gap-1">
                   <!-- HIDDEN FROM INPUT -->
                   <input #fromPicker class="date-filter-hidden-input" type="date"
@@ -96,7 +99,7 @@
                   <input #toPicker class="date-filter-hidden-input" type="date" [ngModel]="getDateFilter(h).to || ''"
                     (ngModelChange)="onDateFilterChange(h, $event, 'to')" />
 
-                  <!-- FROM/TO ikonice + kratki tekst -->
+                  <!-- FROM/TO icon -->
                   <div class="d-flex align-items-center">
                     <button type="button" class="btn btn-sm btn-outline-secondary p-1" cTooltip="From date"
                       [ngClass]="{ 'date-active': getDateFilter(h).from }" cTooltipPlacement="top"
@@ -112,7 +115,7 @@
                   </div>
                 </div>
 
-                <!-- default: običan text filter -->
+                <!-- default: text filter -->
                 <input *ngSwitchDefault type="text" class="form-control form-control-sm" [(ngModel)]="filters[h]"
                   (ngModelChange)="onFilterChange()" [placeholder]="'Filter ' + h" />
               </ng-container>
@@ -129,7 +132,7 @@
               (change)="toggleRow(row, $event)" />
           </td>
 
-          <!-- akcije -->
+          <!-- actions -->
           <td class="col-actions" *ngIf="showActionsColumn">
             <button type="button" *ngIf="actions.edit" class="btn btn-sm btn-outline-primary me-1"
               (click)="onEditClick(row)">
@@ -144,12 +147,12 @@
           <!-- data columns -->
           <td *ngFor="let h of headers" [ngClass]="getColClass(h)">
             <ng-container [ngSwitch]="getFieldType(h)">
-              <!-- boolean kao checkbox -->
+              <!-- boolean like checkbox -->
               <input *ngSwitchCase="'boolean'" type="checkbox" class="form-check-input" [checked]="!!row[h]" disabled />
 
-              <!-- ostali tipovi – truncirani tekst -->
-              <span *ngSwitchDefault class="cell-text" [title]="row[h]">
-                {{ row[h] }}
+              <!-- other types – truncated text -->
+              <span *ngSwitchDefault class="cell-text" [title]="formatCellValue(h, row)">
+                {{ formatCellValue(h, row) }}
               </span>
             </ng-container>
           </td>
@@ -174,8 +177,8 @@
       variant="outline" (click)="exportFilteredToCsv()" title="Export filtered to CSV">
       <svg cIcon name="cilSpreadsheet" size="sm" title="export filtered data"></svg>
     </button>
-    <button cButton type="button" *ngIf="actions.export" class="btn btn-sm btn-outline-primary me-1 ng-star-inserted" variant="outline"
-      (click)="exportPdf()" title="Export filtered to PDF">
+    <button cButton type="button" *ngIf="actions.export" class="btn btn-sm btn-outline-primary me-1 ng-star-inserted"
+      variant="outline" (click)="exportPdf()" title="Export filtered to PDF">
       <svg cIcon name="cilDescription" size="sm" title="export pdf"></svg>
     </button>
   </div>
@@ -219,7 +222,7 @@
     </ul>
   </nav>
 </div>
-
+<!--MODALS-->
 <!-- DELETE CONFIRMATION MODAL -->
 <c-modal [visible]="deleteModalVisible" (visibleChange)="onModalVisibleChange($event)">
   <c-modal-header>
@@ -237,17 +240,14 @@
       </strong>
     </p>
   </c-modal-body>
-
   <c-modal-footer>
     <button cButton color="secondary" (click)="deleteModalVisible = false">
       Cancel
     </button>
-
     <button cButton color="danger" (click)="confirmDelete()">
       Delete
     </button>
   </c-modal-footer>
-
 </c-modal>
 
 
@@ -268,8 +268,8 @@
           <span *ngIf="f.required" class="text-danger">*</span>
         </label>
 
-        <!-- text / number / email / date -->
-        <input *ngIf="f.type === 'text' || f.type === 'number' || f.type === 'email' || f.type === 'date'"
+        <!-- text / number / email / date / time -->
+        <input *ngIf="f.type === 'text' || f.type === 'number' || f.type === 'email' || f.type === 'date' || f.type === 'time'"
           #crudFieldInput #fieldModel="ngModel" class="form-control"
           [ngClass]="{'is-invalid': isFieldInvalid(crudForm, f)}" [attr.type]="
     f.type === 'text'
@@ -278,9 +278,11 @@
           ? 'number'
           : (f.type === 'email'
               ? 'email'
-              : 'date'))" [name]="f.key" [(ngModel)]="editModel[f.key]" [required]="!!f.required"
+              : (f.type === 'time'
+                  ? 'time'
+                  : 'date')))" [name]="f.key" [(ngModel)]="editModel[f.key]" [required]="!!f.required"
           [readonly]="editMode === 'edit' && !!f.readOnly" [placeholder]="f.placeholder" [attr.min]="getMinAttr(f)"
-          [attr.max]="getMaxAttr(f)" [attr.pattern]="f.pattern || null" (ngModelChange)="onFieldChange(f, fieldModel)"
+          [attr.max]="getMaxAttr(f)" [pattern]="f.pattern || ''" (ngModelChange)="onFieldChange(f, fieldModel)"
           [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''" cTooltipPlacement="top"
           cTooltipTrigger="hover" />
 
@@ -305,7 +307,7 @@
           </option>
         </select>
 
-        <!-- error ispod polja -->
+        <!-- error -->
         <div *ngIf="isFieldInvalid(crudForm, f)" class="invalid-feedback d-block">
           {{ getFieldErrorMessage(crudForm, f) }}
         </div>

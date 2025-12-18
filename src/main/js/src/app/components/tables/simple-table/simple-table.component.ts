@@ -13,7 +13,7 @@ import { IconDirective, IconSetService } from '@coreui/icons-angular';
   imports: [CommonModule, TableDirective, FormsModule, IconDirective],
   templateUrl: './simple-table.component.html',
   styleUrls: ['./simple-table.component.scss'],
-    providers: [IconSetService]
+  providers: [IconSetService]
 })
 export class SimpleTableComponent {
 
@@ -52,7 +52,7 @@ export class SimpleTableComponent {
       if (va == null) return -1 * dir;
       if (vb == null) return 1 * dir;
 
-      // brojčano vs tekstualno
+      // number comparison if both are numbers
       if (typeof va === 'number' && typeof vb === 'number') {
         return (va - vb) * dir;
       }
@@ -110,7 +110,7 @@ export class SimpleTableComponent {
     const total = this.totalPages;
     const current = this.currentPage;
 
-    const maxVisible = 10; // koliko brojeva maksimalno prikazujemo
+    const maxVisible = 10; // max visible pages in pagination
 
     if (total <= maxVisible) {
       return Array.from({ length: total }, (_, i) => i + 1);
@@ -118,7 +118,7 @@ export class SimpleTableComponent {
 
     const pages: number[] = [];
 
-    pages.push(1); // uvijek prva
+    pages.push(1); // allways first
 
     let start = Math.max(2, current - 1);
     let end = Math.min(total - 1, current + 1);
@@ -135,7 +135,7 @@ export class SimpleTableComponent {
       pages.push(i);
     }
 
-    pages.push(total); // uvijek zadnja
+    pages.push(total); // allways last
 
     return pages;
   }
@@ -151,8 +151,8 @@ export class SimpleTableComponent {
 
 
   exportPdf(): void {
-    // koristi trenutno FILTRIRANE podatke (bez paginacije, sve stranice)
-    const rows = this.data;   // ako želiš i sort, možeš this.sortedData
+    // use all data, not only paged
+    const rows = this.data;
 
     if (!rows || rows.length === 0) {
       return;
@@ -160,7 +160,7 @@ export class SimpleTableComponent {
 
     const doc = new jsPDF('l', 'mm', 'a4'); // landscape A4
 
-    // 1) Pripremi meta podatke za header
+    // 1) header
     const exportDateTime = this.getExportDateTimeString();
     const companyName = sessionStorage.getItem('company') || 'Company';
     const title = this.exportName || 'Table Export';
@@ -172,15 +172,13 @@ export class SimpleTableComponent {
     }
     doc.text(`Date: ${exportDateTime}`, 14, 28);
 
-    // 2) Pripremi kolone za autoTable
-    //   - broj kolona (#)
-    //   - NE izbacujemo 'id' – koristimo sve header-e
+    // 2) prepare columns
     const columns = [
       { header: '#', dataKey: '__idx' },
       ...this.headers.map(h => ({ header: h, dataKey: h }))
     ];
 
-    // 3) Pripremi body: svaki red dobija __idx = redni broj
+    // 3) pripare body with row indices
     const body = rows.map((row, index) => {
       return {
         __idx: index + 1,
@@ -188,7 +186,7 @@ export class SimpleTableComponent {
       };
     });
 
-    // 4) Pozovi autoTable sa footerom Page X of Y
+    // 4) footer Page X of Y
     autoTable(doc, {
       columns,
       body,
@@ -204,7 +202,7 @@ export class SimpleTableComponent {
       },
       didDrawPage: (data) => {
         // page footer: Page X of Y
-        const pageCurrent = data.pageNumber;              // ✅
+        const pageCurrent = data.pageNumber;
 
         doc.setFontSize(9);
         const footerText = `Page ${pageCurrent}`;
@@ -217,7 +215,7 @@ export class SimpleTableComponent {
       }
     });
 
-    // 5) Naziv fajla
+    // 5) name file and save
     const safeTitle = (title || 'export').replace(/\s+/g, '_');
     const fileName = `${safeTitle}_${exportDateTime.replace(/[:\s]/g, '-')}.pdf`;
 
@@ -241,31 +239,30 @@ export class SimpleTableComponent {
 
 
   exportFilteredToCsv(): void {
-    // 1. Uzmemo trenutno filtrirane podatke (svi redovi koji prolaze filter)
+    // 1. use filtered data, not only paged
     const rows = this.data;
 
     if (!rows || rows.length === 0) {
-      // nema ništa za eksportovati, možeš tu baciti toastr ili alert
       console.warn('No filtered data to export.');
       return;
     }
 
-    // 2. Headeri (ključevi) → ako želiš da ne exporta npr. 'id', možeš to filtrirati
+    // 2. Headeri
     const exportHeaders = this.headers;
 
-    // 3. Header row (labeli)
+    // 3. Header row
     const headerLabels = this.headers;
 
     const csvRows: string[] = [];
 
-    // dodaj header red
+    // add header row
     csvRows.push(
       headerLabels
         .map(v => `"${(v ?? '').toString().replace(/"/g, '""')}"`)
         .join(',')
     );
 
-    // 4. Data redovi
+    // 4. data rows
     for (const row of rows) {
       const values = exportHeaders.map(h => {
         const cell = this.formatCellValue(h, row);
@@ -275,7 +272,7 @@ export class SimpleTableComponent {
       csvRows.push(values.join(','));
     }
 
-    // 5. Napravi blob i download link
+    // 5. create blob and trigger download
     const csvContent = csvRows.join('\r\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
 

@@ -12,8 +12,8 @@ import { CrudActionsConfig, CrudFieldConfig } from '../../components/tables/crud
 })
 export class TestCrudTableComponent {
 
-  headers = ['id', 'username', 'fullName', 'age', 'company', 'email', 'active', 'role', 'created'];
-  filter = ['username', 'fullName', 'age', 'company', 'email', 'active', 'role', 'created'];
+  headers = ['id', 'username', 'fullName', 'age', 'company', 'email', 'active', 'role', 'lastLogin', 'created', 'test'];
+  filter = ['username', 'fullName', 'age', 'company', 'email', 'active', 'role', 'lastLogin', 'created', 'test'];
   users: any[] = [];
   actions: CrudActionsConfig = {
     add: true,
@@ -26,7 +26,7 @@ export class TestCrudTableComponent {
       key: 'id',
       label: 'ID',
       type: 'number',
-      visible: false,              // ID se NE prikazuje u modalu
+      visible: false,
       readOnly: true,
       generalErrorMessage: 'Invalid ID value.'
     },
@@ -36,7 +36,7 @@ export class TestCrudTableComponent {
       type: 'text',
       visible: true,
       required: true,
-      readOnly: true,              // ne može se mijenjati
+      readOnly: true,
       placeholder: 'Login username',
       requiredMessage: 'Username is required.',
       validationMessage: 'Please provide a username.',
@@ -84,9 +84,8 @@ export class TestCrudTableComponent {
       label: 'E-mail',
       type: 'email',
       visible: true,
-      required: false, // nije obavezno
+      required: false,
       placeholder: 'Optional email',
-      // klasični jednostavni email regex
       pattern: '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$',
       patternMessage: 'Please enter a valid email address (example@domain.com).',
       validationMessage: 'Invalid email format.',
@@ -120,12 +119,21 @@ export class TestCrudTableComponent {
       generalErrorMessage: 'Invalid role.'
     },
     {
+      key: 'lastLogin',
+      label: 'Last login',
+      type: 'time',
+      visible: true,
+      required: false,
+      placeholder: 'hh:mm',
+      patternMessage: 'Please use hh:mm (00:00–23:59).',
+      generalErrorMessage: 'Invalid last login time.'
+    },
+    {
       key: 'created',
       label: 'Created',
       type: 'date',
       visible: true,
       required: true,
-      // samo tekstualni hint, realnu vrijednost možeš u TS staviti na new Date()
       placeholder: 'Current date/time (default now)',
       requiredMessage: 'Created date is required.',
       validationMessage: 'Please provide created date.',
@@ -134,9 +142,19 @@ export class TestCrudTableComponent {
       max: '2025-12-31',
       minMessage: 'Date cannot be before 2025-01-01',
       maxMessage: 'Date cannot be after 2025-12-31'
+    },
+    {
+      key: 'test',
+      label: 'Test',
+      type: 'text',
+      visible: true,
+      required: false,
+      placeholder: 'HH:MM format',
+      pattern: '^[1-9]\\d{0,4}:[0-5]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid flight hours value.'
     }
   ];
-
 
   constructor(private http: HttpClient) { }
 
@@ -148,17 +166,16 @@ export class TestCrudTableComponent {
 
   onEdit(row: any) {
     console.log('EDIT', row);
-    // otvori modal, formu itd.
   }
 
   onDelete(row: any) {
     console.log('DELETE ROW', row);
-    const prevUsers = [...this.users]; // backup
+    const prevUsers = [...this.users];
 
-    // 1. Optimistički update UI-ja
+    // 1. update UI-ja
     this.users = this.users.filter(u => u.id !== row.id);
 
-    /*/ 2. API poziv
+    /*/ 2. API call
     this.userService.delete(row.id).subscribe({
       next: () => {
         // sve OK, ne radimo ništa

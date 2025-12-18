@@ -100,7 +100,7 @@ public class FileHelper {
         try {
             Files.delete(Paths.get(file1.getPath()));
         } catch (IOException e) {
-            LOG.error(MessageUtil.getMessage(ConstMsgId.BAD_FILE_DELETING) + file1.getPath());
+            LOG.error("{}: {}", MessageUtil.getMessage(ConstMsgId.BAD_FILE_DELETING), file1.getPath());
             LOG.error("FileHelper::deleteFileFromServer", e);
         }
     }
