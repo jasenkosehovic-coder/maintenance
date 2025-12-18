@@ -864,7 +864,7 @@ export class CrudTableComponent implements AfterViewInit {
 
     // 1) Pripremi meta podatke za header
     const exportDateTime = this.getExportDateTimeString();
-    const companyName = localStorage.getItem('company') || 'Company';
+    const companyName = sessionStorage.getItem('company') || 'Company';
     const title = this.exportName || 'Table Export';
 
     doc.setFontSize(12);

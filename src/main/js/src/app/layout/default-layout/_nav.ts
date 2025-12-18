@@ -24,6 +24,11 @@ export const navItems: INavDataWithRoles[] = [
         url: '/pages/test',
         icon: 'nav-icon-bullet',
       },
+      {
+        name: 'Add ATL',
+        url: '/pages/add-atl',
+        icon: 'nav-icon-bullet',
+      },
     ]
   },
   {

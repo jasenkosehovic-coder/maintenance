@@ -1,0 +1,558 @@
+<c-card>
+  <c-card-header>
+    <strong>Aircraft tehnical log</strong>
+  </c-card-header>
+  <c-card-body>
+    <c-alert *ngIf="loadError" color="danger" class="mb-3">
+      {{ loadError }}
+    </c-alert>
+
+    <c-alert *ngIf="statusType" [color]="statusType" class="mb-3">
+      {{ statusMessage }}
+    </c-alert>
+
+    <form [formGroup]="atlForm" (ngSubmit)="handleSubmit()" cForm class="row g-3">
+      <div class="col-12">
+        <div class="section-box">
+          <h6 class="section-title">Flight details</h6>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label cFormLabel for="atlNumber">ATL number *</label>
+              <input cFormControl id="atlNumber" type="text" formControlName="atlNumber" required
+                [class.is-invalid]="isInvalid('atlNumber')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('atlNumber')">
+                ATL number is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="flightNumber">Flight number *</label>
+              <input cFormControl id="flightNumber" type="text" formControlName="flightNumber" required
+                [class.is-invalid]="isInvalid('flightNumber')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('flightNumber')">
+                Flight number is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="flightDate">Flight date *</label>
+              <input cFormControl id="flightDate" type="date" formControlName="flightDate" required
+                [class.is-invalid]="isInvalid('flightDate')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('flightDate')">
+                Flight date is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="flightType">Type of flight *</label>
+              <select cSelect id="flightType" formControlName="flightType" required
+                [class.is-invalid]="isInvalid('flightType')">
+                <option value="" disabled>Select type</option>
+                <option *ngFor="let type of flightTypes" [value]="type.code">
+                  {{ type.code }} - {{ type.name }}
+                </option>
+              </select>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('flightType')">
+                Type of flight is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="departure">Departure *</label>
+              <ng-select id="departure" formControlName="departure" placeholder="Select airport" [items]="airports"
+                bindValue="code" [searchFn]="airportSearch" [clearable]="false"
+                [class.is-invalid]="isInvalid('departure')">
+                <ng-template ng-label-tmp let-item="item">
+                  {{ item.code }} - {{ item.name }}
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item">
+                  {{ item.code }} - {{ item.name }}
+                </ng-template>
+              </ng-select>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('departure')">
+                Departure is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="arrival">Arrival *</label>
+              <ng-select id="arrival" formControlName="arrival" placeholder="Select airport" [items]="airports"
+                bindValue="code" [searchFn]="airportSearch" [clearable]="false"
+                [class.is-invalid]="isInvalid('arrival')">
+                <ng-template ng-label-tmp let-item="item">
+                  {{ item.code }} - {{ item.name }}
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item">
+                  {{ item.code }} - {{ item.name }}
+                </ng-template>
+              </ng-select>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('arrival')">
+                Arrival is required.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="section-box">
+          <h6 class="section-title">Flight time</h6>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label cFormLabel for="startEngine">Start engine *</label>
+              <input cFormControl id="startEngine" type="time" formControlName="startEngine" required
+                [class.is-invalid]="isInvalid('startEngine')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('startEngine')">
+                Start engine time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="stopEngine">Stop engine *</label>
+              <input cFormControl id="stopEngine" type="time" formControlName="stopEngine" required
+                [class.is-invalid]="isInvalid('stopEngine')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('stopEngine')">
+                Stop engine time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="blockTime">Block time</label>
+              <input cFormControl id="blockTime" type="time" formControlName="blockTime" readonly
+                [class.is-invalid]="isInvalid('blockTime')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('blockTime')">
+                Block time is required (calculated).
+              </div>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label cFormLabel for="takeOff">Take off *</label>
+              <input cFormControl id="takeOff" type="time" formControlName="takeOff" required
+                [class.is-invalid]="isInvalid('takeOff')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('takeOff')">
+                Take off time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="land">Land *</label>
+              <input cFormControl id="land" type="time" formControlName="land" required
+                [class.is-invalid]="isInvalid('land')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('land')">
+                Land time is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="flightTime">Flight time</label>
+              <input cFormControl id="flightTime" type="time" formControlName="flightTime" readonly
+                [class.is-invalid]="isInvalid('flightTime')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('flightTime')">
+                Flight time is required (calculated).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="section-box">
+          <h6 class="section-title">Fuel and load</h6>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label cFormLabel for="addFuelKg">Add fuel (kg)</label>
+              <input cFormControl id="addFuelKg" type="number" formControlName="addFuelKg" min="0">
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="fuelTakeOff">Fuel take off (kg) *</label>
+              <input cFormControl id="fuelTakeOff" type="number" formControlName="fuelTakeOff" min="0" required
+                [class.is-invalid]="isInvalid('fuelTakeOff')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('fuelTakeOff')">
+                Fuel at take off is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="fuelLand">Fuel land (kg) *</label>
+              <input cFormControl id="fuelLand" type="number" formControlName="fuelLand" min="0" required
+                [class.is-invalid]="isInvalid('fuelLand')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('fuelLand')">
+                Fuel at landing is required.
+              </div>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label cFormLabel for="loadCargoKg">Load cargo (kg)</label>
+              <input cFormControl id="loadCargoKg" type="number" formControlName="loadCargoKg" step="0.1" min="0">
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="loadPassengers">Passengers</label>
+              <input cFormControl id="loadPassengers" type="number" formControlName="loadPassengers" min="0">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label cFormLabel for="note">Note</label>
+        <textarea cFormControl id="note" rows="3" formControlName="note"></textarea>
+      </div>
+
+      <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="includeCrew" type="checkbox" id="includeCrew">
+          <label cFormCheckLabel for="includeCrew">Add crew details</label>
+        </c-form-check>
+      </div>
+
+      <div class="col-12" *ngIf="atlForm.get('includeCrew')?.value" formGroupName="crew">
+        <div class="row g-3 crew-box">
+          <div class="col-md-3">
+            <label cFormLabel for="captain">Captain (CPT)</label>
+            <input cFormControl id="captain" type="text" formControlName="captain" placeholder="Full name">
+          </div>
+          <div class="col-md-3">
+            <label cFormLabel for="pilot">Pilot (F/O)</label>
+            <input cFormControl id="pilot" type="text" formControlName="pilot" placeholder="Full name">
+          </div>
+          <div class="col-md-3">
+            <label cFormLabel for="observer">Observer (G/E)</label>
+            <input cFormControl id="observer" type="text" formControlName="observer" placeholder="Full name">
+          </div>
+          <div class="col-md-3">
+            <label cFormLabel for="other">Other</label>
+            <input cFormControl id="other" type="text" formControlName="other" placeholder="Full name">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="includeOilService" type="checkbox" id="includeOilService">
+          <label cFormCheckLabel for="includeOilService">Add oil service</label>
+        </c-form-check>
+      </div>
+
+      <div class="col-12" *ngIf="atlForm.get('includeOilService')?.value" formGroupName="oilService">
+        <div class="section-box">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label cFormLabel for="hydraulicOilAddedQt">Hydraulic oil added (QT)</label>
+              <input cFormControl id="hydraulicOilAddedQt" type="number" min="0" step="1"
+                formControlName="hydraulicOilAddedQt">
+            </div>
+          </div>
+
+          <div class="row g-3 align-items-end mt-1" formGroupName="engineOilSelection">
+            <div class="col-md-3">
+              <label cFormLabel for="engineId">Engine</label>
+              <select cSelect id="engineId" formControlName="engineId">
+                <option value="" disabled>Select engine</option>
+                <option *ngFor="let engine of engines" [value]="engine.id">{{ engine.name }}</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="engineQuantity">Engine oil added (QT)</label>
+              <input cFormControl id="engineQuantity" type="number" min="0" step="1" formControlName="quantity">
+            </div>
+            <div class="col-md-2">
+              <button cButton color="secondary" type="button" (click)="addEngineOilEntry()">Add</button>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-3" *ngIf="engineOilArray.length">
+            <div class="col-12">
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Engine</th>
+                      <th class="text-end">Oil added (QT)</th>
+                      <th class="text-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let engine of engineOilControls; index as i" [formGroup]="engine">
+                      <td>{{ getEngineName(engine.get('engineId')?.value) }}</td>
+                      <td class="text-end">{{ engine.get('quantity')?.value }}</td>
+                      <td class="text-end">
+                        <button cButton color="danger" variant="ghost" size="sm" type="button"
+                          (click)="removeEngineOilEntry(i)">
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="includeDeIcing" type="checkbox" id="includeDeIcing">
+          <label cFormCheckLabel for="includeDeIcing">Add De/Anti-icing</label>
+        </c-form-check>
+      </div>
+      <div class="col-12" *ngIf="atlForm.get('includeDeIcing')?.value" formGroupName="deIcing">
+        <div class="section-box">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label cFormLabel for="fluidType">Fluid type *</label>
+              <select cSelect id="fluidType" formControlName="fluidType" required
+                [class.is-invalid]="isInvalid('deIcing.fluidType')">
+                <option value="" disabled>Select fluid type</option>
+                <option value="1">Type 1</option>
+                <option value="2">Type 2</option>
+                <option value="3">Type 3</option>
+              </select>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('deIcing.fluidType')">
+                Fluid type is required.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="deIcingStart">Start time *</label>
+              <input cFormControl id="deIcingStart" type="time" formControlName="startTime" required placeholder="hh:mm"
+                [class.is-invalid]="isInvalid('deIcing.startTime')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('deIcing.startTime')">
+                Start time is required (hh:mm).
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="deIcingEnd">End time *</label>
+              <input cFormControl id="deIcingEnd" type="time" formControlName="endTime" required placeholder="hh:mm"
+                [class.is-invalid]="isInvalid('deIcing.endTime')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('deIcing.endTime')">
+                End time is required (hh:mm).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="includeDefect" type="checkbox" id="includeDefect">
+          <label cFormCheckLabel for="includeDefect">Add defect</label>
+        </c-form-check>
+      </div>
+
+      <div class="col-12" *ngIf="atlForm.get('includeDefect')?.value" formGroupName="defect">
+        <div class="section-box">
+          <h6 class="section-title">Defect and mechanical discrepancies details</h6>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label cFormLabel for="ataChapter">ATA chapter *</label>
+              <select cSelect id="ataChapter" formControlName="ataChapter" required
+                [class.is-invalid]="isInvalid('defect.ataChapter')">
+                <option value="" disabled>Select ATA chapter</option>
+                <option *ngFor="let chapter of ataChapters" [value]="chapter.code">
+                  {{ chapter.code }} - {{ chapter.name }}
+                </option>
+              </select>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('defect.ataChapter')">
+                ATA chapter is required.
+              </div>
+            </div>
+            <div class="col-md-9">
+              <label cFormLabel for="defectNotes">Note</label>
+              <textarea cFormControl id="defectNotes" rows="3" formControlName="defectNotes"></textarea>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-2" *ngIf="atlForm.get('defect.ataChapter')?.value" formGroupName="correctiveAction">
+            <div class="col-12">
+              <h6 class="section-title">Corrective action</h6>
+            </div>
+            <div class="col-md-8">
+              <label cFormLabel for="correctiveNotes">Corrective action notes</label>
+              <textarea cFormControl id="correctiveNotes" rows="3" formControlName="notes"></textarea>
+            </div>
+            <div class="col-md-4">
+              <label cFormLabel for="correctiveReference">Reference</label>
+              <input cFormControl id="correctiveReference" type="text" formControlName="reference">
+            </div>
+            <div class="col-md-6">
+              <label cFormLabel for="componentId">Component</label>
+              <ng-select id="componentId" formControlName="componentId" placeholder="Select component"
+                [items]="components" bindValue="id" [searchFn]="componentSearch">
+                <ng-template ng-label-tmp let-item="item">
+                  {{ item.id }} - {{ item.name }}
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item">
+                  {{ item.id }} - {{ item.name }}
+                </ng-template>
+              </ng-select>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="oldSerial">Old serial</label>
+              <input cFormControl id="oldSerial" type="text" formControlName="oldSerial">
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="newSerial">New serial</label>
+              <input cFormControl id="newSerial" type="text" formControlName="newSerial">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="includeMel" type="checkbox" id="includeMel">
+          <label cFormCheckLabel for="includeMel">MEL raised</label>
+        </c-form-check>
+      </div>
+
+      <div class="col-12" *ngIf="atlForm.get('includeMel')?.value" formGroupName="mel">
+        <div class="section-box">
+          <h6 class="section-title">Minimum equipment list</h6>
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label cFormLabel for="melCategory">MEL category *</label>
+              <select cSelect id="melCategory" formControlName="category" required
+                [class.is-invalid]="isInvalid('mel.category')">
+                <option value="" disabled>Select category</option>
+                <option value="A">MEL CAT A</option>
+                <option value="B">MEL CAT B</option>
+                <option value="C">MEL CAT C</option>
+                <option value="D">MEL CAT D</option>
+              </select>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('mel.category')">
+                MEL category is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1" *ngIf="atlForm.get('mel.category')?.value === 'A'">
+            <div class="col-md-3">
+              <label cFormLabel for="melCatACy">Cycle</label>
+              <input cFormControl id="melCatACy" type="number" formControlName="catACy" min="0" step="1">
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="melCatATime">Time (hh:mm)</label>
+              <input cFormControl id="melCatATime" type="text" formControlName="catATime" placeholder="e.g. 33:20"
+                pattern="\d{1,3}:[0-5]\d" [class.is-invalid]="isInvalid('mel.catATime')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('mel.catATime')">
+                Use H:MM (hours can exceed 23), e.g. 33:20.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="melCatADays">Days</label>
+              <input cFormControl id="melCatADays" type="number" formControlName="catADays" min="0" step="1">
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1" *ngIf="atlForm.get('mel.category')?.value === 'B'">
+            <div class="col-md-4">
+              <label cFormLabel for="melCatBDueDate">Due date</label>
+              <input cFormControl id="melCatBDueDate" type="date" formControlName="catBDueDate">
+            </div>
+            <div class="col-md-8 d-flex align-items-end">
+              <label class="form-text mb-0">5 days from flight date</label>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1" *ngIf="atlForm.get('mel.category')?.value === 'C'">
+            <div class="col-12">
+              <label cFormLabel class="mb-0">10 Cycle more left</label>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1" *ngIf="atlForm.get('mel.category')?.value === 'D'">
+            <div class="col-12">
+              <label cFormLabel class="mb-0">20H of flight more left</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="includeCdl" type="checkbox" id="includeCdl">
+          <label cFormCheckLabel for="includeCdl">CDL raised</label>
+        </c-form-check>
+      </div>
+
+      <div class="col-12" *ngIf="atlForm.get('includeCdl')?.value" formGroupName="cdl">
+        <div class="section-box">
+          <h6 class="section-title">Configuration deviation list</h6>
+          <div class="row g-3">
+            <div class="col-12">
+              <label cFormLabel for="cdlNote">Note</label>
+              <textarea cFormControl id="cdlNote" rows="3" formControlName="note"></textarea>
+            </div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-md-3">
+              <label cFormLabel for="cdlCy">Cycle</label>
+              <input cFormControl id="cdlCy" type="number" formControlName="cy" min="0" step="1">
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="cdlTime">Time (hh:mm)</label>
+              <input cFormControl id="cdlTime" type="text" formControlName="time" placeholder="e.g. 33:20"
+                pattern="\d{1,3}:[0-5]\d" [class.is-invalid]="isInvalid('cdl.time')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('cdl.time')">
+                Use H:MM (hours can exceed 23), e.g. 33:20.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="cdlDays">Days</label>
+              <input cFormControl id="cdlDays" type="number" formControlName="days" min="0" step="1">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="includeSrm" type="checkbox" id="includeSrm">
+          <label cFormCheckLabel for="includeSrm">SRM raised</label>
+        </c-form-check>
+      </div>
+
+      <div class="col-12" *ngIf="atlForm.get('includeSrm')?.value" formGroupName="srm">
+        <div class="section-box">
+          <h6 class="section-title">Structural repair manual</h6>
+          <div class="row g-3">
+            <div class="col-12">
+              <label cFormLabel for="srmNote">Note *</label>
+              <textarea cFormControl id="srmNote" rows="3" formControlName="note" required
+                [class.is-invalid]="isInvalid('srm.note')">
+              </textarea>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('srm.note')">
+                SRM note is required.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="includeAmm" type="checkbox" id="includeAmm">
+          <label cFormCheckLabel for="includeAmm">AMM raised</label>
+        </c-form-check>
+      </div>
+
+      <div class="col-12" *ngIf="atlForm.get('includeAmm')?.value" formGroupName="amm">
+        <div class="section-box">
+          <h6 class="section-title">Aircraft maintenance manual</h6>
+          <div class="row g-3">
+            <div class="col-12">
+              <label cFormLabel for="ammNote">Note *</label>
+              <textarea cFormControl id="ammNote" rows="3" formControlName="note" required
+                [class.is-invalid]="isInvalid('amm.note')">
+              </textarea>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('amm.note')">
+                AMM note is required.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 d-flex gap-2">
+        <button cButton color="primary" type="submit" [disabled]="saving || atlForm.invalid || !!loadError">
+          {{ saving ? 'Saving...' : 'Save' }}
+        </button>
+        <button cButton color="secondary" type="button" (click)="handleClear()">
+          Clear
+        </button>
+      </div>
+    </form>
+  </c-card-body>
+</c-card>

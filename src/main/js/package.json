@@ -37,6 +37,7 @@
     "@coreui/icons": "^3.0.1",
     "@coreui/icons-angular": "~5.5.17",
     "@coreui/utils": "^2.0.2",
+    "@ng-select/ng-select": "^20.7.0",
     "chart.js": "^4.5.0",
     "jspdf": "^3.0.4",
     "jspdf-autotable": "^5.0.2",

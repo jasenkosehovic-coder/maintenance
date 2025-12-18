@@ -1,0 +1,802 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AlertComponent,
+  ButtonDirective,
+  CardBodyComponent,
+  CardComponent,
+  CardHeaderComponent,
+  FormCheckComponent,
+  FormCheckInputDirective,
+  FormCheckLabelDirective,
+  FormControlDirective,
+  FormDirective,
+  FormSelectDirective
+} from '@coreui/angular';
+import { NgSelectModule } from '@ng-select/ng-select';
+import { AtlService } from './atl.service';
+import {
+  AtlOptionsResponse,
+  AtlPayload,
+  AirportOption,
+  FlightTypeOption,
+  EngineOption,
+  AtaChapterOption,
+  ComponentOption
+} from './atl.model';
+
+@Component({
+  selector: 'app-atl-form',
+  standalone: true,
+  templateUrl: './atl-form.component.html',
+  styleUrls: ['./atl-form.component.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    CardComponent,
+    CardHeaderComponent,
+    CardBodyComponent,
+    FormDirective,
+    FormControlDirective,
+    FormCheckComponent,
+    FormCheckInputDirective,
+    FormCheckLabelDirective,
+    ButtonDirective,
+    AlertComponent,
+    FormSelectDirective,
+    NgSelectModule
+  ]
+})
+export class AtlFormComponent implements OnInit {
+  private fb = inject(FormBuilder);
+  private atlService = inject(AtlService);
+
+  atlForm!: FormGroup;
+  airports: AirportOption[] = [];
+  flightTypes: FlightTypeOption[] = [];
+  engines: EngineOption[] = [];
+  ataChapters: AtaChapterOption[] = [];
+  components: ComponentOption[] = [];
+  nextAtlNumber = "";
+  airportSearch = (term: string, item: AirportOption): boolean => {
+    if (!term) {
+      return true;
+    }
+    const value = term.toLowerCase();
+    return `${item.code} ${item.name}`.toLowerCase().includes(value);
+  };
+  componentSearch = (term: string, item: ComponentOption): boolean => {
+    if (!term) {
+      return true;
+    }
+    const value = term.toLowerCase();
+    return `${item.id} ${item.name}`.toLowerCase().includes(value);
+  };
+
+  saving = false;
+  loadError = '';
+  statusMessage = '';
+  statusType: 'success' | 'danger' | '' = '';
+
+  ngOnInit(): void {
+    this.buildForm();
+    this.loadOptions();
+    this.registerCalculations();
+  }
+
+  buildForm(): void {
+    this.atlForm = this.fb.group({
+      atlNumber: ['000001', Validators.required],
+      flightNumber: ['', Validators.required],
+      flightDate: ['', Validators.required],
+      departure: ['', Validators.required],
+      arrival: ['', Validators.required],
+      startEngine: ['', Validators.required],
+      stopEngine: ['', Validators.required],
+      blockTime: ['', Validators.required],
+      takeOff: ['', Validators.required],
+      land: ['', Validators.required],
+      flightTime: ['', Validators.required],
+      loadCargoKg: [0],
+      loadPassengers: [0],
+      addFuelKg: [0],
+      fuelTakeOff: [null, Validators.required],
+      fuelLand: [null, Validators.required],
+      flightType: ['', Validators.required],
+      note: [''],
+      includeCrew: [false],
+      crew: this.fb.group({
+        captain: [''],
+        pilot: [''],
+        observer: [''],
+        other: ['']
+      }),
+      includeDeIcing: [false],
+      deIcing: this.fb.group({
+        fluidType: [{ value: '', disabled: true }, Validators.required],
+        startTime: [{ value: '', disabled: true }, Validators.required],
+        endTime: [{ value: '', disabled: true }, Validators.required]
+      }),
+      includeOilService: [false],
+      oilService: this.fb.group({
+        hydraulicOilAddedQt: [0, [Validators.min(0)]],
+        engineOilSelection: this.fb.group({
+          engineId: [''],
+          quantity: [0, [Validators.min(0)]]
+        }),
+        engineOil: this.fb.array([])
+      }),
+      includeDefect: [false],
+      defect: this.fb.group({
+        ataChapter: [''],
+        defectNotes: [''],
+        discrepancyNotes: [''],
+        correctiveAction: this.fb.group({
+          notes: [''],
+          reference: [''],
+          componentId: [''],
+          oldSerial: [''],
+          newSerial: ['']
+        })
+      }),
+      includeMel: [false],
+      mel: this.fb.group({
+        category: [{ value: '', disabled: true }, Validators.required],
+        catACy: [{ value: null, disabled: true }, [Validators.min(0)]],
+        catATime: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
+        catADays: [{ value: null, disabled: true }, [Validators.min(0)]],
+        catBDueDate: [{ value: '', disabled: true }]
+      }),
+      includeCdl: [false],
+      cdl: this.fb.group({
+        note: [{ value: '', disabled: true }],
+        cy: [{ value: null, disabled: true }, [Validators.min(0)]],
+        time: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
+        days: [{ value: null, disabled: true }, [Validators.min(0)]]
+      }),
+      includeSrm: [false],
+      srm: this.fb.group({
+        note: [{ value: '', disabled: true }]
+      }),
+      includeAmm: [false],
+      amm: this.fb.group({
+        note: [{ value: '', disabled: true }]
+      })
+    });
+
+    this.atlForm.get('includeDeIcing')?.valueChanges.subscribe(enabled => {
+      const deIcingGroup = this.atlForm.get('deIcing') as FormGroup;
+      if (enabled) {
+        deIcingGroup.enable({ emitEvent: false });
+      } else {
+        this.resetDeIcing();
+      }
+    });
+
+    this.atlForm.get('includeOilService')?.valueChanges.subscribe(enabled => {
+      if (!enabled) {
+        this.resetOilService();
+      }
+    });
+
+    this.atlForm.get('includeDefect')?.valueChanges.subscribe(enabled => {
+      if (!enabled) {
+        this.resetDefect();
+      }
+    });
+
+    this.atlForm.get('includeMel')?.valueChanges.subscribe(enabled => {
+      const melGroup = this.atlForm.get('mel') as FormGroup;
+      if (enabled) {
+        melGroup.enable({ emitEvent: false });
+        this.syncMelCategory(melGroup.get('category')?.value);
+      } else {
+        this.resetMel();
+      }
+    });
+
+    this.atlForm.get('includeCdl')?.valueChanges.subscribe(enabled => {
+      const cdlGroup = this.atlForm.get('cdl') as FormGroup;
+      if (enabled) {
+        cdlGroup.enable({ emitEvent: false });
+      } else {
+        this.resetCdl();
+      }
+    });
+
+    this.atlForm.get('includeSrm')?.valueChanges.subscribe(enabled => {
+      const srmGroup = this.atlForm.get('srm') as FormGroup;
+      if (enabled) {
+        srmGroup.enable({ emitEvent: false });
+      } else {
+        this.resetSrm();
+      }
+    });
+
+    this.atlForm.get('includeAmm')?.valueChanges.subscribe(enabled => {
+      const ammGroup = this.atlForm.get('amm') as FormGroup;
+      if (enabled) {
+        ammGroup.enable({ emitEvent: false });
+      } else {
+        this.resetAmm();
+      }
+    });
+
+    const correctiveGroup = this.atlForm.get('defect.correctiveAction') as FormGroup;
+    correctiveGroup.disable({ emitEvent: false });
+
+    this.atlForm.get('defect.ataChapter')?.valueChanges.subscribe(value => {
+      if (value) {
+        correctiveGroup.enable({ emitEvent: false });
+      } else {
+        this.resetCorrectiveAction();
+      }
+    });
+
+    this.atlForm.get('mel.category')?.valueChanges.subscribe(category => {
+      this.syncMelCategory(category);
+    });
+
+    this.atlForm.get('flightDate')?.valueChanges.subscribe(() => {
+      this.updateMelDueDate();
+    });
+  }
+
+  loadOptions(): void {
+    this.atlService.loadOptions().subscribe({
+      next: (data: AtlOptionsResponse) => {
+        this.airports = data.airports;
+        this.flightTypes = data.flightTypes;
+        this.engines = data.engines || [];
+        this.ataChapters = data.ataChapters || [];
+        this.components = data.components || [];
+        this.nextAtlNumber = data.lastAtlNumber;
+        this.patchAtlNumber();
+      },
+      error: () => {
+        this.loadError = 'Unable to load ATL reference data.';
+      }
+    });
+  }
+
+  registerCalculations(): void {
+    this.atlForm.get('startEngine')?.valueChanges.subscribe(() => this.updateBlockTime());
+    this.atlForm.get('stopEngine')?.valueChanges.subscribe(() => this.updateBlockTime());
+    this.atlForm.get('takeOff')?.valueChanges.subscribe(() => this.updateFlightTime());
+    this.atlForm.get('land')?.valueChanges.subscribe(() => this.updateFlightTime());
+  }
+
+  handleSubmit(): void {
+    this.statusType = '';
+    this.statusMessage = '';
+    if (this.atlForm.invalid) {
+      this.atlForm.markAllAsTouched();
+      return;
+    }
+
+    const payload = this.buildPayload();
+    this.saving = true;
+    this.resetForm(true);//TODO: remove it after implementing API call
+    this.atlService.saveAtl(payload).subscribe({
+      next: () => {
+        this.statusType = 'success';
+        this.statusMessage = 'ATL entry saved.';
+        this.resetForm(true);
+      },
+      error: () => {
+        this.statusType = 'danger';
+        this.statusMessage = 'Saving ATL entry failed.';
+      },
+      complete: () => {
+        this.saving = false;
+      }
+    });
+  }
+
+  handleClear(): void {
+    this.statusType = '';
+    this.statusMessage = '';
+    this.resetForm(false);
+  }
+
+  isInvalid(controlName: string): boolean {
+    const control = this.atlForm?.get(controlName);
+    return !!control && control.invalid && (control.dirty || control.touched);
+  }
+
+  private patchAtlNumber(): void {
+    this.atlForm.get('atlNumber')?.setValue(this.nextAtlNumber);
+  }
+
+  private resetForm(saveAtl: boolean): void {
+    this.resetOilService();
+    this.atlForm.reset({
+      atlNumber: saveAtl ? this.atlForm?.get('atlNumber')?.value : '',
+      flightNumber: '',
+      flightDate: saveAtl ? this.atlForm?.get('flightDate')?.value : '',
+      departure: '',
+      arrival: '',
+      startEngine: '',
+      stopEngine: '',
+      blockTime: '',
+      takeOff: '',
+      land: '',
+      flightTime: '',
+      loadCargoKg: 0,
+      loadPassengers: 0,
+      addFuelKg: 0,
+      fuelTakeOff: null,
+      fuelLand: null,
+      flightType: '',
+      note: '',
+      includeCrew: false,
+      crew: {
+        captain: '',
+        pilot: '',
+        observer: '',
+        other: ''
+      },
+      includeDeIcing: false,
+      deIcing: {
+        fluidType: '',
+        startTime: '',
+        endTime: ''
+      },
+      includeOilService: false,
+      oilService: {
+        hydraulicOilAddedQt: 0,
+        engineOilSelection: {
+          engineId: '',
+          quantity: 0
+        },
+        engineOil: []
+      },
+      includeDefect: false,
+      defect: {
+        ataChapter: '',
+        defectNotes: '',
+        discrepancyNotes: '',
+        correctiveAction: {
+          notes: '',
+          reference: '',
+          componentId: '',
+          oldSerial: '',
+          newSerial: ''
+        }
+      },
+      includeMel: false,
+      mel: {
+        category: '',
+        catACy: null,
+        catATime: '',
+        catADays: null,
+        catBDueDate: ''
+      },
+      includeCdl: false,
+      cdl: {
+        note: '',
+        cy: null,
+        time: '',
+        days: null
+      },
+      includeSrm: false,
+      srm: {
+        note: ''
+      },
+      includeAmm: false,
+      amm: {
+        note: ''
+      }
+    });
+    this.resetDeIcing();
+    this.resetDefect();
+    this.resetMel();
+    this.resetCdl();
+    this.resetSrm();
+    this.resetAmm();
+  }
+
+  private buildPayload(): AtlPayload {
+    const raw = this.atlForm.getRawValue();
+    return {
+      atlNumber: raw.atlNumber,
+      flightNumber: raw.flightNumber,
+      flightDate: raw.flightDate,
+      departure: raw.departure,
+      arrival: raw.arrival,
+      startEngine: raw.startEngine,
+      stopEngine: raw.stopEngine,
+      blockTime: raw.blockTime,
+      takeOff: raw.takeOff,
+      land: raw.land,
+      flightTime: raw.flightTime,
+      loadCargoKg: Number(raw.loadCargoKg) || 0,
+      loadPassengers: Number(raw.loadPassengers) || 0,
+      addFuelKg: Number(raw.addFuelKg) || 0,
+      fuelTakeOff: Number(raw.fuelTakeOff) || 0,
+      fuelLand: Number(raw.fuelLand) || 0,
+      flightType: raw.flightType,
+      note: raw.note,
+      crew: raw.includeCrew ? raw.crew : { captain: '', pilot: '', observer: '', other: '' },
+      deIcing: raw.includeDeIcing
+        ? {
+          enabled: true,
+          fluidType: raw.deIcing.fluidType,
+          startTime: raw.deIcing.startTime,
+          endTime: raw.deIcing.endTime
+        }
+        : {
+          enabled: false,
+          fluidType: '',
+          startTime: '',
+          endTime: ''
+        },
+      oilService: raw.includeOilService
+        ? {
+          enabled: true,
+          hydraulicOilAddedQt: Number(raw.oilService.hydraulicOilAddedQt) || 0,
+          engineOil: raw.oilService.engineOil.map((item: { engineId: string; quantity: number }) => ({
+            engineId: item.engineId,
+            quantity: Number(item.quantity) || 0
+          }))
+        }
+        : {
+          enabled: false,
+          hydraulicOilAddedQt: 0,
+          engineOil: []
+        },
+      defect: raw.includeDefect
+        ? {
+          enabled: true,
+          ataChapter: raw.defect.ataChapter,
+          defectNotes: raw.defect.defectNotes,
+          correctiveAction: raw.defect.ataChapter
+            ? {
+              notes: raw.defect.correctiveAction.notes,
+              reference: raw.defect.correctiveAction.reference,
+              componentId: raw.defect.correctiveAction.componentId,
+              oldSerial: raw.defect.correctiveAction.oldSerial,
+              newSerial: raw.defect.correctiveAction.newSerial
+            }
+            : undefined
+        }
+        : {
+          enabled: false,
+          ataChapter: '',
+          defectNotes: ''
+        },
+      mel: raw.includeMel
+        ? {
+          enabled: true,
+          category: raw.mel.category,
+          catACy: raw.mel.category === 'A' ? this.toOptionalNumber(raw.mel.catACy) : undefined,
+          catATime: raw.mel.category === 'A' ? raw.mel.catATime : undefined,
+          catADays: raw.mel.category === 'A' ? this.toOptionalNumber(raw.mel.catADays) : undefined,
+          catBDueDate: raw.mel.category === 'B' ? raw.mel.catBDueDate : undefined
+        }
+        : {
+          enabled: false,
+          category: ''
+        },
+      cdl: raw.includeCdl
+        ? {
+          enabled: true,
+          note: raw.cdl.note,
+          cy: this.toOptionalNumber(raw.cdl.cy),
+          time: raw.cdl.time,
+          days: this.toOptionalNumber(raw.cdl.days)
+        }
+        : {
+          enabled: false,
+          note: '',
+          cy: undefined,
+          time: '',
+          days: undefined
+        },
+      srm: raw.includeSrm
+        ? {
+          enabled: true,
+          note: raw.srm.note
+        }
+        : {
+          enabled: false,
+          note: ''
+        },
+      amm: raw.includeAmm
+        ? {
+          enabled: true,
+          note: raw.amm.note
+        }
+        : {
+          enabled: false,
+          note: ''
+        }
+    };
+  }
+
+  private updateBlockTime(): void {
+    const start = this.atlForm.get('startEngine')?.value;
+    const stop = this.atlForm.get('stopEngine')?.value;
+    const duration = this.calculateDuration(start, stop);
+    this.atlForm.get('blockTime')?.setValue(duration ?? '', { emitEvent: false });
+  }
+
+  private updateFlightTime(): void {
+    const takeOff = this.atlForm.get('takeOff')?.value;
+    const land = this.atlForm.get('land')?.value;
+    const duration = this.calculateDuration(takeOff, land);
+    this.atlForm.get('flightTime')?.setValue(duration ?? '', { emitEvent: false });
+  }
+
+  private calculateDuration(start: string, end: string): string | null {
+    if (!start || !end) {
+      return null;
+    }
+    const startMinutes = this.toMinutes(start);
+    const endMinutes = this.toMinutes(end);
+    if (startMinutes === null || endMinutes === null) {
+      return null;
+    }
+    let diff = endMinutes - startMinutes;
+    if (diff < 0) {
+      diff += 24 * 60;
+    }
+    const hours = Math.floor(diff / 60);
+    const minutes = diff % 60;
+    return `${this.pad(hours)}:${this.pad(minutes)}`;
+  }
+
+  private toMinutes(value: string): number | null {
+    const [hours, minutes] = value.split(':').map(v => Number(v));
+    if (Number.isNaN(hours) || Number.isNaN(minutes)) {
+      return null;
+    }
+    return hours * 60 + minutes;
+  }
+
+  private pad(value: number): string {
+    return value.toString().padStart(2, '0');
+  }
+
+  get melCatBDueLabel(): string {
+    const flightDate = this.atlForm?.get('flightDate')?.value;
+    const baseDate = this.parseFlightDate(flightDate);
+    if (!baseDate) {
+      return '';
+    }
+    return this.formatDateDots(this.addDays(baseDate, 5));
+  }
+
+  getEngineName(engineId: string): string {
+    return this.engines.find(engine => engine.id === engineId)?.name || engineId;
+  }
+
+  get engineOilArray(): FormArray<FormGroup> {
+    return this.atlForm.get('oilService.engineOil') as FormArray<FormGroup>;
+  }
+
+  get engineOilControls(): FormGroup[] {
+    return this.engineOilArray.controls as FormGroup[];
+  }
+
+  addEngineOilEntry(): void {
+    const selectionGroup = this.atlForm.get('oilService.engineOilSelection') as FormGroup;
+    const engineId = selectionGroup.get('engineId')?.value;
+    const quantity = Number(selectionGroup.get('quantity')?.value);
+
+    if (!engineId || !Number.isInteger(quantity) || quantity < 0) {
+      selectionGroup.markAllAsTouched();
+      return;
+    }
+
+    const existingIndex = this.engineOilArray.controls.findIndex(
+      control => control.get('engineId')?.value === engineId
+    );
+
+    const entryGroup = this.fb.group({
+      engineId: [engineId],
+      quantity: [quantity]
+    });
+
+    if (existingIndex >= 0) {
+      this.engineOilArray.setControl(existingIndex, entryGroup);
+    } else {
+      this.engineOilArray.push(entryGroup);
+    }
+
+    selectionGroup.reset({
+      engineId: '',
+      quantity: 0
+    });
+  }
+
+  removeEngineOilEntry(index: number): void {
+    this.engineOilArray.removeAt(index);
+  }
+
+  private resetOilService(): void {
+    const oilServiceGroup = this.atlForm.get('oilService') as FormGroup;
+    oilServiceGroup.patchValue({
+      hydraulicOilAddedQt: 0,
+      engineOilSelection: {
+        engineId: '',
+        quantity: 0
+      }
+    });
+    this.engineOilArray.clear();
+  }
+
+  private resetDeIcing(): void {
+    const deIcingGroup = this.atlForm.get('deIcing') as FormGroup;
+    deIcingGroup.reset({
+      fluidType: '',
+      startTime: '',
+      endTime: ''
+    });
+    deIcingGroup.disable({ emitEvent: false });
+  }
+
+  private resetDefect(): void {
+    const defectGroup = this.atlForm.get('defect') as FormGroup;
+    defectGroup.reset({
+      ataChapter: '',
+      defectNotes: '',
+      discrepancyNotes: '',
+      correctiveAction: {
+        notes: '',
+        reference: '',
+        componentId: '',
+        oldSerial: '',
+        newSerial: ''
+      }
+    });
+    this.resetCorrectiveAction();
+  }
+
+  private resetCorrectiveAction(): void {
+    const correctiveGroup = this.atlForm.get('defect.correctiveAction') as FormGroup;
+    correctiveGroup.reset({
+      notes: '',
+      reference: '',
+      componentId: '',
+      oldSerial: '',
+      newSerial: ''
+    });
+    correctiveGroup.disable({ emitEvent: false });
+  }
+
+  private resetMel(): void {
+    const melGroup = this.atlForm.get('mel') as FormGroup;
+    melGroup.reset(
+      {
+        category: '',
+        catACy: null,
+        catATime: '',
+        catADays: null,
+        catBDueDate: ''
+      },
+      { emitEvent: false }
+    );
+    melGroup.disable({ emitEvent: false });
+  }
+
+  private resetCdl(): void {
+    const cdlGroup = this.atlForm.get('cdl') as FormGroup;
+    cdlGroup.reset(
+      {
+        note: '',
+        cy: null,
+        time: '',
+        days: null
+      },
+      { emitEvent: false }
+    );
+    cdlGroup.disable({ emitEvent: false });
+  }
+
+  private resetSrm(): void {
+    const srmGroup = this.atlForm.get('srm') as FormGroup;
+    srmGroup.reset(
+      {
+        note: ''
+      },
+      { emitEvent: false }
+    );
+    srmGroup.disable({ emitEvent: false });
+  }
+
+  private resetAmm(): void {
+    const ammGroup = this.atlForm.get('amm') as FormGroup;
+    ammGroup.reset(
+      {
+        note: ''
+      },
+      { emitEvent: false }
+    );
+    ammGroup.disable({ emitEvent: false });
+  }
+
+  private syncMelCategory(category: string): void {
+    const melGroup = this.atlForm.get('mel') as FormGroup;
+    const catAFields = ['catACy', 'catATime', 'catADays'];
+    const catBFields = ['catBDueDate'];
+    const defaultValues: Record<string, string | number | null> = {
+      catACy: null,
+      catATime: '',
+      catADays: null,
+      catBDueDate: ''
+    };
+
+    [...catAFields, ...catBFields].forEach(field => {
+      const control = melGroup.get(field);
+      control?.reset(defaultValues[field], { emitEvent: false });
+      control?.disable({ emitEvent: false });
+    });
+
+    if (category === 'A') {
+      catAFields.forEach(field => melGroup.get(field)?.enable({ emitEvent: false }));
+    } else if (category === 'B') {
+      catBFields.forEach(field => melGroup.get(field)?.enable({ emitEvent: false }));
+      this.updateMelDueDate();
+    }
+  }
+
+  private updateMelDueDate(): void {
+    const category = this.atlForm.get('mel.category')?.value;
+    if (category !== 'B') {
+      return;
+    }
+    const flightDate = this.atlForm.get('flightDate')?.value;
+    const baseDate = this.parseFlightDate(flightDate);
+    const control = this.atlForm.get('mel.catBDueDate');
+    if (!control) {
+      return;
+    }
+    if (!baseDate) {
+      control.setValue('', { emitEvent: false });
+      return;
+    }
+    const dueDate = this.addDays(baseDate, 5);
+    control.setValue(this.formatDateInput(dueDate), { emitEvent: false });
+  }
+
+  private parseFlightDate(value: string): Date | null {
+    if (!value) {
+      return null;
+    }
+    const [year, month, day] = value.split('-').map(part => Number(part));
+    if (!year || !month || !day) {
+      return null;
+    }
+    return new Date(year, month - 1, day);
+  }
+
+  private addDays(date: Date, days: number): Date {
+    const next = new Date(date);
+    next.setDate(next.getDate() + days);
+    return next;
+  }
+
+  private formatDateDots(date: Date): string {
+    const year = date.getFullYear();
+    const month = this.pad(date.getMonth() + 1);
+    const day = this.pad(date.getDate());
+    return `${year}.${month}.${day}`;
+  }
+
+  private formatDateInput(date: Date): string {
+    const year = date.getFullYear();
+    const month = this.pad(date.getMonth() + 1);
+    const day = this.pad(date.getDate());
+    return `${year}-${month}-${day}`;
+  }
+
+  private toOptionalNumber(value: unknown): number | undefined {
+    if (value === null || value === undefined || value === '') {
+      return undefined;
+    }
+    const num = Number(value);
+    return Number.isFinite(num) ? num : undefined;
+  }
+}
