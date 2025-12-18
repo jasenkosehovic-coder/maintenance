@@ -1,37 +1,33 @@
-export type CrudFieldType = 'text' | 'number' | 'email' | 'date' | 'boolean' | 'select';
+export type CrudFieldType = 'text' | 'number' | 'email' | 'date' | 'time' | 'boolean' | 'select';
 
 export interface CrudFieldOption {
   label: string;
   value: any;
 }
 
-// crud-actions-config.ts (opcionalno, ili stavi direktno u crud-table.component.ts)
 export interface CrudActionsConfig {
-  add?: boolean;          // prikaz Add dugmeta
-  edit?: boolean;         // prikaz Edit dugmeta u redu
-  delete?: boolean; // prikaz Delete dugmeta
-  export?: boolean; // prikaz export dugmeta
+  add?: boolean;          // add button shown
+  edit?: boolean;         // edit button shown
+  delete?: boolean; // delete button shown
+  export?: boolean; // export button shown
 }
 
 export interface CrudFieldConfig {
-  key: string;                          // npr. 'firstName'
-  label: string;                        // label u formi
-  type: CrudFieldType;                  // tip polja
-  visible?: boolean;                    // da li da se prikazuje (default: true)
-  required?: boolean;                   // da li je obavezno
-  readOnly?: boolean;                   // da li je readonly
-  placeholder?: string;                 // placeholder tekst
-  options?: CrudFieldOption[];          // za select
-  validationMessage?: string;           // custom poruka za tooltip + ispod polja
-    // jednostavna validacija
-  min?: number | string;        // number: min value, string: date (ISO ili 'YYYY-MM-DD')
+  key: string;                          // column key / form control name
+  label: string;                        // label on form and table header
+  type: CrudFieldType;                  // type of field
+  visible?: boolean;
+  required?: boolean;
+  readOnly?: boolean;
+  placeholder?: string;
+  options?: CrudFieldOption[];
+  validationMessage?: string;           // custom message for tooltip
+  min?: number | string;        // number: min value, string: date ('YYYY-MM-DD')
   max?: number | string;
-  pattern?: string;             // regex string za email itd.
-  // poruke za validaciju
+  pattern?: string;             // regex string za email, custom pattern
   requiredMessage?: string;
   minMessage?: string;
   maxMessage?: string;
   patternMessage?: string;
-  // custom error tooltip default
   generalErrorMessage?: string;
 }

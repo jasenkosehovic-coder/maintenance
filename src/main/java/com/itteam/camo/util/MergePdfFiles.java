@@ -99,7 +99,7 @@ public class MergePdfFiles {
             outputFile.close();
             return new ByteArrayInputStream(outputFile.toByteArray());
         } catch (Exception e) {
-            LOG.error("ExcelToPdfConverter::generatePdfFromExcel with reason: {}", e.getMessage());
+            LOG.error("ExcelToPdfConverter::joinPdfFilesIs with reason: {}", e.getMessage());
             LOG.debug("Stack trace for generatePdfFromExcel: %s", e);
             throw new ReportExportException(MessageUtil.getMessage(ConstMsgId.EXPORT_REPORT_ERROR));
         }
