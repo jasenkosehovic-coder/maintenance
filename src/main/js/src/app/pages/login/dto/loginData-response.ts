@@ -1,7 +1,7 @@
 export interface LoginDataResponse {
   authenticationToken: string;
   refreshToken: string;
-  expiresAt: string | Date;
+  expiresAt: string | Date | number;
   username: string;
   companyId: number;
   companyName: string;
