@@ -88,6 +88,29 @@ export class CrudTableComponent implements AfterViewInit {
     iconSet.icons = { cilLibraryAdd, cilTrash, cilPen, cilCalendar, cilFilterX, cilSpreadsheet, cilDescription, ...brandSet };
   }
 
+  private normalizeToArray(value: any): any[] {
+    if (Array.isArray(value)) return value;
+    if (value === null || value === undefined || value === '') return [];
+    if (typeof value === 'string') {
+      return value
+        .split(',')
+        .map(v => v.trim())
+        .filter(v => v.length > 0);
+    }
+    return [value];
+  }
+
+  private formatMultiSelectValue(field: CrudFieldConfig | undefined, value: any): string {
+    const values = this.normalizeToArray(value);
+    if (values.length === 0) return '';
+    const options = field?.options || [];
+    const labels = values.map(v => {
+      const opt = options.find(o => o.value === v);
+      return opt ? opt.label : String(v);
+    });
+    return labels.join(', ');
+  }
+
   private pad(v: number): string {
     return v < 10 ? '0' + v : '' + v;
   }
@@ -337,6 +360,7 @@ export class CrudTableComponent implements AfterViewInit {
       if (f.type === 'boolean') this.editModel[f.key] = false;
       else if (f.type === 'date') this.editModel[f.key] = this.toInputDate(null);
       else if (f.type === 'time') this.editModel[f.key] = this.toInputTime(null) || '';
+      else if (f.type === 'multiselect') this.editModel[f.key] = [];
       else this.editModel[f.key] = '';
     });
 
@@ -358,6 +382,12 @@ export class CrudTableComponent implements AfterViewInit {
       .filter(f => f.type === 'time')
       .forEach(f => {
         this.editModel[f.key] = this.toInputTime(this.editModel[f.key]) || '';
+      });
+
+    this.fields
+      .filter(f => f.type === 'multiselect')
+      .forEach(f => {
+        this.editModel[f.key] = this.normalizeToArray(this.editModel[f.key]);
       });
 
     this.editingIndex = this.data.indexOf(row);
@@ -731,6 +761,17 @@ export class CrudTableComponent implements AfterViewInit {
         continue;
       }
 
+      if (type === 'multiselect') {
+        const filterValues = this.normalizeToArray(rawFilter);
+        if (filterValues.length === 0) continue;
+
+        result = result.filter(row => {
+          const rowValues = this.normalizeToArray(row[col]);
+          return filterValues.some(v => rowValues.includes(v));
+        });
+        continue;
+      }
+
       if (type === 'date') {
         const filterObj = rawFilter as { from?: string; to?: string };
         if (!filterObj || (!filterObj.from && !filterObj.to)) continue;
@@ -831,6 +872,8 @@ export class CrudTableComponent implements AfterViewInit {
         return 'col-email';
       case 'select':
         return 'col-select';
+      case 'multiselect':
+        return 'col-select';
       default:
         return 'col-text';
     }
@@ -902,6 +945,10 @@ export class CrudTableComponent implements AfterViewInit {
 
     if (field?.type === 'time') {
       return this.toInputTime(value) || (value || '');
+    }
+
+    if (field?.type === 'multiselect') {
+      return this.formatMultiSelectValue(field, value);
     }
 
     return value != null ? String(value) : '';
