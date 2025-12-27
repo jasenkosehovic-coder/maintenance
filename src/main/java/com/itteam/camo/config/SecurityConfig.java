@@ -47,13 +47,12 @@ public class SecurityConfig {
                 "/v3/api-docs/**",
                 "/v3/api-docs.yaml",
                 "/swagger-resources/**",
-                "/webjars/**"
-            ).permitAll()
+                "/webjars/**")
+            .permitAll()
             .requestMatchers("/api/v1/admin/**").hasRole("admin")
             .requestMatchers("/api/v1/**").hasRole("user")
-            //.requestMatchers("/api/**").permitAll()//TODO this is just for developing
-            .anyRequest().authenticated()
-        )
+            .requestMatchers("/api/**").permitAll()// TODO this is just for developing
+            .anyRequest().authenticated())
         .addFilterBefore(jwtAuthFilter,
             org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class);
 
@@ -82,7 +81,7 @@ public class SecurityConfig {
 
   @Bean
   public PasswordEncoder passwordEncoder() {
-    //return new BCryptPasswordEncoder(); //TODO samo za testiranja, u produkciji se mora koristiti BCryptPasswordEncoder
+    // return new BCryptPasswordEncoder(); //TODO just for testing
     return NoOpPasswordEncoder.getInstance();
   }
 
