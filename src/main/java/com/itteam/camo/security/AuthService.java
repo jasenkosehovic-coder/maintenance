@@ -81,8 +81,8 @@ public class AuthService {
     login.setExpiresAt(jwtService.extractExpiration(accessToken));
     login.setUsername(user.getUserName());
     login.setRoles(roles);
-    login.setFirstName(user.getUserFirstName());
-    login.setLastName(user.getUserLastName());
+    login.setFirstName(user.getFirstName());
+    login.setLastName(user.getLastName());
     login.setUserMessageList(userMessageService.getMessagesByType(Const.FE));
 
     return login;

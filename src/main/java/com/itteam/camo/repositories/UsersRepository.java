@@ -17,7 +17,7 @@ public interface UsersRepository extends JpaRepository<Users, Integer> {
   Optional<Users> findByUserName(String username);
 
   @EntityGraph(attributePaths = {"userRoleses", "userRoleses.roles"})
-  @Query("select u from Users u where u.userName = :user and u.userPassword = :password and u.active = 1 and (u.licenceActiveUntil >= :now or u.licenceActiveUntil is null)")
+  @Query("select u from Users u where u.userName = :user and u.password = :password and u.active = 1 and (u.licenceActiveUntil >= :now or u.licenceActiveUntil is null)")
   Users findByUserAndPass(@Param("user") String user,
                                     @Param("password") String password,
                                     @Param("now") LocalDateTime now);

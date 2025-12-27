@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -18,17 +17,17 @@ import java.util.Set;
 public class Companies implements java.io.Serializable {
 
   private int companyId;
-  private String companyName;
-  private String companyAddress;
-  private String companyWeb;
+  private String name;
+  private String address;
+  private String web;
   private String sysCreatedBy;
   private LocalDateTime sysCreatedDate;
   private String sysModifiedBy;
   private LocalDateTime sysModifiedDate;
   private boolean active;
-  private String companyOib;
-  private String companyMail;
-  private String companyCity;
+  private String oib;
+  private String mail;
+  private String city;
   private Integer countryId;
   private Set<Aircraft> aircrafts = new HashSet<Aircraft>(0);
   private Set<Users> userses = new HashSet<Users>(0);
@@ -46,31 +45,31 @@ public class Companies implements java.io.Serializable {
     this.companyId = companyId;
   }
 
-  @Column(name = "company_name", nullable = false)
-  public String getCompanyName() {
-    return this.companyName;
+  @Column(name = "name", nullable = false)
+  public String getName() {
+    return this.name;
   }
 
-  public void setCompanyName(String companyName) {
-    this.companyName = companyName;
+  public void setName(String name) {
+    this.name = name;
   }
 
-  @Column(name = "company_address")
-  public String getCompanyAddress() {
-    return this.companyAddress;
+  @Column(name = "address")
+  public String getAddress() {
+    return this.address;
   }
 
-  public void setCompanyAddress(String companyAddress) {
-    this.companyAddress = companyAddress;
+  public void setAddress(String address) {
+    this.address = address;
   }
 
-  @Column(name = "company_web")
-  public String getCompanyWeb() {
-    return this.companyWeb;
+  @Column(name = "web")
+  public String getWeb() {
+    return this.web;
   }
 
-  public void setCompanyWeb(String companyWeb) {
-    this.companyWeb = companyWeb;
+  public void setWeb(String web) {
+    this.web = web;
   }
 
   @Column(name = "sys_created_by")
@@ -118,31 +117,31 @@ public class Companies implements java.io.Serializable {
     this.active = active;
   }
 
-  @Column(name = "company_oib", length = 100)
-  public String getCompanyOib() {
-    return this.companyOib;
+  @Column(name = "oib", length = 13)
+  public String getOib() {
+    return this.oib;
   }
 
-  public void setCompanyOib(String companyOib) {
-    this.companyOib = companyOib;
+  public void setOib(String oib) {
+    this.oib = oib;
   }
 
-  @Column(name = "company_mail", length = 100)
-  public String getCompanyMail() {
-    return this.companyMail;
+  @Column(name = "mail", length = 100)
+  public String getMail() {
+    return this.mail;
   }
 
-  public void setCompanyMail(String companyMail) {
-    this.companyMail = companyMail;
+  public void setMail(String mail) {
+    this.mail = mail;
   }
 
-  @Column(name = "company_city", length = 100)
-  public String getCompanyCity() {
-    return this.companyCity;
+  @Column(name = "city", length = 100)
+  public String getCity() {
+    return this.city;
   }
 
-  public void setCompanyCity(String companyCity) {
-    this.companyCity = companyCity;
+  public void setCity(String city) {
+    this.city = city;
   }
 
   @Column(name = "country_id")
@@ -171,7 +170,4 @@ public class Companies implements java.io.Serializable {
   public void setUserses(Set<Users> userses) {
     this.userses = userses;
   }
-
 }
-
-

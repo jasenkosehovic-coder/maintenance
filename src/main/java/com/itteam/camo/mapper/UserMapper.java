@@ -11,11 +11,11 @@ public interface UserMapper {
 
   @Mappings({
       @Mapping(source = "user", target = "userName"),
-      @Mapping(source = "firstName", target = "userFirstName"),
-      @Mapping(source = "lastName", target = "userLastName"),
+      @Mapping(source = "firstName", target = "firstName"),
+      @Mapping(source = "lastName", target = "lastName"),
       @Mapping(target = "companies", ignore = true),
       @Mapping(target = "userId", ignore = true),
-      @Mapping(target = "userPassword", ignore = true),
+      @Mapping(target = "password", ignore = true),
       @Mapping(target = "active", expression = "java(1)"),
       @Mapping(target = "lastLogin", ignore = true),
       @Mapping(target = "refreshToken", ignore = true),
@@ -26,8 +26,8 @@ public interface UserMapper {
 
   @Mappings({
       @Mapping(source = "userName", target = "user"),
-      @Mapping(source = "userFirstName", target = "firstName"),
-      @Mapping(source = "userLastName", target = "lastName"),
+      @Mapping(source = "firstName", target = "firstName"),
+      @Mapping(source = "lastName", target = "lastName"),
   })
   UserDTO toDto(Users user);
 }
