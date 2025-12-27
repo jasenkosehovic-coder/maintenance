@@ -27,7 +27,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
-      ddl-auto: validate #none, create, create-drop, validate, update
+      ddl-auto: update #none, create, create-drop, validate, update
     show-sql: true
     properties:
       hibernate:
