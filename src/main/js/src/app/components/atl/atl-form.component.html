@@ -13,6 +13,13 @@
 
     <form [formGroup]="atlForm" (ngSubmit)="handleSubmit()" cForm class="row g-3">
       <div class="col-12">
+        <c-form-check>
+          <input cFormCheckInput formControlName="maintenanceEntry" type="checkbox" id="maintenanceEntry">
+          <label cFormCheckLabel for="maintenanceEntry">Maintenance entry</label>
+        </c-form-check>
+      </div>
+
+      <div class="col-12">
         <div class="section-box">
           <h6 class="section-title">Flight details</h6>
           <div class="row g-3">
@@ -187,7 +194,11 @@
 
       <div class="col-12">
         <label cFormLabel for="note">Note</label>
-        <textarea cFormControl id="note" rows="3" formControlName="note"></textarea>
+        <textarea cFormControl id="note" rows="3" formControlName="note"
+          [class.is-invalid]="isInvalid('note')"></textarea>
+        <div class="invalid-feedback d-block" *ngIf="isInvalid('note')">
+          Note is required.
+        </div>
       </div>
 
       <div class="col-12">
@@ -336,17 +347,13 @@
           <h6 class="section-title">Defect and mechanical discrepancies details</h6>
           <div class="row g-3">
             <div class="col-md-3">
-              <label cFormLabel for="ataChapter">ATA chapter *</label>
-              <select cSelect id="ataChapter" formControlName="ataChapter" required
-                [class.is-invalid]="isInvalid('defect.ataChapter')">
-                <option value="" disabled>Select ATA chapter</option>
+              <label cFormLabel for="ataChapter">ATA chapter</label>
+              <select cSelect id="ataChapter" formControlName="ataChapter">
+                <option value="">empty</option>
                 <option *ngFor="let chapter of ataChapters" [value]="chapter.code">
                   {{ chapter.code }} - {{ chapter.name }}
                 </option>
               </select>
-              <div class="invalid-feedback d-block" *ngIf="isInvalid('defect.ataChapter')">
-                ATA chapter is required.
-              </div>
             </div>
             <div class="col-md-9">
               <label cFormLabel for="defectNotes">Note</label>
@@ -354,37 +361,41 @@
             </div>
           </div>
 
-          <div class="row g-3 mt-2" *ngIf="atlForm.get('defect.ataChapter')?.value" formGroupName="correctiveAction">
+          <div class="row g-3 mt-2" formGroupName="correctiveAction">
             <div class="col-12">
               <h6 class="section-title">Corrective action</h6>
             </div>
             <div class="col-md-8">
-              <label cFormLabel for="correctiveNotes">Corrective action notes</label>
+              <label cFormLabel for="correctiveNotes">Corrective action note</label>
               <textarea cFormControl id="correctiveNotes" rows="3" formControlName="notes"></textarea>
             </div>
             <div class="col-md-4">
               <label cFormLabel for="correctiveReference">Reference</label>
               <input cFormControl id="correctiveReference" type="text" formControlName="reference">
             </div>
-            <div class="col-md-6">
-              <label cFormLabel for="componentId">Component</label>
-              <ng-select id="componentId" formControlName="componentId" placeholder="Select component"
-                [items]="components" bindValue="id" [searchFn]="componentSearch">
+            <div class="col-md-6 mt-1">
+              <label cFormLabel for="componentOff">Component off</label>
+              <ng-select id="componentOff" formControlName="componentOff" placeholder="Select component off"
+                [items]="components" bindValue="code" [searchFn]="componentSearch">
                 <ng-template ng-label-tmp let-item="item">
-                  {{ item.id }} - {{ item.name }}
+                  {{ item.serialNumber }} - {{ item.name }} - {{ item.partNumber }}
                 </ng-template>
                 <ng-template ng-option-tmp let-item="item">
-                  {{ item.id }} - {{ item.name }}
+                  {{ item.serialNumber }} - {{ item.name }} - {{ item.partNumber }}
                 </ng-template>
               </ng-select>
             </div>
-            <div class="col-md-3">
-              <label cFormLabel for="oldSerial">Old serial</label>
-              <input cFormControl id="oldSerial" type="text" formControlName="oldSerial">
-            </div>
-            <div class="col-md-3">
-              <label cFormLabel for="newSerial">New serial</label>
-              <input cFormControl id="newSerial" type="text" formControlName="newSerial">
+            <div class="col-md-6 mt-1">
+              <label cFormLabel for="componentOn">Component on</label>
+              <ng-select id="componentOn" formControlName="componentOn" placeholder="Select component on"
+                [items]="components" bindValue="code" [searchFn]="componentSearch">
+                <ng-template ng-label-tmp let-item="item">
+                  {{ item.serialNumber }} - {{ item.name }} - {{ item.partNumber }}
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item">
+                  {{ item.serialNumber }} - {{ item.name }} - {{ item.partNumber }}
+                </ng-template>
+              </ng-select>
             </div>
           </div>
         </div>
@@ -402,59 +413,58 @@
           <h6 class="section-title">Minimum equipment list</h6>
           <div class="row g-3">
             <div class="col-md-3">
-              <label cFormLabel for="melCategory">MEL category *</label>
-              <select cSelect id="melCategory" formControlName="category" required
-                [class.is-invalid]="isInvalid('mel.category')">
-                <option value="" disabled>Select category</option>
-                <option value="A">MEL CAT A</option>
-                <option value="B">MEL CAT B</option>
-                <option value="C">MEL CAT C</option>
-                <option value="D">MEL CAT D</option>
-              </select>
-              <div class="invalid-feedback d-block" *ngIf="isInvalid('mel.category')">
-                MEL category is required.
+              <label cFormLabel for="melReference">MEL reference *</label>
+              <ng-select id="melReference" formControlName="referenceId" placeholder="Select reference"
+                [items]="melReferences" bindValue="id" [searchFn]="melReferenceSearch" [clearable]="false"
+                [class.is-invalid]="isInvalid('mel.referenceId')">
+                <ng-template ng-label-tmp let-item="item">
+                  {{ item.reference }} - Cat {{ item.category }}
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item">
+                  {{ item.reference }} - Cat {{ item.category }}
+                </ng-template>
+              </ng-select>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('mel.referenceId')">
+                MEL reference is required.
               </div>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <label class="form-text mb-0">
+                Category: {{ atlForm.get('mel.category')?.value || '-' }}
+              </label>
             </div>
           </div>
 
           <div class="row g-3 mt-1" *ngIf="atlForm.get('mel.category')?.value === 'A'">
             <div class="col-md-3">
               <label cFormLabel for="melCatACy">Cycle</label>
-              <input cFormControl id="melCatACy" type="number" formControlName="catACy" min="0" step="1">
+              <input cFormControl id="melCatACy" type="number" formControlName="catCy" min="0" step="1" readonly>
             </div>
             <div class="col-md-3">
-              <label cFormLabel for="melCatATime">Time (hh:mm)</label>
-              <input cFormControl id="melCatATime" type="text" formControlName="catATime" placeholder="e.g. 33:20"
-                pattern="\d{1,3}:[0-5]\d" [class.is-invalid]="isInvalid('mel.catATime')">
-              <div class="invalid-feedback d-block" *ngIf="isInvalid('mel.catATime')">
+              <label cFormLabel for="melCatATime">Flight hours</label>
+              <input cFormControl id="melCatATime" type="text" formControlName="catTime" placeholder="e.g. 33:20"
+                pattern="\d{1,3}:[0-5]\d" readonly [class.is-invalid]="isInvalid('mel.catTime')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('mel.catTime')">
                 Use H:MM (hours can exceed 23), e.g. 33:20.
               </div>
             </div>
             <div class="col-md-3">
               <label cFormLabel for="melCatADays">Days</label>
-              <input cFormControl id="melCatADays" type="number" formControlName="catADays" min="0" step="1">
+              <input cFormControl id="melCatADays" type="number" formControlName="catDays" min="0" step="1" readonly>
             </div>
           </div>
+          <div class="invalid-feedback d-block" *ngIf="atlForm.get('mel')?.hasError('melCatARequired') &&
+            (atlForm.get('mel')?.dirty || atlForm.get('mel')?.touched)">
+            Cycle, time, or days is required.
+          </div>
 
-          <div class="row g-3 mt-1" *ngIf="atlForm.get('mel.category')?.value === 'B'">
-            <div class="col-md-4">
-              <label cFormLabel for="melCatBDueDate">Due date</label>
-              <input cFormControl id="melCatBDueDate" type="date" formControlName="catBDueDate">
+          <div class="row g-3 mt-1" *ngIf="['B', 'C', 'D'].includes(atlForm.get('mel.category')?.value)">
+            <div class="col-md-2">
+              <label cFormLabel for="melDueDate">Date from</label>
+              <input cFormControl id="melDueDate" type="date" formControlName="dueDate">
             </div>
             <div class="col-md-8 d-flex align-items-end">
-              <label class="form-text mb-0">5 days from flight date</label>
-            </div>
-          </div>
-
-          <div class="row g-3 mt-1" *ngIf="atlForm.get('mel.category')?.value === 'C'">
-            <div class="col-12">
-              <label cFormLabel class="mb-0">10 Cycle more left</label>
-            </div>
-          </div>
-
-          <div class="row g-3 mt-1" *ngIf="atlForm.get('mel.category')?.value === 'D'">
-            <div class="col-12">
-              <label cFormLabel class="mb-0">20H of flight more left</label>
+              <label class="form-text mb-0">{{ melDueLabel }}</label>
             </div>
           </div>
         </div>
@@ -472,27 +482,37 @@
           <h6 class="section-title">Configuration deviation list</h6>
           <div class="row g-3">
             <div class="col-12">
-              <label cFormLabel for="cdlNote">Note</label>
-              <textarea cFormControl id="cdlNote" rows="3" formControlName="note"></textarea>
+              <label cFormLabel for="cdlNote">Note *</label>
+              <textarea cFormControl id="cdlNote" rows="3" formControlName="note" required
+                [class.is-invalid]="isInvalid('cdl.note')">
+              </textarea>
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('cdl.note')">
+                CDL note is required.
+              </div>
             </div>
           </div>
           <div class="row g-3 mt-1">
             <div class="col-md-3">
               <label cFormLabel for="cdlCy">Cycle</label>
-              <input cFormControl id="cdlCy" type="number" formControlName="cy" min="0" step="1">
+              <input cFormControl id="cdlCy" type="number" formControlName="cy" min="0" step="1"
+                [class.is-invalid]="isDurationInvalid('cdl')">
             </div>
             <div class="col-md-3">
-              <label cFormLabel for="cdlTime">Time (hh:mm)</label>
+              <label cFormLabel for="cdlTime">Flight hours</label>
               <input cFormControl id="cdlTime" type="text" formControlName="time" placeholder="e.g. 33:20"
-                pattern="\d{1,3}:[0-5]\d" [class.is-invalid]="isInvalid('cdl.time')">
+                pattern="\d{1,3}:[0-5]\d" [class.is-invalid]="isInvalid('cdl.time') || isDurationInvalid('cdl')">
               <div class="invalid-feedback d-block" *ngIf="isInvalid('cdl.time')">
                 Use H:MM (hours can exceed 23), e.g. 33:20.
               </div>
             </div>
             <div class="col-md-3">
               <label cFormLabel for="cdlDays">Days</label>
-              <input cFormControl id="cdlDays" type="number" formControlName="days" min="0" step="1">
+              <input cFormControl id="cdlDays" type="number" formControlName="days" min="0" step="1"
+                [class.is-invalid]="isDurationInvalid('cdl')">
             </div>
+          </div>
+          <div class="invalid-feedback d-block" *ngIf="isDurationInvalid('cdl')">
+            Cycle, flight hours, or days is required.
           </div>
         </div>
       </div>
@@ -518,6 +538,29 @@
               </div>
             </div>
           </div>
+          <div class="row g-3 mt-1">
+            <div class="col-md-3">
+              <label cFormLabel for="srmCy">Cycle</label>
+              <input cFormControl id="srmCy" type="number" formControlName="cy" min="0" step="1"
+                [class.is-invalid]="isDurationInvalid('srm')">
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="srmTime">Flight hours</label>
+              <input cFormControl id="srmTime" type="text" formControlName="time" placeholder="e.g. 33:20"
+                pattern="\d{1,3}:[0-5]\d" [class.is-invalid]="isInvalid('srm.time') || isDurationInvalid('srm')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('srm.time')">
+                Use H:MM (hours can exceed 23), e.g. 33:20.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="srmDays">Days</label>
+              <input cFormControl id="srmDays" type="number" formControlName="days" min="0" step="1"
+                [class.is-invalid]="isDurationInvalid('srm')">
+            </div>
+          </div>
+          <div class="invalid-feedback d-block" *ngIf="isDurationInvalid('srm')">
+            Cycle, flight hours, or days is required.
+          </div>
         </div>
       </div>
 
@@ -541,6 +584,29 @@
                 AMM note is required.
               </div>
             </div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-md-3">
+              <label cFormLabel for="ammCy">Cycle</label>
+              <input cFormControl id="ammCy" type="number" formControlName="cy" min="0" step="1"
+                [class.is-invalid]="isDurationInvalid('amm')">
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="ammTime">Flight hours</label>
+              <input cFormControl id="ammTime" type="text" formControlName="time" placeholder="e.g. 33:20"
+                pattern="\d{1,3}:[0-5]\d" [class.is-invalid]="isInvalid('amm.time') || isDurationInvalid('amm')">
+              <div class="invalid-feedback d-block" *ngIf="isInvalid('amm.time')">
+                Use H:MM (hours can exceed 23), e.g. 33:20.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label cFormLabel for="ammDays">Days</label>
+              <input cFormControl id="ammDays" type="number" formControlName="days" min="0" step="1"
+                [class.is-invalid]="isDurationInvalid('amm')">
+            </div>
+          </div>
+          <div class="invalid-feedback d-block" *ngIf="isDurationInvalid('amm')">
+            Cycle, flight hours, or days is required.
           </div>
         </div>
       </div>

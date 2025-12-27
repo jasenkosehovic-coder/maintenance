@@ -19,8 +19,19 @@ export interface AtaChapterOption {
 }
 
 export interface ComponentOption {
-  id: string;
+  code: string;
+  serialNumber: string;
   name: string;
+  partNumber: string;
+}
+
+export interface MelReferenceOption {
+  id: string;
+  reference: string;
+  category: 'A' | 'B' | 'C' | 'D';
+  catCy?: number;
+  catTime?: string;
+  catDays?: number;
 }
 
 export interface AtlOptionsResponse {
@@ -30,6 +41,7 @@ export interface AtlOptionsResponse {
   engines: EngineOption[];
   ataChapters: AtaChapterOption[];
   components: ComponentOption[];
+  melReferences: MelReferenceOption[];
 }
 
 export interface AtlCrew {
@@ -77,18 +89,18 @@ export interface AtlPayload {
     correctiveAction?: {
       notes: string;
       reference: string;
-      componentId: string;
-      oldSerial: string;
-      newSerial: string;
+      componentOn: string;
+      componentOff: string;
     };
   };
   mel?: {
     enabled: boolean;
+    referenceId: string;
     category: string;
-    catACy?: number;
-    catATime?: string;
-    catADays?: number;
-    catBDueDate?: string;
+    catCy?: number;
+    catTime?: string;
+    catDays?: number;
+    dueDate?: string;
   };
   cdl?: {
     enabled: boolean;
@@ -100,9 +112,15 @@ export interface AtlPayload {
   srm?: {
     enabled: boolean;
     note: string;
+    cy?: number;
+    time?: string;
+    days?: number;
   };
   amm?: {
     enabled: boolean;
     note: string;
+    cy?: number;
+    time?: string;
+    days?: number;
   };
 }
