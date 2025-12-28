@@ -34,8 +34,8 @@ public class UserContextService {
     public void setPlaceholder(Users user) {
         String username = user.getUserName();
         updatePlaceholder(USER_NAME, username, username);
-        updatePlaceholder(FIRST_NAME, user.getUserFirstName(), username);
-        updatePlaceholder(LAST_NAME, user.getUserLastName(), username);
+        updatePlaceholder(FIRST_NAME, user.getFirstName(), username);
+        updatePlaceholder(LAST_NAME, user.getLastName(), username);
         updatePlaceholder(USER_ID, user.getUserId().toString(), username);
     }
 

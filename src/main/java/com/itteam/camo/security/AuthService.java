@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.TimeZone;
 
 @Slf4j
 @Service
@@ -71,7 +72,6 @@ public class AuthService {
     user.setRefreshToken(refreshToken);
     user.setLastLogin(LocalDateTime.now());
     userRepository.save(user);
-
     userContextService.clearUserPlaceholder(user.getUserName());
     userContextService.setPlaceholder(user);
 
@@ -81,8 +81,8 @@ public class AuthService {
     login.setExpiresAt(jwtService.extractExpiration(accessToken));
     login.setUsername(user.getUserName());
     login.setRoles(roles);
-    login.setFirstName(user.getUserFirstName());
-    login.setLastName(user.getUserLastName());
+    login.setFirstName(user.getFirstName());
+    login.setLastName(user.getLastName());
     login.setUserMessageList(userMessageService.getMessagesByType(Const.FE));
 
     return login;
@@ -118,6 +118,7 @@ public class AuthService {
         .orElseThrow(() -> new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.INVALID_UN_PASS)));
 
     user.setRefreshToken(null);
+    user.setSysModifiedDate(LocalDateTime.now());
     userRepository.save(user);
   }
 

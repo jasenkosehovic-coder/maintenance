@@ -42,7 +42,7 @@ public class ComplianceTaskType implements java.io.Serializable {
     this.complianceTaskTypeId = complianceTaskTypeId;
   }
 
-  @Column(name = "name", nullable = false)
+  @Column(name = "name")
   public String getName() {
     return this.name;
   }

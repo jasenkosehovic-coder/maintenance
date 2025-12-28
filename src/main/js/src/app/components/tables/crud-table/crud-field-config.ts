@@ -1,4 +1,4 @@
-export type CrudFieldType = 'text' | 'number' | 'email' | 'date' | 'time' | 'boolean' | 'select';
+export type CrudFieldType = 'text' | 'number' | 'email' | 'date' | 'time' | 'boolean' | 'select' | 'multiselect';
 
 export interface CrudFieldOption {
   label: string;

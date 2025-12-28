@@ -10,7 +10,11 @@
     "role": "admin",
     "lastLogin": "07:00",
     "created": "2025-01-01",
-    "test": "1:00"
+    "test": "1:00",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 2,
@@ -23,7 +27,12 @@
     "role": "user",
     "lastLogin": "08:07",
     "created": "2025-01-02",
-    "test": "2:07"
+    "test": "2:07",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 3,
@@ -36,7 +45,13 @@
     "role": "camo",
     "lastLogin": "09:14",
     "created": "2025-01-03",
-    "test": "3:14"
+    "test": "3:14",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 4,
@@ -48,7 +63,14 @@
     "role": "no",
     "lastLogin": "10:21",
     "created": "2025-01-04",
-    "test": "4:21"
+    "test": "4:21",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 5,
@@ -61,7 +83,15 @@
     "role": "",
     "lastLogin": "11:28",
     "created": "2025-01-05",
-    "test": "5:28"
+    "test": "5:28",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 6,
@@ -73,7 +103,10 @@
     "active": false,
     "lastLogin": "12:35",
     "created": "2025-01-06",
-    "test": "6:35"
+    "test": "6:35",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 7,
@@ -85,7 +118,11 @@
     "active": true,
     "lastLogin": "13:42",
     "created": "2025-01-07",
-    "test": "7:42"
+    "test": "7:42",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 8,
@@ -97,7 +134,12 @@
     "active": false,
     "lastLogin": "14:49",
     "created": "2025-01-08",
-    "test": "8:49"
+    "test": "8:49",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 9,
@@ -109,7 +151,13 @@
     "active": true,
     "lastLogin": "15:56",
     "created": "2025-01-09",
-    "test": "9:56"
+    "test": "9:56",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 10,
@@ -121,7 +169,14 @@
     "active": false,
     "lastLogin": "16:03",
     "created": "2025-01-10",
-    "test": "10:03"
+    "test": "10:03",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 11,
@@ -133,7 +188,15 @@
     "active": true,
     "lastLogin": "17:10",
     "created": "2025-01-11",
-    "test": "11:10"
+    "test": "11:10",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 12,
@@ -145,7 +208,10 @@
     "active": false,
     "lastLogin": "18:17",
     "created": "2025-01-12",
-    "test": "12:17"
+    "test": "12:17",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 13,
@@ -157,7 +223,11 @@
     "active": true,
     "lastLogin": "19:24",
     "created": "2025-01-13",
-    "test": "13:24"
+    "test": "13:24",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 14,
@@ -169,7 +239,12 @@
     "active": false,
     "lastLogin": "20:31",
     "created": "2025-01-14",
-    "test": "14:31"
+    "test": "14:31",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 15,
@@ -181,7 +256,13 @@
     "active": true,
     "lastLogin": "21:38",
     "created": "2025-01-15",
-    "test": "15:38"
+    "test": "15:38",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 16,
@@ -193,7 +274,14 @@
     "active": false,
     "lastLogin": "22:45",
     "created": "2025-01-16",
-    "test": "16:45"
+    "test": "16:45",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 17,
@@ -205,7 +293,15 @@
     "active": true,
     "lastLogin": "23:52",
     "created": "2025-01-17",
-    "test": "17:52"
+    "test": "17:52",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 18,
@@ -217,7 +313,10 @@
     "active": false,
     "lastLogin": "00:59",
     "created": "2025-01-18",
-    "test": "18:59"
+    "test": "18:59",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 19,
@@ -229,7 +328,11 @@
     "active": true,
     "lastLogin": "01:06",
     "created": "2025-01-19",
-    "test": "19:06"
+    "test": "19:06",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 20,
@@ -241,7 +344,12 @@
     "active": false,
     "lastLogin": "02:13",
     "created": "2025-01-20",
-    "test": "20:13"
+    "test": "20:13",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 21,
@@ -253,7 +361,13 @@
     "active": true,
     "lastLogin": "03:20",
     "created": "2025-01-21",
-    "test": "21:20"
+    "test": "21:20",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 22,
@@ -265,7 +379,14 @@
     "active": false,
     "lastLogin": "04:27",
     "created": "2025-01-22",
-    "test": "22:27"
+    "test": "22:27",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 23,
@@ -277,7 +398,15 @@
     "active": true,
     "lastLogin": "05:34",
     "created": "2025-01-23",
-    "test": "23:34"
+    "test": "23:34",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 24,
@@ -289,7 +418,10 @@
     "active": false,
     "lastLogin": "06:41",
     "created": "2025-01-24",
-    "test": "24:41"
+    "test": "24:41",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 25,
@@ -301,7 +433,11 @@
     "active": true,
     "lastLogin": "07:48",
     "created": "2025-01-25",
-    "test": "25:48"
+    "test": "25:48",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 26,
@@ -313,7 +449,12 @@
     "active": false,
     "lastLogin": "08:55",
     "created": "2025-01-26",
-    "test": "26:55"
+    "test": "26:55",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 27,
@@ -325,7 +466,13 @@
     "active": true,
     "lastLogin": "09:02",
     "created": "2025-01-27",
-    "test": "27:02"
+    "test": "27:02",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 28,
@@ -337,7 +484,14 @@
     "active": false,
     "lastLogin": "10:09",
     "created": "2025-01-28",
-    "test": "28:09"
+    "test": "28:09",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 29,
@@ -349,7 +503,15 @@
     "active": true,
     "lastLogin": "11:16",
     "created": "2025-01-29",
-    "test": "29:16"
+    "test": "29:16",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 30,
@@ -361,7 +523,10 @@
     "active": false,
     "lastLogin": "12:23",
     "created": "2025-01-30",
-    "test": "30:23"
+    "test": "30:23",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 31,
@@ -373,7 +538,11 @@
     "active": true,
     "lastLogin": "13:30",
     "created": "2025-02-01",
-    "test": "31:30"
+    "test": "31:30",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 32,
@@ -385,7 +554,12 @@
     "active": false,
     "lastLogin": "14:37",
     "created": "2025-02-02",
-    "test": "32:37"
+    "test": "32:37",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 33,
@@ -397,7 +571,13 @@
     "active": true,
     "lastLogin": "15:44",
     "created": "2025-02-03",
-    "test": "33:44"
+    "test": "33:44",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 34,
@@ -409,7 +589,14 @@
     "active": false,
     "lastLogin": "16:51",
     "created": "2025-02-04",
-    "test": "34:51"
+    "test": "34:51",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 35,
@@ -421,7 +608,15 @@
     "active": true,
     "lastLogin": "17:58",
     "created": "2025-02-05",
-    "test": "35:58"
+    "test": "35:58",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 36,
@@ -433,7 +628,10 @@
     "active": false,
     "lastLogin": "18:05",
     "created": "2025-02-06",
-    "test": "36:05"
+    "test": "36:05",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 37,
@@ -445,7 +643,11 @@
     "active": true,
     "lastLogin": "19:12",
     "created": "2025-02-07",
-    "test": "37:12"
+    "test": "37:12",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 38,
@@ -457,7 +659,12 @@
     "active": false,
     "lastLogin": "20:19",
     "created": "2025-02-08",
-    "test": "38:19"
+    "test": "38:19",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 39,
@@ -469,7 +676,13 @@
     "active": true,
     "lastLogin": "21:26",
     "created": "2025-02-09",
-    "test": "39:26"
+    "test": "39:26",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 40,
@@ -481,7 +694,14 @@
     "active": false,
     "lastLogin": "22:33",
     "created": "2025-02-10",
-    "test": "40:33"
+    "test": "40:33",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 41,
@@ -493,7 +713,15 @@
     "active": true,
     "lastLogin": "23:40",
     "created": "2025-02-11",
-    "test": "41:40"
+    "test": "41:40",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 42,
@@ -505,7 +733,10 @@
     "active": false,
     "lastLogin": "00:47",
     "created": "2025-02-12",
-    "test": "42:47"
+    "test": "42:47",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 43,
@@ -517,7 +748,11 @@
     "active": true,
     "lastLogin": "01:54",
     "created": "2025-02-13",
-    "test": "43:54"
+    "test": "43:54",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 44,
@@ -529,7 +764,12 @@
     "active": false,
     "lastLogin": "02:01",
     "created": "2025-02-14",
-    "test": "44:01"
+    "test": "44:01",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 45,
@@ -541,7 +781,13 @@
     "active": true,
     "lastLogin": "03:08",
     "created": "2025-02-15",
-    "test": "45:08"
+    "test": "45:08",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 46,
@@ -553,7 +799,14 @@
     "active": false,
     "lastLogin": "04:15",
     "created": "2025-02-16",
-    "test": "46:15"
+    "test": "46:15",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 47,
@@ -565,7 +818,15 @@
     "active": true,
     "lastLogin": "05:22",
     "created": "2025-02-17",
-    "test": "47:22"
+    "test": "47:22",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 48,
@@ -577,7 +838,10 @@
     "active": false,
     "lastLogin": "06:29",
     "created": "2025-02-18",
-    "test": "48:29"
+    "test": "48:29",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 49,
@@ -589,7 +853,11 @@
     "active": true,
     "lastLogin": "07:36",
     "created": "2025-02-19",
-    "test": "49:36"
+    "test": "49:36",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 50,
@@ -601,7 +869,12 @@
     "active": false,
     "lastLogin": "08:43",
     "created": "2025-02-20",
-    "test": "50:43"
+    "test": "50:43",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 51,
@@ -613,7 +886,13 @@
     "active": true,
     "lastLogin": "09:50",
     "created": "2025-02-21",
-    "test": "51:50"
+    "test": "51:50",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 52,
@@ -625,7 +904,14 @@
     "active": false,
     "lastLogin": "10:57",
     "created": "2025-02-22",
-    "test": "52:57"
+    "test": "52:57",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 53,
@@ -637,7 +923,15 @@
     "active": true,
     "lastLogin": "11:04",
     "created": "2025-02-23",
-    "test": "53:04"
+    "test": "53:04",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 54,
@@ -649,7 +943,10 @@
     "active": false,
     "lastLogin": "12:11",
     "created": "2025-02-24",
-    "test": "54:11"
+    "test": "54:11",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 55,
@@ -661,7 +958,11 @@
     "active": true,
     "lastLogin": "13:18",
     "created": "2025-02-25",
-    "test": "55:18"
+    "test": "55:18",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 56,
@@ -673,7 +974,12 @@
     "active": false,
     "lastLogin": "14:25",
     "created": "2025-02-26",
-    "test": "56:25"
+    "test": "56:25",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 57,
@@ -685,7 +991,13 @@
     "active": true,
     "lastLogin": "15:32",
     "created": "2025-02-27",
-    "test": "57:32"
+    "test": "57:32",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 58,
@@ -697,7 +1009,14 @@
     "active": false,
     "lastLogin": "16:39",
     "created": "2025-02-28",
-    "test": "58:39"
+    "test": "58:39",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 59,
@@ -709,7 +1028,15 @@
     "active": true,
     "lastLogin": "17:46",
     "created": "2025-02-29",
-    "test": "59:46"
+    "test": "59:46",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 60,
@@ -721,7 +1048,10 @@
     "active": false,
     "lastLogin": "18:53",
     "created": "2025-02-30",
-    "test": "60:53"
+    "test": "60:53",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 61,
@@ -733,7 +1063,11 @@
     "active": true,
     "lastLogin": "19:00",
     "created": "2025-03-01",
-    "test": "61:00"
+    "test": "61:00",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 62,
@@ -745,7 +1079,12 @@
     "active": false,
     "lastLogin": "20:07",
     "created": "2025-03-02",
-    "test": "62:07"
+    "test": "62:07",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 63,
@@ -757,7 +1096,13 @@
     "active": true,
     "lastLogin": "21:14",
     "created": "2025-03-03",
-    "test": "63:14"
+    "test": "63:14",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 64,
@@ -769,7 +1114,14 @@
     "active": false,
     "lastLogin": "22:21",
     "created": "2025-03-04",
-    "test": "64:21"
+    "test": "64:21",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 65,
@@ -781,7 +1133,15 @@
     "active": true,
     "lastLogin": "23:28",
     "created": "2025-03-05",
-    "test": "65:28"
+    "test": "65:28",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 66,
@@ -793,7 +1153,10 @@
     "active": false,
     "lastLogin": "00:35",
     "created": "2025-03-06",
-    "test": "66:35"
+    "test": "66:35",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 67,
@@ -805,7 +1168,11 @@
     "active": true,
     "lastLogin": "01:42",
     "created": "2025-03-07",
-    "test": "67:42"
+    "test": "67:42",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 68,
@@ -817,7 +1184,12 @@
     "active": false,
     "lastLogin": "02:49",
     "created": "2025-03-08",
-    "test": "68:49"
+    "test": "68:49",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 69,
@@ -829,7 +1201,13 @@
     "active": true,
     "lastLogin": "03:56",
     "created": "2025-03-09",
-    "test": "69:56"
+    "test": "69:56",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 70,
@@ -841,7 +1219,14 @@
     "active": false,
     "lastLogin": "04:03",
     "created": "2025-03-10",
-    "test": "70:03"
+    "test": "70:03",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 71,
@@ -853,7 +1238,15 @@
     "active": true,
     "lastLogin": "05:10",
     "created": "2025-03-11",
-    "test": "71:10"
+    "test": "71:10",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 72,
@@ -865,7 +1258,10 @@
     "active": false,
     "lastLogin": "06:17",
     "created": "2025-03-12",
-    "test": "72:17"
+    "test": "72:17",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 73,
@@ -877,7 +1273,11 @@
     "active": true,
     "lastLogin": "07:24",
     "created": "2025-03-13",
-    "test": "73:24"
+    "test": "73:24",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 74,
@@ -889,7 +1289,12 @@
     "active": false,
     "lastLogin": "08:31",
     "created": "2025-03-14",
-    "test": "74:31"
+    "test": "74:31",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 75,
@@ -901,7 +1306,13 @@
     "active": true,
     "lastLogin": "09:38",
     "created": "2025-03-15",
-    "test": "75:38"
+    "test": "75:38",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 76,
@@ -913,7 +1324,14 @@
     "active": false,
     "lastLogin": "10:45",
     "created": "2025-03-16",
-    "test": "76:45"
+    "test": "76:45",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 77,
@@ -925,7 +1343,15 @@
     "active": true,
     "lastLogin": "11:52",
     "created": "2025-03-17",
-    "test": "77:52"
+    "test": "77:52",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 78,
@@ -937,7 +1363,10 @@
     "active": false,
     "lastLogin": "12:59",
     "created": "2025-03-18",
-    "test": "78:59"
+    "test": "78:59",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 79,
@@ -949,7 +1378,11 @@
     "active": true,
     "lastLogin": "13:06",
     "created": "2025-03-19",
-    "test": "79:06"
+    "test": "79:06",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 80,
@@ -961,7 +1394,12 @@
     "active": false,
     "lastLogin": "14:13",
     "created": "2025-03-20",
-    "test": "80:13"
+    "test": "80:13",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 81,
@@ -973,7 +1411,13 @@
     "active": true,
     "lastLogin": "15:20",
     "created": "2025-03-21",
-    "test": "81:20"
+    "test": "81:20",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 82,
@@ -985,7 +1429,14 @@
     "active": false,
     "lastLogin": "16:27",
     "created": "2025-03-22",
-    "test": "82:27"
+    "test": "82:27",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 83,
@@ -997,7 +1448,15 @@
     "active": true,
     "lastLogin": "17:34",
     "created": "2025-03-23",
-    "test": "83:34"
+    "test": "83:34",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 84,
@@ -1009,7 +1468,10 @@
     "active": false,
     "lastLogin": "18:41",
     "created": "2025-03-24",
-    "test": "84:41"
+    "test": "84:41",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 85,
@@ -1021,7 +1483,11 @@
     "active": true,
     "lastLogin": "19:48",
     "created": "2025-03-25",
-    "test": "85:48"
+    "test": "85:48",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 86,
@@ -1033,7 +1499,12 @@
     "active": false,
     "lastLogin": "20:55",
     "created": "2025-03-26",
-    "test": "86:55"
+    "test": "86:55",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 87,
@@ -1045,7 +1516,13 @@
     "active": true,
     "lastLogin": "21:02",
     "created": "2025-03-27",
-    "test": "87:02"
+    "test": "87:02",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 88,
@@ -1057,7 +1534,14 @@
     "active": false,
     "lastLogin": "22:09",
     "created": "2025-03-28",
-    "test": "88:09"
+    "test": "88:09",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 89,
@@ -1069,7 +1553,15 @@
     "active": true,
     "lastLogin": "23:16",
     "created": "2025-03-29",
-    "test": "89:16"
+    "test": "89:16",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 90,
@@ -1081,7 +1573,10 @@
     "active": false,
     "lastLogin": "00:23",
     "created": "2025-03-30",
-    "test": "90:23"
+    "test": "90:23",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 91,
@@ -1093,7 +1588,11 @@
     "active": true,
     "lastLogin": "01:30",
     "created": "2025-04-01",
-    "test": "91:30"
+    "test": "91:30",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 92,
@@ -1105,7 +1604,12 @@
     "active": false,
     "lastLogin": "02:37",
     "created": "2025-04-02",
-    "test": "92:37"
+    "test": "92:37",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 93,
@@ -1117,7 +1621,13 @@
     "active": true,
     "lastLogin": "03:44",
     "created": "2025-04-03",
-    "test": "93:44"
+    "test": "93:44",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 94,
@@ -1129,7 +1639,14 @@
     "active": false,
     "lastLogin": "04:51",
     "created": "2025-04-04",
-    "test": "94:51"
+    "test": "94:51",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 95,
@@ -1141,7 +1658,15 @@
     "active": true,
     "lastLogin": "05:58",
     "created": "2025-04-05",
-    "test": "95:58"
+    "test": "95:58",
+    "authorization": [
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 96,
@@ -1153,7 +1678,10 @@
     "active": false,
     "lastLogin": "06:05",
     "created": "2025-04-06",
-    "test": "96:05"
+    "test": "96:05",
+    "authorization": [
+      "add"
+    ]
   },
   {
     "id": 97,
@@ -1165,7 +1693,11 @@
     "active": true,
     "lastLogin": "07:12",
     "created": "2025-04-07",
-    "test": "97:12"
+    "test": "97:12",
+    "authorization": [
+      "edit",
+      "delete"
+    ]
   },
   {
     "id": 98,
@@ -1177,7 +1709,12 @@
     "active": false,
     "lastLogin": "08:19",
     "created": "2025-04-08",
-    "test": "98:19"
+    "test": "98:19",
+    "authorization": [
+      "delete",
+      "view",
+      "editAtl"
+    ]
   },
   {
     "id": 99,
@@ -1189,7 +1726,13 @@
     "active": true,
     "lastLogin": "09:26",
     "created": "2025-04-09",
-    "test": "99:26"
+    "test": "99:26",
+    "authorization": [
+      "view",
+      "editAtl",
+      "deleteAtl",
+      "add"
+    ]
   },
   {
     "id": 100,
@@ -1201,6 +1744,13 @@
     "active": false,
     "lastLogin": "10:33",
     "created": "2025-04-10",
-    "test": "100:33"
+    "test": "100:33",
+    "authorization": [
+      "editAtl",
+      "deleteAtl",
+      "add",
+      "edit",
+      "delete"
+    ]
   }
 ]

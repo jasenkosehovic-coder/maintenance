@@ -65,9 +65,8 @@ public record AtlPayloadRequest(
     public record CorrectiveAction(
         String notes,
         String reference,
-        String componentId,
-        String oldSerial,
-        String newSerial
+        String componentOn,
+        String componentOff
     ) { }
   }
 

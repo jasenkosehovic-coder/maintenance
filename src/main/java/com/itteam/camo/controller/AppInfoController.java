@@ -73,13 +73,12 @@ public class AppInfoController {
         .contact(appInfoDataDTO.getEnv())
         .company(appInfoDataDTO.getVersion())
         .signature("Jasenko").build();
-    String message =
-        mailContentBuilder.build(content, "notificationMailTmplate");
+    String message = mailContentBuilder.build(content, "notificationMailTmplate");
     NotificationEmail notificationEmail = NotificationEmail.builder()
         .body(message)
         .subject("Test CAMO mail")
-        .recipient(new String[]{"jasenko.sehovic@gmail.com"})
+        .recipient(new String[] { "jasenko.sehovic@gmail.com" })
         .sendFrom("jasenko@email.com").build();
-    //mailService.sendMail(notificationEmail);//TODO this is for testing only sending email
+    mailService.sendMail(notificationEmail);// TODO this is for testing only sending email
   }
 }

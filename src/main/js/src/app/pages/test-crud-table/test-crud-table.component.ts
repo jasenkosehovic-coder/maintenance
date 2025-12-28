@@ -12,8 +12,8 @@ import { CrudActionsConfig, CrudFieldConfig } from '../../components/tables/crud
 })
 export class TestCrudTableComponent {
 
-  headers = ['id', 'username', 'fullName', 'age', 'company', 'email', 'active', 'role', 'lastLogin', 'created', 'test'];
-  filter = ['username', 'fullName', 'age', 'company', 'email', 'active', 'role', 'lastLogin', 'created', 'test'];
+  headers = ['id', 'username', 'fullName', 'age', 'company', 'email', 'active', 'role', 'authorization', 'lastLogin', 'created', 'test'];
+  filter = ['username', 'fullName', 'age', 'company', 'email', 'active', 'role', 'authorization', 'lastLogin', 'created', 'test'];
   users: any[] = [];
   actions: CrudActionsConfig = {
     add: true,
@@ -117,6 +117,23 @@ export class TestCrudTableComponent {
       requiredMessage: 'Please select role.',
       validationMessage: 'Role is required.',
       generalErrorMessage: 'Invalid role.'
+    },
+    {
+      key: 'authorization',
+      label: 'Authorization',
+      type: 'multiselect',
+      visible: true,
+      required: true,
+      options: [
+        { label: 'Add', value: 'add' },
+        { label: 'Edit', value: 'edit' },
+        { label: 'Delete', value: 'delete' },
+        { label: 'View', value: 'view' },
+        { label: 'Edit Atl', value: 'editAtl' },
+        { label: 'Delete Atl', value: 'deleteAtl' }
+      ],
+      placeholder: 'Select authorizations',
+      generalErrorMessage: 'Invalid authorization.'
     },
     {
       key: 'lastLogin',

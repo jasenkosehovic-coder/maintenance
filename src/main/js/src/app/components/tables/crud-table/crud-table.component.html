@@ -89,6 +89,14 @@
                   </option>
                 </select>
 
+                <!-- MULTISELECT filter -->
+                <select *ngSwitchCase="'multiselect'" class="form-select form-select-sm" multiple
+                  [(ngModel)]="filters[h]" (ngModelChange)="onFilterChange()">
+                  <option *ngFor="let opt of getFieldOptions(h)" [ngValue]="opt.value">
+                    {{ opt.label }}
+                  </option>
+                </select>
+
                 <!-- DATE filter -->
                 <div *ngSwitchCase="'date'" class="d-flex flex-column gap-1">
                   <!-- HIDDEN FROM INPUT -->
@@ -302,6 +310,16 @@
           [required]="!!f.required" [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''"
           cTooltipPlacement="top" cTooltipTrigger="hover">
           <option [ngValue]="null">-- select --</option>
+          <option *ngFor="let opt of f.options || []" [ngValue]="opt.value">
+            {{ opt.label }}
+          </option>
+        </select>
+
+        <!-- multiselect -->
+        <select *ngIf="f.type === 'multiselect'" #crudFieldInput class="form-select" multiple
+          [ngClass]="{'is-invalid': isFieldInvalid(crudForm, f)}" [name]="f.key" [(ngModel)]="editModel[f.key]"
+          [required]="!!f.required" [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''"
+          cTooltipPlacement="top" cTooltipTrigger="hover">
           <option *ngFor="let opt of f.options || []" [ngValue]="opt.value">
             {{ opt.label }}
           </option>

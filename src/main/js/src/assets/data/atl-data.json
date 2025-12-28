@@ -77,20 +77,61 @@
     { "code": "80", "name": "Starting" }
   ],
   "components": [
-    { "id": "CMP-001", "name": "Actuator" },
-    { "id": "CMP-002", "name": "Alternator" },
-    { "id": "CMP-003", "name": "Avionics unit" },
-    { "id": "CMP-004", "name": "Battery" },
-    { "id": "CMP-005", "name": "Circuit breaker" },
-    { "id": "CMP-006", "name": "Control valve" },
-    { "id": "CMP-007", "name": "Fuel pump" },
-    { "id": "CMP-008", "name": "Hydraulic pump" },
-    { "id": "CMP-009", "name": "Navigation sensor" },
-    { "id": "CMP-010", "name": "Pressure regulator" },
-    { "id": "CMP-011", "name": "Relay" },
-    { "id": "CMP-012", "name": "Servo" },
-    { "id": "CMP-013", "name": "Starter motor" },
-    { "id": "CMP-014", "name": "Temperature probe" },
-    { "id": "CMP-015", "name": "Valve" }
+    { "code": "CMP-001", "serialNumber": "SN-1001", "name": "Actuator", "partNumber": "PN-2001" },
+    { "code": "CMP-002", "serialNumber": "SN-1002", "name": "Alternator", "partNumber": "PN-2002" },
+    { "code": "CMP-003", "serialNumber": "SN-1003", "name": "Avionics unit", "partNumber": "PN-2003" },
+    { "code": "CMP-004", "serialNumber": "SN-1004", "name": "Battery", "partNumber": "PN-2004" },
+    { "code": "CMP-005", "serialNumber": "SN-1005", "name": "Circuit breaker", "partNumber": "PN-2005" },
+    { "code": "CMP-006", "serialNumber": "SN-1006", "name": "Control valve", "partNumber": "PN-2006" },
+    { "code": "CMP-007", "serialNumber": "SN-1007", "name": "Fuel pump", "partNumber": "PN-2007" },
+    { "code": "CMP-008", "serialNumber": "SN-1008", "name": "Hydraulic pump", "partNumber": "PN-2008" },
+    { "code": "CMP-009", "serialNumber": "SN-1009", "name": "Navigation sensor", "partNumber": "PN-2009" },
+    { "code": "CMP-010", "serialNumber": "SN-1010", "name": "Pressure regulator", "partNumber": "PN-2010" },
+    { "code": "CMP-011", "serialNumber": "SN-1011", "name": "Relay", "partNumber": "PN-2011" },
+    { "code": "CMP-012", "serialNumber": "SN-1012", "name": "Servo", "partNumber": "PN-2012" },
+    { "code": "CMP-013", "serialNumber": "SN-1013", "name": "Starter motor", "partNumber": "PN-2013" },
+    { "code": "CMP-014", "serialNumber": "SN-1014", "name": "Temperature probe", "partNumber": "PN-2014" },
+    { "code": "CMP-015", "serialNumber": "SN-1015", "name": "Valve", "partNumber": "PN-2015" }
+  ],
+  "melReferences": [
+    {
+      "id": "A320-MEL-21-01-01",
+      "reference": "MEL 21-01-01",
+      "category": "A",
+      "catCy": 5,
+      "catTime": "10:00",
+      "catDays": 2
+    },
+    {
+      "id": "A320-MEL-24-02-01",
+      "reference": "MEL 24-02-01",
+      "category": "A",
+      "catTime": "25:00"
+    },
+    {
+      "id": "A320-MEL-27-11-02",
+      "reference": "MEL 27-11-02",
+      "category": "A",
+      "catCy": 12,
+      "catDays": 4
+    },
+    {
+      "id": "A320-MEL-25-10-03",
+      "reference": "MEL 25-10-03",
+      "category": "B",
+      "catDays": 3
+    },
+    {
+      "id": "A320-MEL-28-20-01",
+      "reference": "MEL 28-20-01",
+      "category": "C",
+      "catDays": 10
+    },
+    {
+      "id": "A320-MEL-49-10-01",
+      "reference": "MEL 49-10-01",
+      "category": "D",
+      "catDays": 120
+    }
   ]
 }

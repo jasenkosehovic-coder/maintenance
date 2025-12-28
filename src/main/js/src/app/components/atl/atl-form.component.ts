@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import {
   AlertComponent,
   ButtonDirective,
@@ -23,7 +23,8 @@ import {
   FlightTypeOption,
   EngineOption,
   AtaChapterOption,
-  ComponentOption
+  ComponentOption,
+  MelReferenceOption
 } from './atl.model';
 
 @Component({
@@ -58,6 +59,7 @@ export class AtlFormComponent implements OnInit {
   engines: EngineOption[] = [];
   ataChapters: AtaChapterOption[] = [];
   components: ComponentOption[] = [];
+  melReferences: MelReferenceOption[] = [];
   nextAtlNumber = "";
   airportSearch = (term: string, item: AirportOption): boolean => {
     if (!term) {
@@ -71,7 +73,14 @@ export class AtlFormComponent implements OnInit {
       return true;
     }
     const value = term.toLowerCase();
-    return `${item.id} ${item.name}`.toLowerCase().includes(value);
+    return `${item.code} ${item.serialNumber} ${item.name} ${item.partNumber}`.toLowerCase().includes(value);
+  };
+  melReferenceSearch = (term: string, item: MelReferenceOption): boolean => {
+    if (!term) {
+      return true;
+    }
+    const value = term.toLowerCase();
+    return `${item.reference} ${item.category}`.toLowerCase().includes(value);
   };
 
   saving = false;
@@ -87,6 +96,7 @@ export class AtlFormComponent implements OnInit {
 
   buildForm(): void {
     this.atlForm = this.fb.group({
+      maintenanceEntry: [false],
       atlNumber: ['000001', Validators.required],
       flightNumber: ['', Validators.required],
       flightDate: ['', Validators.required],
@@ -135,34 +145,44 @@ export class AtlFormComponent implements OnInit {
         correctiveAction: this.fb.group({
           notes: [''],
           reference: [''],
-          componentId: [''],
-          oldSerial: [''],
-          newSerial: ['']
+          componentOn: [''],
+          componentOff: ['']
         })
       }),
       includeMel: [false],
       mel: this.fb.group({
-        category: [{ value: '', disabled: true }, Validators.required],
-        catACy: [{ value: null, disabled: true }, [Validators.min(0)]],
-        catATime: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
-        catADays: [{ value: null, disabled: true }, [Validators.min(0)]],
-        catBDueDate: [{ value: '', disabled: true }]
-      }),
+        referenceId: [{ value: '', disabled: true }, Validators.required],
+        category: [{ value: '', disabled: true }],
+        catCy: [{ value: null, disabled: true }, [Validators.min(0)]],
+        catTime: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
+        catDays: [{ value: null, disabled: true }, [Validators.min(0)]],
+        dueDate: [{ value: '', disabled: true }],
+      }, { validators: this.requireMelCategoryAEntry }),
       includeCdl: [false],
       cdl: this.fb.group({
         note: [{ value: '', disabled: true }],
         cy: [{ value: null, disabled: true }, [Validators.min(0)]],
         time: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
         days: [{ value: null, disabled: true }, [Validators.min(0)]]
-      }),
+      }, { validators: this.requireDurationEntry }),
       includeSrm: [false],
       srm: this.fb.group({
-        note: [{ value: '', disabled: true }]
-      }),
+        note: [{ value: '', disabled: true }],
+        cy: [{ value: null, disabled: true }, [Validators.min(0)]],
+        time: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
+        days: [{ value: null, disabled: true }, [Validators.min(0)]]
+      }, { validators: this.requireDurationEntry }),
       includeAmm: [false],
       amm: this.fb.group({
-        note: [{ value: '', disabled: true }]
-      })
+        note: [{ value: '', disabled: true }],
+        cy: [{ value: null, disabled: true }, [Validators.min(0)]],
+        time: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
+        days: [{ value: null, disabled: true }, [Validators.min(0)]]
+      }, { validators: this.requireDurationEntry })
+    });
+
+    this.atlForm.get('maintenanceEntry')?.valueChanges.subscribe(isMaintenance => {
+      this.setMaintenanceEntryState(!!isMaintenance);
     });
 
     this.atlForm.get('includeDeIcing')?.valueChanges.subscribe(enabled => {
@@ -181,8 +201,14 @@ export class AtlFormComponent implements OnInit {
     });
 
     this.atlForm.get('includeDefect')?.valueChanges.subscribe(enabled => {
-      if (!enabled) {
+      const defectGroup = this.atlForm.get('defect') as FormGroup;
+      const correctiveGroup = defectGroup.get('correctiveAction') as FormGroup;
+      if (enabled) {
+        defectGroup.enable({ emitEvent: false });
+        correctiveGroup.enable({ emitEvent: false });
+      } else {
         this.resetDefect();
+        defectGroup.disable({ emitEvent: false });
       }
     });
 
@@ -190,7 +216,7 @@ export class AtlFormComponent implements OnInit {
       const melGroup = this.atlForm.get('mel') as FormGroup;
       if (enabled) {
         melGroup.enable({ emitEvent: false });
-        this.syncMelCategory(melGroup.get('category')?.value);
+        this.syncMelReference(melGroup.get('referenceId')?.value);
       } else {
         this.resetMel();
       }
@@ -225,22 +251,23 @@ export class AtlFormComponent implements OnInit {
 
     const correctiveGroup = this.atlForm.get('defect.correctiveAction') as FormGroup;
     correctiveGroup.disable({ emitEvent: false });
+    const defectGroup = this.atlForm.get('defect') as FormGroup;
+    if (this.atlForm.get('includeDefect')?.value) {
+      defectGroup.enable({ emitEvent: false });
+      correctiveGroup.enable({ emitEvent: false });
+    } else {
+      defectGroup.disable({ emitEvent: false });
+    }
 
-    this.atlForm.get('defect.ataChapter')?.valueChanges.subscribe(value => {
-      if (value) {
-        correctiveGroup.enable({ emitEvent: false });
-      } else {
-        this.resetCorrectiveAction();
-      }
-    });
-
-    this.atlForm.get('mel.category')?.valueChanges.subscribe(category => {
-      this.syncMelCategory(category);
+    this.atlForm.get('mel.referenceId')?.valueChanges.subscribe(referenceId => {
+      this.syncMelReference(referenceId);
     });
 
     this.atlForm.get('flightDate')?.valueChanges.subscribe(() => {
       this.updateMelDueDate();
     });
+
+    this.setMaintenanceEntryState(!!this.atlForm.get('maintenanceEntry')?.value);
   }
 
   loadOptions(): void {
@@ -251,6 +278,7 @@ export class AtlFormComponent implements OnInit {
         this.engines = data.engines || [];
         this.ataChapters = data.ataChapters || [];
         this.components = data.components || [];
+        this.melReferences = data.melReferences || [];
         this.nextAtlNumber = data.lastAtlNumber;
         this.patchAtlNumber();
       },
@@ -305,6 +333,14 @@ export class AtlFormComponent implements OnInit {
     return !!control && control.invalid && (control.dirty || control.touched);
   }
 
+  isDurationInvalid(groupName: string): boolean {
+    const group = this.atlForm?.get(groupName) as FormGroup | null;
+    if (!group || group.disabled) {
+      return false;
+    }
+    return group.hasError('durationRequired') && (group.dirty || group.touched);
+  }
+
   private patchAtlNumber(): void {
     this.atlForm.get('atlNumber')?.setValue(this.nextAtlNumber);
   }
@@ -330,6 +366,7 @@ export class AtlFormComponent implements OnInit {
       fuelLand: null,
       flightType: '',
       note: '',
+      maintenanceEntry: false,
       includeCrew: false,
       crew: {
         captain: '',
@@ -360,18 +397,18 @@ export class AtlFormComponent implements OnInit {
         correctiveAction: {
           notes: '',
           reference: '',
-          componentId: '',
-          oldSerial: '',
-          newSerial: ''
+          componentOn: '',
+          componentOff: ''
         }
       },
       includeMel: false,
       mel: {
+        referenceId: '',
         category: '',
-        catACy: null,
-        catATime: '',
-        catADays: null,
-        catBDueDate: ''
+        catCy: null,
+        catTime: '',
+        catDays: null,
+        dueDate: ''
       },
       includeCdl: false,
       cdl: {
@@ -382,13 +419,20 @@ export class AtlFormComponent implements OnInit {
       },
       includeSrm: false,
       srm: {
-        note: ''
+        note: '',
+        cy: null,
+        time: '',
+        days: null
       },
       includeAmm: false,
       amm: {
-        note: ''
+        note: '',
+        cy: null,
+        time: '',
+        days: null
       }
     });
+    this.setMaintenanceEntryState(false);
     this.resetDeIcing();
     this.resetDefect();
     this.resetMel();
@@ -455,9 +499,8 @@ export class AtlFormComponent implements OnInit {
             ? {
               notes: raw.defect.correctiveAction.notes,
               reference: raw.defect.correctiveAction.reference,
-              componentId: raw.defect.correctiveAction.componentId,
-              oldSerial: raw.defect.correctiveAction.oldSerial,
-              newSerial: raw.defect.correctiveAction.newSerial
+              componentOn: raw.defect.correctiveAction.componentOn,
+              componentOff: raw.defect.correctiveAction.componentOff
             }
             : undefined
         }
@@ -469,14 +512,16 @@ export class AtlFormComponent implements OnInit {
       mel: raw.includeMel
         ? {
           enabled: true,
+          referenceId: raw.mel.referenceId,
           category: raw.mel.category,
-          catACy: raw.mel.category === 'A' ? this.toOptionalNumber(raw.mel.catACy) : undefined,
-          catATime: raw.mel.category === 'A' ? raw.mel.catATime : undefined,
-          catADays: raw.mel.category === 'A' ? this.toOptionalNumber(raw.mel.catADays) : undefined,
-          catBDueDate: raw.mel.category === 'B' ? raw.mel.catBDueDate : undefined
+          catCy: raw.mel.category === 'A' ? this.toOptionalNumber(raw.mel.catCy) : undefined,
+          catTime: raw.mel.category === 'A' ? raw.mel.catTime : undefined,
+          catDays: this.toOptionalNumber(raw.mel.catDays),
+          dueDate: raw.mel.category === 'A' ? this.resolveMelDueDate(raw.flightDate) : raw.mel.dueDate,
         }
         : {
           enabled: false,
+          referenceId: '',
           category: ''
         },
       cdl: raw.includeCdl
@@ -497,20 +542,32 @@ export class AtlFormComponent implements OnInit {
       srm: raw.includeSrm
         ? {
           enabled: true,
-          note: raw.srm.note
+          note: raw.srm.note,
+          cy: this.toOptionalNumber(raw.srm.cy),
+          time: raw.srm.time,
+          days: this.toOptionalNumber(raw.srm.days)
         }
         : {
           enabled: false,
-          note: ''
+          note: '',
+          cy: undefined,
+          time: '',
+          days: undefined
         },
       amm: raw.includeAmm
         ? {
           enabled: true,
-          note: raw.amm.note
+          note: raw.amm.note,
+          cy: this.toOptionalNumber(raw.amm.cy),
+          time: raw.amm.time,
+          days: this.toOptionalNumber(raw.amm.days)
         }
         : {
           enabled: false,
-          note: ''
+          note: '',
+          cy: undefined,
+          time: '',
+          days: undefined
         }
     };
   }
@@ -559,13 +616,18 @@ export class AtlFormComponent implements OnInit {
     return value.toString().padStart(2, '0');
   }
 
-  get melCatBDueLabel(): string {
-    const flightDate = this.atlForm?.get('flightDate')?.value;
-    const baseDate = this.parseFlightDate(flightDate);
-    if (!baseDate) {
+  get melDueLabel(): string {
+    const catDays = this.getSelectedMelCatDays();
+    if (!catDays) {
       return '';
     }
-    return this.formatDateDots(this.addDays(baseDate, 5));
+    const dueDateValue = this.atlForm?.get('mel.dueDate')?.value;
+    const dueDate = this.parseFlightDate(dueDateValue);
+    if (!dueDate) {
+      return '';
+    }
+    const endDate = this.addDays(dueDate, catDays);
+    return `${catDays} days left, ends on ${this.formatDateDashes(endDate)}`;
   }
 
   getEngineName(engineId: string): string {
@@ -646,9 +708,8 @@ export class AtlFormComponent implements OnInit {
       correctiveAction: {
         notes: '',
         reference: '',
-        componentId: '',
-        oldSerial: '',
-        newSerial: ''
+        componentOn: '',
+        componentOff: ''
       }
     });
     this.resetCorrectiveAction();
@@ -659,9 +720,8 @@ export class AtlFormComponent implements OnInit {
     correctiveGroup.reset({
       notes: '',
       reference: '',
-      componentId: '',
-      oldSerial: '',
-      newSerial: ''
+      componentOn: '',
+      componentOff: ''
     });
     correctiveGroup.disable({ emitEvent: false });
   }
@@ -670,11 +730,12 @@ export class AtlFormComponent implements OnInit {
     const melGroup = this.atlForm.get('mel') as FormGroup;
     melGroup.reset(
       {
+        referenceId: '',
         category: '',
-        catACy: null,
-        catATime: '',
-        catADays: null,
-        catBDueDate: ''
+        catCy: null,
+        catTime: '',
+        catDays: null,
+        dueDate: ''
       },
       { emitEvent: false }
     );
@@ -699,7 +760,10 @@ export class AtlFormComponent implements OnInit {
     const srmGroup = this.atlForm.get('srm') as FormGroup;
     srmGroup.reset(
       {
-        note: ''
+        note: '',
+        cy: null,
+        time: '',
+        days: null
       },
       { emitEvent: false }
     );
@@ -710,55 +774,108 @@ export class AtlFormComponent implements OnInit {
     const ammGroup = this.atlForm.get('amm') as FormGroup;
     ammGroup.reset(
       {
-        note: ''
+        note: '',
+        cy: null,
+        time: '',
+        days: null
       },
       { emitEvent: false }
     );
     ammGroup.disable({ emitEvent: false });
   }
 
-  private syncMelCategory(category: string): void {
+  private setMaintenanceEntryState(isMaintenance: boolean): void {
+    const controlNames = [
+      'atlNumber',
+      'flightNumber',
+      'flightDate',
+      'flightType',
+      'departure',
+      'arrival',
+      'startEngine',
+      'stopEngine',
+      'blockTime',
+      'takeOff',
+      'land',
+      'flightTime',
+      'addFuelKg',
+      'fuelTakeOff',
+      'fuelLand',
+      'loadCargoKg',
+      'loadPassengers'
+    ];
+
+    controlNames.forEach(name => {
+      const control = this.atlForm.get(name);
+      if (!control) {
+        return;
+      }
+      if (isMaintenance) {
+        control.disable({ emitEvent: false });
+      } else {
+        control.enable({ emitEvent: false });
+      }
+    });
+
+    const noteControl = this.atlForm.get('note');
+    if (noteControl) {
+      if (isMaintenance) {
+        noteControl.setValidators([Validators.required]);
+      } else {
+        noteControl.clearValidators();
+      }
+      noteControl.updateValueAndValidity({ emitEvent: false });
+    }
+  }
+
+  private syncMelReference(referenceId: string): void {
     const melGroup = this.atlForm.get('mel') as FormGroup;
-    const catAFields = ['catACy', 'catATime', 'catADays'];
-    const catBFields = ['catBDueDate'];
+    const catAFields = ['catCy', 'catTime', 'catDays'];
+    const dueFields = ['dueDate'];
     const defaultValues: Record<string, string | number | null> = {
-      catACy: null,
-      catATime: '',
-      catADays: null,
-      catBDueDate: ''
+      catCy: null,
+      catTime: '',
+      catDays: null,
+      dueDate: ''
     };
 
-    [...catAFields, ...catBFields].forEach(field => {
+    [...catAFields, ...dueFields].forEach(field => {
       const control = melGroup.get(field);
       control?.reset(defaultValues[field], { emitEvent: false });
       control?.disable({ emitEvent: false });
     });
 
+    const selectedReference = this.getMelReference(referenceId);
+    const category = selectedReference?.category || '';
+    melGroup.get('category')?.setValue(category, { emitEvent: false });
+    melGroup.get('category')?.disable({ emitEvent: false });
+    melGroup.get('catDays')?.disable({ emitEvent: false });
+
     if (category === 'A') {
+      melGroup.get('catCy')?.setValue(this.toOptionalNumber(selectedReference?.catCy), { emitEvent: false });
+      melGroup.get('catTime')?.setValue(selectedReference?.catTime || '', { emitEvent: false });
+      melGroup.get('catDays')?.setValue(this.toOptionalNumber(selectedReference?.catDays), { emitEvent: false });
       catAFields.forEach(field => melGroup.get(field)?.enable({ emitEvent: false }));
-    } else if (category === 'B') {
-      catBFields.forEach(field => melGroup.get(field)?.enable({ emitEvent: false }));
+    } else if (category === 'B' || category === 'C' || category === 'D') {
+      melGroup.get('catDays')?.setValue(this.toOptionalNumber(selectedReference?.catDays), { emitEvent: false });
+      dueFields.forEach(field => melGroup.get(field)?.enable({ emitEvent: false }));
       this.updateMelDueDate();
     }
+    melGroup.updateValueAndValidity({ emitEvent: false });
   }
 
   private updateMelDueDate(): void {
     const category = this.atlForm.get('mel.category')?.value;
-    if (category !== 'B') {
+    if (category !== 'B' && category !== 'C' && category !== 'D') {
       return;
     }
     const flightDate = this.atlForm.get('flightDate')?.value;
-    const baseDate = this.parseFlightDate(flightDate);
-    const control = this.atlForm.get('mel.catBDueDate');
+    const baseDate = this.parseFlightDate(flightDate) ?? new Date();
+    const control = this.atlForm.get('mel.dueDate');
     if (!control) {
       return;
     }
-    if (!baseDate) {
-      control.setValue('', { emitEvent: false });
-      return;
-    }
-    const dueDate = this.addDays(baseDate, 5);
-    control.setValue(this.formatDateInput(dueDate), { emitEvent: false });
+    control.setValue(this.formatDateInput(baseDate), { emitEvent: false });
   }
 
   private parseFlightDate(value: string): Date | null {
@@ -792,11 +909,68 @@ export class AtlFormComponent implements OnInit {
     return `${year}-${month}-${day}`;
   }
 
+  private formatDateDashes(date: Date): string {
+    const year = date.getFullYear();
+    const month = this.pad(date.getMonth() + 1);
+    const day = this.pad(date.getDate());
+    return `${day}-${month}-${year}`;
+  }
+
+  private resolveMelDueDate(flightDate: string): string {
+    const parsed = this.parseFlightDate(flightDate);
+    return this.formatDateInput(parsed ?? new Date());
+  }
+
   private toOptionalNumber(value: unknown): number | undefined {
     if (value === null || value === undefined || value === '') {
       return undefined;
     }
     const num = Number(value);
     return Number.isFinite(num) ? num : undefined;
+  }
+
+  private requireDurationEntry(group: AbstractControl): ValidationErrors | null {
+    if (!group || group.disabled) {
+      return null;
+    }
+    const cy = group.get('cy')?.value;
+    const time = group.get('time')?.value;
+    const days = group.get('days')?.value;
+    const hasValue =
+      (cy !== null && cy !== undefined && cy !== '') ||
+      (days !== null && days !== undefined && days !== '') ||
+      (time !== null && time !== undefined && time !== '');
+    return hasValue ? null : { durationRequired: true };
+  }
+
+  private requireMelCategoryAEntry(group: AbstractControl): ValidationErrors | null {
+    if (!group || group.disabled) {
+      return null;
+    }
+    const category = group.get('category')?.value;
+    if (category !== 'A') {
+      return null;
+    }
+    const cy = group.get('catCy')?.value;
+    const time = group.get('catTime')?.value;
+    const days = group.get('catDays')?.value;
+    const hasValue =
+      (cy !== null && cy !== undefined && cy !== '') ||
+      (days !== null && days !== undefined && days !== '') ||
+      (time !== null && time !== undefined && time !== '');
+    return hasValue ? null : { melCatARequired: true };
+  }
+
+  private getMelReference(referenceId: string): MelReferenceOption | undefined {
+    if (!referenceId) {
+      return undefined;
+    }
+    return this.melReferences.find(reference => reference.id === referenceId);
+  }
+
+  private getSelectedMelCatDays(): number | null {
+    const referenceId = this.atlForm?.get('mel.referenceId')?.value;
+    const catDays = this.getMelReference(referenceId)?.catDays;
+    return catDays ?? null;
   }
 }

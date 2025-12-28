@@ -20,11 +20,6 @@ export const navItems: INavDataWithRoles[] = [
     iconComponent: { name: 'cil-bell' },
     children: [
       {
-        name: 'Test',
-        url: '/pages/test',
-        icon: 'nav-icon-bullet',
-      },
-      {
         name: 'Add ATL',
         url: '/pages/add-atl',
         icon: 'nav-icon-bullet',
@@ -34,6 +29,11 @@ export const navItems: INavDataWithRoles[] = [
   {
     name: 'Table',
     url: '/pages/table',
+    iconComponent: { name: 'cil-notes' },
+  },
+  {
+    name: 'Test',
+    url: '/pages/test',
     iconComponent: { name: 'cil-notes' },
   },
   {

@@ -22,14 +22,16 @@ public class Users implements java.io.Serializable {
   private Integer userId;
   private Companies companies;
   private String userName;
-  private String userPassword;
-  private String userFirstName;
-  private String userLastName;
+  private String password;
+  private String firstName;
+  private String lastName;
+  private String oib;
+  private String mail;
   private String sysCreatedBy;
   private LocalDateTime sysCreatedDate;
   private String sysModifiedBy;
   private LocalDateTime sysModifiedDate;
-  private int active;
+  private boolean active;
   private LocalDateTime lastLogin;
   private String refreshToken;
   private Set<UserAircrafts> userAircraftses = new HashSet<UserAircrafts>(0);
@@ -69,31 +71,31 @@ public class Users implements java.io.Serializable {
     this.userName = userName;
   }
 
-  @Column(name = "user_password", nullable = false)
-  public String getUserPassword() {
-    return this.userPassword;
+  @Column(name = "password", nullable = false)
+  public String getPassword() {
+    return this.password;
   }
 
-  public void setUserPassword(String userPassword) {
-    this.userPassword = userPassword;
+  public void setPassword(String password) {
+    this.password = password;
   }
 
-  @Column(name = "user_first_name")
-  public String getUserFirstName() {
-    return this.userFirstName;
+  @Column(name = "first_name", length = 100)
+  public String getFirstName() {
+    return firstName;
   }
 
-  public void setUserFirstName(String userFirstName) {
-    this.userFirstName = userFirstName;
+  public void setFirstName(String firstName) {
+    this.firstName = firstName;
   }
 
-  @Column(name = "user_last_name")
-  public String getUserLastName() {
-    return this.userLastName;
+  @Column(name = "last_name", length = 100)
+  public String getLastName() {
+    return lastName;
   }
 
-  public void setUserLastName(String userLastName) {
-    this.userLastName = userLastName;
+  public void setLastName(String lastName) {
+    this.lastName = lastName;
   }
 
   @Column(name = "sys_created_by")
@@ -132,12 +134,12 @@ public class Users implements java.io.Serializable {
     this.sysModifiedDate = sysModifiedDate;
   }
 
-  @Column(name = "active", nullable = false)
-  public int getActive() {
+  @Column(name = "active", columnDefinition = "TINYINT(1) DEFAULT 1")
+  public boolean getActive() {
     return this.active;
   }
 
-  public void setActive(int active) {
+  public void setActive(boolean active) {
     this.active = active;
   }
 
@@ -185,4 +187,23 @@ public class Users implements java.io.Serializable {
   public void setLicenceActiveUntil(LocalDateTime licenceActiveUntil) {
     this.licenceActiveUntil = licenceActiveUntil;
   }
+
+  @Column(name = "oib", length = 13)
+  public String getOib() {
+    return oib;
+  }
+
+  public void setOib(String oib) {
+    this.oib = oib;
+  }
+
+  @Column(name = "mail", length = 100)
+  public String getMail() {
+    return mail;
+  }
+
+  public void setMail(String mail) {
+    this.mail = mail;
+  }
+
 }

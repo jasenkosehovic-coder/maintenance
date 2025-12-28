@@ -36,7 +36,7 @@ npm test           # Run Karma/Jasmine tests in Chrome
 
 ### API Configuration
 - **Base URL**: environment.ts defines `apiUrl: 'http://localhost:8080/api/v1'`
-- **Endpoints**: Login at `/auth/login`, token refresh at `/auth/refresh/token`, exclude these from interceptor
+- **Endpoints**: Login at `/auth/login`, token refresh at `/auth/refresh`, exclude these from interceptor
 
 ### Testing
 - **Setup Pattern**: Import `IconSetService`, set `iconSubset` before `createComponent()`
@@ -84,7 +84,7 @@ npm test           # Run Karma/Jasmine tests in Chrome
 
 ### External APIs
 - Backend at `http://localhost:8080/api/v1` (configurable in environment files)
-- Authentication: POST `/auth/login`, POST `/auth/refresh/token`
+- Authentication: POST `/auth/login`, POST `/auth/refresh`
 - JWT format: Decoded via `jwt-decode` library in AuthService
 
 ### Dependencies

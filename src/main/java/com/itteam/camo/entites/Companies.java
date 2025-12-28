@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -13,165 +12,163 @@ import java.util.Set;
 @Builder
 @Entity
 @Table(name = "companies"
-    , catalog = "camo_maintenance"
+        , catalog = "camo_maintenance"
 )
 public class Companies implements java.io.Serializable {
 
-  private int companyId;
-  private String companyName;
-  private String companyAddress;
-  private String companyWeb;
-  private String sysCreatedBy;
-  private LocalDateTime sysCreatedDate;
-  private String sysModifiedBy;
-  private LocalDateTime sysModifiedDate;
-  private boolean active;
-  private String companyOib;
-  private String companyMail;
-  private String companyCity;
-  private Integer countryId;
-  private Set<Aircraft> aircrafts = new HashSet<Aircraft>(0);
-  private Set<Users> userses = new HashSet<Users>(0);
+    private int companyId;
+    private String name;
+    private String address;
+    private String web;
+    private String sysCreatedBy;
+    private LocalDateTime sysCreatedDate;
+    private String sysModifiedBy;
+    private LocalDateTime sysModifiedDate;
+    private boolean active;
+    private String oib;
+    private String mail;
+    private String city;
+    private Countries country;
+    private Set<Aircraft> aircrafts = new HashSet<Aircraft>(0);
+    private Set<Users> userses = new HashSet<Users>(0);
 
-  public Companies() {
-  }
+    public Companies() {
+    }
 
-  @Id
-  @Column(name = "company_id", unique = true, nullable = false)
-  public int getCompanyId() {
-    return this.companyId;
-  }
+    @Id
+    @Column(name = "company_id", unique = true, nullable = false)
+    public int getCompanyId() {
+        return this.companyId;
+    }
 
-  public void setCompanyId(int companyId) {
-    this.companyId = companyId;
-  }
+    public void setCompanyId(int companyId) {
+        this.companyId = companyId;
+    }
 
-  @Column(name = "company_name", nullable = false)
-  public String getCompanyName() {
-    return this.companyName;
-  }
+    @Column(name = "name", nullable = false)
+    public String getName() {
+        return this.name;
+    }
 
-  public void setCompanyName(String companyName) {
-    this.companyName = companyName;
-  }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-  @Column(name = "company_address")
-  public String getCompanyAddress() {
-    return this.companyAddress;
-  }
+    @Column(name = "address")
+    public String getAddress() {
+        return this.address;
+    }
 
-  public void setCompanyAddress(String companyAddress) {
-    this.companyAddress = companyAddress;
-  }
+    public void setAddress(String address) {
+        this.address = address;
+    }
 
-  @Column(name = "company_web")
-  public String getCompanyWeb() {
-    return this.companyWeb;
-  }
+    @Column(name = "web")
+    public String getWeb() {
+        return this.web;
+    }
 
-  public void setCompanyWeb(String companyWeb) {
-    this.companyWeb = companyWeb;
-  }
+    public void setWeb(String web) {
+        this.web = web;
+    }
 
-  @Column(name = "sys_created_by")
-  public String getSysCreatedBy() {
-    return this.sysCreatedBy;
-  }
+    @Column(name = "sys_created_by")
+    public String getSysCreatedBy() {
+        return this.sysCreatedBy;
+    }
 
-  public void setSysCreatedBy(String sysCreatedBy) {
-    this.sysCreatedBy = sysCreatedBy;
-  }
+    public void setSysCreatedBy(String sysCreatedBy) {
+        this.sysCreatedBy = sysCreatedBy;
+    }
 
-  @Column(name = "sys_created_date", length = 26)
-  public LocalDateTime getSysCreatedDate() {
-    return this.sysCreatedDate;
-  }
+    @Column(name = "sys_created_date", length = 26)
+    public LocalDateTime getSysCreatedDate() {
+        return this.sysCreatedDate;
+    }
 
-  public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
-    this.sysCreatedDate = sysCreatedDate;
-  }
+    public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
+        this.sysCreatedDate = sysCreatedDate;
+    }
 
-  @Column(name = "sys_modified_by")
-  public String getSysModifiedBy() {
-    return this.sysModifiedBy;
-  }
+    @Column(name = "sys_modified_by")
+    public String getSysModifiedBy() {
+        return this.sysModifiedBy;
+    }
 
-  public void setSysModifiedBy(String sysModifiedBy) {
-    this.sysModifiedBy = sysModifiedBy;
-  }
+    public void setSysModifiedBy(String sysModifiedBy) {
+        this.sysModifiedBy = sysModifiedBy;
+    }
 
-  @Column(name = "sys_modified_date", length = 26)
-  public LocalDateTime getSysModifiedDate() {
-    return this.sysModifiedDate;
-  }
+    @Column(name = "sys_modified_date", length = 26)
+    public LocalDateTime getSysModifiedDate() {
+        return this.sysModifiedDate;
+    }
 
-  public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
-    this.sysModifiedDate = sysModifiedDate;
-  }
+    public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
+        this.sysModifiedDate = sysModifiedDate;
+    }
 
-  @Column(name = "active", nullable = false)
-  public boolean isActive() {
-    return this.active;
-  }
+    @Column(name = "active", columnDefinition = "TINYINT(1) DEFAULT 1")
+    public boolean isActive() {
+        return this.active;
+    }
 
-  public void setActive(boolean active) {
-    this.active = active;
-  }
+    public void setActive(boolean active) {
+        this.active = active;
+    }
 
-  @Column(name = "company_oib", length = 100)
-  public String getCompanyOib() {
-    return this.companyOib;
-  }
+    @Column(name = "oib", length = 13)
+    public String getOib() {
+        return this.oib;
+    }
 
-  public void setCompanyOib(String companyOib) {
-    this.companyOib = companyOib;
-  }
+    public void setOib(String oib) {
+        this.oib = oib;
+    }
 
-  @Column(name = "company_mail", length = 100)
-  public String getCompanyMail() {
-    return this.companyMail;
-  }
+    @Column(name = "mail", length = 100)
+    public String getMail() {
+        return this.mail;
+    }
 
-  public void setCompanyMail(String companyMail) {
-    this.companyMail = companyMail;
-  }
+    public void setMail(String mail) {
+        this.mail = mail;
+    }
 
-  @Column(name = "company_city", length = 100)
-  public String getCompanyCity() {
-    return this.companyCity;
-  }
+    @Column(name = "city", length = 100)
+    public String getCity() {
+        return this.city;
+    }
 
-  public void setCompanyCity(String companyCity) {
-    this.companyCity = companyCity;
-  }
+    public void setCity(String city) {
+        this.city = city;
+    }
 
-  @Column(name = "country_id")
-  public Integer getCountryId() {
-    return this.countryId;
-  }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "country_id", insertable = false, updatable = false)
+    public Countries getCountry() {
+        return this.country;
+    }
 
-  public void setCountryId(Integer countryId) {
-    this.countryId = countryId;
-  }
+    public void setCountry(Countries country) {
+        this.country = country;
+    }
 
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "companies")
-  public Set<Aircraft> getAircrafts() {
-    return this.aircrafts;
-  }
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "companies")
+    public Set<Aircraft> getAircrafts() {
+        return this.aircrafts;
+    }
 
-  public void setAircrafts(Set<Aircraft> aircrafts) {
-    this.aircrafts = aircrafts;
-  }
+    public void setAircrafts(Set<Aircraft> aircrafts) {
+        this.aircrafts = aircrafts;
+    }
 
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "companies")
-  public Set<Users> getUserses() {
-    return this.userses;
-  }
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "companies")
+    public Set<Users> getUserses() {
+        return this.userses;
+    }
 
-  public void setUserses(Set<Users> userses) {
-    this.userses = userses;
-  }
-
+    public void setUserses(Set<Users> userses) {
+        this.userses = userses;
+    }
 }
-
-
