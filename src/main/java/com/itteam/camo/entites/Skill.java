@@ -45,7 +45,7 @@ public class Skill implements java.io.Serializable {
     this.skillId = skillId;
   }
 
-  @Column(name = "skill_name", nullable = false)
+  @Column(name = "skill_name")
   public String getSkillName() {
     return this.skillName;
   }

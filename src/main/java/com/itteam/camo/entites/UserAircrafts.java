@@ -96,7 +96,7 @@ public class UserAircrafts implements java.io.Serializable {
     this.sysModifiedDate = sysModifiedDate;
   }
 
-  @Column(name = "active", nullable = false)
+  @Column(name = "active")
   public boolean isActive() {
     return this.active;
   }

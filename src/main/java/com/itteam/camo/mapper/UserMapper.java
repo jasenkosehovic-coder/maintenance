@@ -16,7 +16,7 @@ public interface UserMapper {
       @Mapping(target = "companies", ignore = true),
       @Mapping(target = "userId", ignore = true),
       @Mapping(target = "password", ignore = true),
-      @Mapping(target = "active", expression = "java(1)"),
+      @Mapping(target = "active", expression = "java(true)"),
       @Mapping(target = "lastLogin", ignore = true),
       @Mapping(target = "refreshToken", ignore = true),
       @Mapping(target = "userAircraftses", ignore = true),

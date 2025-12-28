@@ -86,7 +86,7 @@ public class Aircraft implements java.io.Serializable {
     this.model = model;
   }
 
-  @Column(name = "registration", nullable = false)
+  @Column(name = "registration")
   public String getRegistration() {
     return this.registration;
   }
@@ -230,7 +230,7 @@ public class Aircraft implements java.io.Serializable {
     this.sysModifiedDate = sysModifiedDate;
   }
 
-  @Column(name = "active", nullable = false)
+  @Column(name = "active", columnDefinition = "TINYINT(1) DEFAULT 1")
   public boolean isActive() {
     return this.active;
   }

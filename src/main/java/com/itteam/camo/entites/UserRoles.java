@@ -26,7 +26,7 @@ public class UserRoles implements java.io.Serializable {
   private LocalDateTime sysCreatedDate;
   private String sysModifiedBy;
   private LocalDateTime sysModifiedDate;
-  private String active;
+  private boolean active;
 
   public UserRoles() {
   }
@@ -98,12 +98,12 @@ public class UserRoles implements java.io.Serializable {
     this.sysModifiedDate = sysModifiedDate;
   }
 
-  @Column(name = "active", nullable = false, length = 100)
-  public String getActive() {
+  @Column(name = "active", columnDefinition = "TINYINT(1) DEFAULT 1")
+  public boolean getActive() {
     return this.active;
   }
 
-  public void setActive(String active) {
+  public void setActive(boolean active) {
     this.active = active;
   }
 

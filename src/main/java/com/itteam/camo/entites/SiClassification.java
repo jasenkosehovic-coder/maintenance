@@ -42,7 +42,7 @@ public class SiClassification implements java.io.Serializable {
     this.siClassificationId = siClassificationId;
   }
 
-  @Column(name = "name", nullable = false)
+  @Column(name = "name")
   public String getName() {
     return this.name;
   }
