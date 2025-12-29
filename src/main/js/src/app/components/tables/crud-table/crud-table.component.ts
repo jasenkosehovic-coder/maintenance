@@ -49,6 +49,8 @@ export class CrudTableComponent implements AfterViewInit {
     export: true
   };
   @Input() exportName: string = 'Table Export';
+  @Input() externalAdd = false;
+  @Input() externalEdit = false;
 
   /** spinner & disable request-a */
   @Input() saving = false;
@@ -56,6 +58,8 @@ export class CrudTableComponent implements AfterViewInit {
   /** CRUD eventovi (za buduće API pozive / optimistic update) */
   @Output() selectionChange = new EventEmitter<any[]>();
   @Output() add = new EventEmitter<any>();
+  @Output() addClick = new EventEmitter<void>();
+  @Output() editClick = new EventEmitter<any>();
   @Output() edit = new EventEmitter<any>();
   @Output() delete = new EventEmitter<any>();
   @Output() deleteMany = new EventEmitter<any[]>();
@@ -305,6 +309,19 @@ export class CrudTableComponent implements AfterViewInit {
     this.emitSelectionChange();
   }
 
+  onRowClick(row: any, event: Event): void {
+    const target = event.target as HTMLElement;
+    if (target.closest('button') || target.closest('input') || target.closest('a') || target.closest('svg')) {
+      return;
+    }
+    if (this.selectedSet.has(row)) {
+      this.selectedSet.delete(row);
+    } else {
+      this.selectedSet.add(row);
+    }
+    this.emitSelectionChange();
+  }
+
   private emitSelectionChange(): void {
     this.selectionChange.emit(Array.from(this.selectedSet));
   }
@@ -353,6 +370,10 @@ export class CrudTableComponent implements AfterViewInit {
   // --------------------- ADD / EDIT MODAL ---------------------
 
   onAddClick(): void {
+    if (this.externalAdd) {
+      this.addClick.emit();
+      return;
+    }
     this.editMode = 'add';
     this.editModel = {};
 
@@ -369,6 +390,10 @@ export class CrudTableComponent implements AfterViewInit {
   }
 
   onEditClick(row: any): void {
+    if (this.externalEdit) {
+      this.editClick.emit(row);
+      return;
+    }
     this.editMode = 'edit';
     this.editModel = { ...row };
 
@@ -926,7 +951,7 @@ export class CrudTableComponent implements AfterViewInit {
     return pages[pages.length - 2] < this.totalPages - 1;
   }
 
-  private getHeaderLabel(key: string): string {
+  getHeaderLabel(key: string): string {
     const field = this.fields.find(f => f.key === key);
     return field?.label || key;
   }
@@ -1027,17 +1052,22 @@ export class CrudTableComponent implements AfterViewInit {
     }
     doc.text(`Date: ${exportDateTime}`, 14, 28);
 
-    // 2) Pripare columns
+    // 2) Pripare columns (exclude id)
+    const exportHeaders = this.headers.filter(h => h !== 'id');
     const columns = [
       { header: '#', dataKey: '__idx' },
-      ...this.headers.map(h => ({ header: h, dataKey: h }))
+      ...exportHeaders.map(h => ({ header: this.getHeaderLabel(h), dataKey: h }))
     ];
 
     // 3) Pripare body
     const body = rows.map((row, index) => {
+      const filteredRow: Record<string, any> = {};
+      exportHeaders.forEach(h => {
+        filteredRow[h] = row[h];
+      });
       return {
         __idx: index + 1,
-        ...row
+        ...filteredRow
       };
     });
 

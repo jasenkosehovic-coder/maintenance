@@ -16,6 +16,7 @@ import {
 } from '@coreui/angular';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { AtlService } from './atl.service';
+import { AtlPrefillData, AtlPrefillService } from './atl-prefill.service';
 import {
   AtlOptionsResponse,
   AtlPayload,
@@ -52,6 +53,8 @@ import {
 export class AtlFormComponent implements OnInit {
   private fb = inject(FormBuilder);
   private atlService = inject(AtlService);
+  private atlPrefillService = inject(AtlPrefillService);
+  private prefillData: AtlPrefillData | null = null;
 
   atlForm!: FormGroup;
   airports: AirportOption[] = [];
@@ -90,6 +93,7 @@ export class AtlFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.buildForm();
+    this.applyPrefill();
     this.loadOptions();
     this.registerCalculations();
   }
@@ -270,6 +274,186 @@ export class AtlFormComponent implements OnInit {
     this.setMaintenanceEntryState(!!this.atlForm.get('maintenanceEntry')?.value);
   }
 
+  private applyPrefill(): void {
+    this.prefillData = this.atlPrefillService.consumePrefill();
+    if (!this.prefillData) {
+      return;
+    }
+
+    if (this.prefillData.payload) {
+      this.applyPayloadPrefill(this.prefillData.payload);
+      this.atlForm.get('maintenanceEntry')?.setValue(!!this.prefillData.maintenanceEntry, { emitEvent: false });
+      this.setMaintenanceEntryState(!!this.prefillData.maintenanceEntry);
+    } else {
+      this.atlForm.patchValue({
+        atlNumber: this.prefillData.atlNumber ?? '',
+        flightDate: this.prefillData.flightDate ?? '',
+        note: this.prefillData.note ?? '',
+        maintenanceEntry: !!this.prefillData.maintenanceEntry
+      });
+      this.setMaintenanceEntryState(!!this.prefillData.maintenanceEntry);
+    }
+
+    if (this.prefillData.lockFields) {
+      this.atlForm.get('atlNumber')?.disable({ emitEvent: false });
+      this.atlForm.get('flightDate')?.disable({ emitEvent: false });
+      this.atlForm.get('maintenanceEntry')?.disable({ emitEvent: false });
+    } else {
+      this.atlForm.get('atlNumber')?.enable({ emitEvent: false });
+      this.atlForm.get('flightDate')?.enable({ emitEvent: false });
+      this.atlForm.get('maintenanceEntry')?.enable({ emitEvent: false });
+    }
+  }
+
+  private applyPayloadPrefill(payload: Record<string, any>): void {
+    this.atlForm.patchValue({
+      atlNumber: payload['atlNumber'] ?? '',
+      flightNumber: payload['flightNumber'] ?? '',
+      flightDate: payload['flightDate'] ?? '',
+      departure: payload['departure'] ?? '',
+      arrival: payload['arrival'] ?? '',
+      startEngine: payload['startEngine'] ?? '',
+      stopEngine: payload['stopEngine'] ?? '',
+      blockTime: payload['blockTime'] ?? '',
+      takeOff: payload['takeOff'] ?? '',
+      land: payload['land'] ?? '',
+      flightTime: payload['flightTime'] ?? '',
+      loadCargoKg: payload['loadCargoKg'] ?? 0,
+      loadPassengers: payload['loadPassengers'] ?? 0,
+      addFuelKg: payload['addFuelKg'] ?? 0,
+      fuelTakeOff: payload['fuelTakeOff'] ?? null,
+      fuelLand: payload['fuelLand'] ?? null,
+      flightType: payload['flightType'] ?? '',
+      note: payload['note'] ?? ''
+    });
+
+    const crew = payload['crew'] || {};
+    const hasCrew = ['captain', 'pilot', 'observer', 'other'].some(key => !!crew[key]);
+    this.atlForm.get('includeCrew')?.setValue(hasCrew, { emitEvent: false });
+    this.atlForm.get('crew')?.patchValue({
+      captain: crew.captain ?? '',
+      pilot: crew.pilot ?? '',
+      observer: crew.observer ?? '',
+      other: crew.other ?? ''
+    });
+
+    const deIcingEnabled = !!payload['deIcing']?.enabled;
+    this.atlForm.get('includeDeIcing')?.setValue(deIcingEnabled, { emitEvent: false });
+    const deIcingGroup = this.atlForm.get('deIcing') as FormGroup;
+    if (deIcingEnabled) {
+      deIcingGroup.enable({ emitEvent: false });
+      deIcingGroup.patchValue({
+        fluidType: payload['deIcing']?.fluidType ?? '',
+        startTime: payload['deIcing']?.startTime ?? '',
+        endTime: payload['deIcing']?.endTime ?? ''
+      });
+    } else {
+      this.resetDeIcing();
+    }
+
+    const oilEnabled = !!payload['oilService']?.enabled;
+    this.atlForm.get('includeOilService')?.setValue(oilEnabled, { emitEvent: false });
+    this.resetOilService();
+    if (oilEnabled) {
+      const oilServiceGroup = this.atlForm.get('oilService') as FormGroup;
+      oilServiceGroup.patchValue({
+        hydraulicOilAddedQt: payload['oilService']?.hydraulicOilAddedQt ?? 0
+      });
+      const oilEntries = Array.isArray(payload['oilService']?.engineOil) ? payload['oilService'].engineOil : [];
+      const engineOilArray = this.engineOilArray;
+      oilEntries.forEach((item: { engineId: string; quantity: number }) => {
+        engineOilArray.push(this.fb.group({
+          engineId: [item.engineId ?? ''],
+          quantity: [item.quantity ?? 0]
+        }));
+      });
+    }
+
+    const defectEnabled = !!payload['defect']?.enabled;
+    this.atlForm.get('includeDefect')?.setValue(defectEnabled, { emitEvent: false });
+    const defectGroup = this.atlForm.get('defect') as FormGroup;
+    const correctiveGroup = this.atlForm.get('defect.correctiveAction') as FormGroup;
+    if (defectEnabled) {
+      defectGroup.enable({ emitEvent: false });
+      correctiveGroup.enable({ emitEvent: false });
+      defectGroup.patchValue({
+        ataChapter: payload['defect']?.ataChapter ?? '',
+        defectNotes: payload['defect']?.defectNotes ?? ''
+      });
+      correctiveGroup.patchValue({
+        notes: payload['defect']?.correctiveAction?.notes ?? '',
+        reference: payload['defect']?.correctiveAction?.reference ?? '',
+        componentOn: payload['defect']?.correctiveAction?.componentOn ?? '',
+        componentOff: payload['defect']?.correctiveAction?.componentOff ?? ''
+      });
+    } else {
+      this.resetDefect();
+      defectGroup.disable({ emitEvent: false });
+    }
+
+    const melEnabled = !!payload['mel']?.enabled;
+    this.atlForm.get('includeMel')?.setValue(melEnabled, { emitEvent: false });
+    const melGroup = this.atlForm.get('mel') as FormGroup;
+    if (melEnabled) {
+      melGroup.enable({ emitEvent: false });
+      melGroup.patchValue({
+        referenceId: payload['mel']?.referenceId ?? '',
+        category: payload['mel']?.category ?? '',
+        catCy: payload['mel']?.catCy ?? null,
+        catTime: payload['mel']?.catTime ?? '',
+        catDays: payload['mel']?.catDays ?? null,
+        dueDate: payload['mel']?.dueDate ?? ''
+      });
+    } else {
+      this.resetMel();
+    }
+
+    const cdlEnabled = !!payload['cdl']?.enabled;
+    this.atlForm.get('includeCdl')?.setValue(cdlEnabled, { emitEvent: false });
+    const cdlGroup = this.atlForm.get('cdl') as FormGroup;
+    if (cdlEnabled) {
+      cdlGroup.enable({ emitEvent: false });
+      cdlGroup.patchValue({
+        note: payload['cdl']?.note ?? '',
+        cy: payload['cdl']?.cy ?? null,
+        time: payload['cdl']?.time ?? '',
+        days: payload['cdl']?.days ?? null
+      });
+    } else {
+      this.resetCdl();
+    }
+
+    const srmEnabled = !!payload['srm']?.enabled;
+    this.atlForm.get('includeSrm')?.setValue(srmEnabled, { emitEvent: false });
+    const srmGroup = this.atlForm.get('srm') as FormGroup;
+    if (srmEnabled) {
+      srmGroup.enable({ emitEvent: false });
+      srmGroup.patchValue({
+        note: payload['srm']?.note ?? '',
+        cy: payload['srm']?.cy ?? null,
+        time: payload['srm']?.time ?? '',
+        days: payload['srm']?.days ?? null
+      });
+    } else {
+      this.resetSrm();
+    }
+
+    const ammEnabled = !!payload['amm']?.enabled;
+    this.atlForm.get('includeAmm')?.setValue(ammEnabled, { emitEvent: false });
+    const ammGroup = this.atlForm.get('amm') as FormGroup;
+    if (ammEnabled) {
+      ammGroup.enable({ emitEvent: false });
+      ammGroup.patchValue({
+        note: payload['amm']?.note ?? '',
+        cy: payload['amm']?.cy ?? null,
+        time: payload['amm']?.time ?? '',
+        days: payload['amm']?.days ?? null
+      });
+    } else {
+      this.resetAmm();
+    }
+  }
+
   loadOptions(): void {
     this.atlService.loadOptions().subscribe({
       next: (data: AtlOptionsResponse) => {
@@ -342,7 +526,8 @@ export class AtlFormComponent implements OnInit {
   }
 
   private patchAtlNumber(): void {
-    this.atlForm.get('atlNumber')?.setValue(this.nextAtlNumber);
+    const value = this.prefillData?.payload?.['atlNumber'] ?? this.prefillData?.atlNumber ?? '';
+    this.atlForm.get('atlNumber')?.setValue(value);
   }
 
   private resetForm(saveAtl: boolean): void {
@@ -432,6 +617,12 @@ export class AtlFormComponent implements OnInit {
         days: null
       }
     });
+    if (!saveAtl) {
+      this.prefillData = null;
+      this.atlForm.get('atlNumber')?.enable({ emitEvent: false });
+      this.atlForm.get('flightDate')?.enable({ emitEvent: false });
+      this.atlForm.get('maintenanceEntry')?.enable({ emitEvent: false });
+    }
     this.setMaintenanceEntryState(false);
     this.resetDeIcing();
     this.resetDefect();
@@ -786,9 +977,7 @@ export class AtlFormComponent implements OnInit {
 
   private setMaintenanceEntryState(isMaintenance: boolean): void {
     const controlNames = [
-      'atlNumber',
       'flightNumber',
-      'flightDate',
       'flightType',
       'departure',
       'arrival',
@@ -820,7 +1009,7 @@ export class AtlFormComponent implements OnInit {
     const noteControl = this.atlForm.get('note');
     if (noteControl) {
       if (isMaintenance) {
-        noteControl.setValidators([Validators.required]);
+        noteControl.clearValidators();
       } else {
         noteControl.clearValidators();
       }

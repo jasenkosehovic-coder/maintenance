@@ -19,6 +19,13 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'atl',
+    loadComponent: () => import('./atl/atl.component').then(m => m.AtlComponent),
+    data: {
+      title: 'ATL'
+    },
+  },
+  {
     path: 'add-atl',
     loadComponent: () => import('./add-atl/add-atl.component').then(m => m.AddAtlComponent),
     data: {

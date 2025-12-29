@@ -1,0 +1,12 @@
+<c-container fluid class="py-1">
+  <h5 class="mb-2">Aircraft tehnical log</h5>
+  <simple-table [headers]="headers" [headerLabels]="atlHeaderLabels" [data]="atlRows" [enableExports]="true" exportName="Aircraft tehnical log"
+    (rowClick)="onAtlRowClick($event)">
+  </simple-table>
+
+  <h5 class="mt-4 mb-2">Details</h5>
+  <crud-table [headers]="detailsHeaders" [data]="detailsRows" [filterableColumns]="detailsFilter"
+    [fields]="detailsFields" [actions]="detailsActions" [externalAdd]="true" [externalEdit]="true"
+    exportName="Aircraft tehnical log details" (addClick)="onDetailsAdd()" (editClick)="onDetailsEdit($event)">
+  </crud-table>
+</c-container>

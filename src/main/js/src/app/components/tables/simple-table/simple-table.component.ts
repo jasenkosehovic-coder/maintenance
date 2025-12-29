@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TableDirective } from '@coreui/angular';
 import { FormsModule } from '@angular/forms';
@@ -21,9 +21,12 @@ export class SimpleTableComponent {
   @Input() data: any[] = [];
   @Input() exportName: string = 'Table Export';
   @Input() enableExports: boolean = true;
+  @Input() headerLabels: Record<string, string> = {};
+  @Output() rowClick = new EventEmitter<any>();
   pageSize = 5;
   currentPage = 1;
   pageSizeOptions = [5, 10, 20, 50, 100];
+  selectedRow: any | null = null;
 
   sortedColumn: string | null = null;
   sortDirection: 'asc' | 'desc' | null = null;
@@ -101,6 +104,19 @@ export class SimpleTableComponent {
     return index;
   }
 
+  onRowClick(row: any): void {
+    this.selectedRow = row;
+    this.rowClick.emit(row);
+  }
+
+  isSelectedRow(row: any): boolean {
+    return this.selectedRow === row;
+  }
+
+  getHeaderLabel(key: string): string {
+    return this.headerLabels[key] ?? key;
+  }
+
   onPageSizeChange(value: string): void {
     this.pageSize = Number(value) || 5;
     this.currentPage = 1;
@@ -172,10 +188,11 @@ export class SimpleTableComponent {
     }
     doc.text(`Date: ${exportDateTime}`, 14, 28);
 
-    // 2) prepare columns
+    // 2) prepare columns (exclude id)
+    const exportHeaders = this.headers.filter(h => h !== 'id');
     const columns = [
       { header: '#', dataKey: '__idx' },
-      ...this.headers.map(h => ({ header: h, dataKey: h }))
+      ...exportHeaders.map(h => ({ header: this.getHeaderLabel(h), dataKey: h }))
     ];
 
     // 3) pripare body with row indices

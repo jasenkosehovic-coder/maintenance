@@ -17,7 +17,7 @@
 
           <th *ngFor="let h of headers" (click)="onHeaderClick(h)" class="col-header">
             <span class="header-text">
-              {{ h }}
+              {{ getHeaderLabel(h) }}
               <span *ngIf="sortedColumn === h">
                 <ng-container [ngSwitch]="sortDirection">
                   <span *ngSwitchCase="'asc'">▲</span>
@@ -133,7 +133,10 @@
       </thead>
 
       <tbody>
-        <tr *ngFor="let row of pagedData; trackBy: trackByRowIndex">
+        <tr *ngFor="let row of pagedData; trackBy: trackByRowIndex"
+          (click)="onRowClick(row, $event)"
+          [class.row-selected]="isSelected(row)"
+          style="cursor: pointer;">
           <!-- row checkbox -->
           <td class="col-checkbox">
             <input type="checkbox" class="form-check-input" [checked]="isSelected(row)"
