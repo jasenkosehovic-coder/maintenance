@@ -183,6 +183,10 @@ thead tr:nth-child(2) {
   background-color: #f8f9fc;
 }
 
+.row-selected td {
+  background-color: #e6f0ff;
+}
+
 // calendar button styles
 .date-active {
   background-color: #b7c6dc !important;

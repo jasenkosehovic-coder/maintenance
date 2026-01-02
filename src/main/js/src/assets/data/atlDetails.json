@@ -1,0 +1,288 @@
+[
+  {
+    "id": 1,
+    "atlNumber": "ATL-001",
+    "flightNumber": "CM1001",
+    "flightDate": "2025-12-19",
+    "departure": "LYBE",
+    "arrival": "LOWW",
+    "startEngine": "18:55",
+    "stopEngine": "23:54",
+    "blockTime": "04:59",
+    "takeOff": "18:56",
+    "land": "23:51",
+    "flightTime": "04:55",
+    "loadCargoKg": 700,
+    "loadPassengers": 5,
+    "addFuelKg": 500,
+    "fuelTakeOff": 400,
+    "fuelLand": 100,
+    "flightType": "SCH",
+    "note": "test",
+    "crew": {
+      "captain": "fwefwe",
+      "pilot": "wvrwevfrewg",
+      "observer": "wrgerge",
+      "other": "wrgregre"
+    },
+    "deIcing": {
+      "enabled": true,
+      "fluidType": "1",
+      "startTime": "18:58",
+      "endTime": "23:55"
+    },
+    "oilService": {
+      "enabled": true,
+      "hydraulicOilAddedQt": 4,
+      "engineOil": [
+        {
+          "engineId": "1",
+          "quantity": 6
+        },
+        {
+          "engineId": "2",
+          "quantity": 4
+        }
+      ]
+    },
+    "defect": {
+      "enabled": true,
+      "ataChapter": "10",
+      "defectNotes": "trebebrtbrtbrt",
+      "correctiveAction": {
+        "notes": "ebebetbetbe",
+        "reference": "4545645",
+        "componentOn": "CMP-004",
+        "componentOff": "CMP-004"
+      }
+    },
+    "mel": {
+      "enabled": true,
+      "referenceId": "A320-MEL-21-01-01",
+      "category": "A",
+      "catCy": 5,
+      "catTime": "10:00",
+      "catDays": 2,
+      "dueDate": "2025-12-19"
+    },
+    "cdl": {
+      "enabled": true,
+      "note": "berbgerberbre",
+      "cy": 5,
+      "time": "",
+      "days": 7
+    },
+    "srm": {
+      "enabled": true,
+      "note": "ergergergeg",
+      "time": "55:22"
+    },
+    "amm": {
+      "enabled": true,
+      "note": "wfrgfewrgre",
+      "cy": 2,
+      "time": "33:33",
+      "days": 4
+    }
+  },
+  {
+    "id": 2,
+    "atlNumber": "ATL-001",
+    "flightNumber": "CM1002",
+    "flightDate": "2025-12-20",
+    "departure": "LOWW",
+    "arrival": "LYBE",
+    "startEngine": "09:10",
+    "stopEngine": "13:45",
+    "blockTime": "04:35",
+    "takeOff": "09:20",
+    "land": "13:35",
+    "flightTime": "04:15",
+    "loadCargoKg": 420,
+    "loadPassengers": 8,
+    "addFuelKg": 320,
+    "fuelTakeOff": 380,
+    "fuelLand": 120,
+    "flightType": "SCH",
+    "note": "return leg",
+    "crew": {
+      "captain": "demo",
+      "pilot": "demo",
+      "observer": "",
+      "other": ""
+    },
+    "deIcing": {
+      "enabled": false,
+      "fluidType": "",
+      "startTime": "",
+      "endTime": ""
+    },
+    "oilService": {
+      "enabled": false,
+      "hydraulicOilAddedQt": 0,
+      "engineOil": []
+    },
+    "defect": {
+      "enabled": false,
+      "ataChapter": "",
+      "defectNotes": ""
+    },
+    "mel": {
+      "enabled": false,
+      "referenceId": "",
+      "category": ""
+    },
+    "cdl": {
+      "enabled": false,
+      "note": "",
+      "cy": null,
+      "time": "",
+      "days": null
+    },
+    "srm": {
+      "enabled": false,
+      "note": ""
+    },
+    "amm": {
+      "enabled": false,
+      "note": ""
+    }
+  },
+  {
+    "id": 3,
+    "atlNumber": "ATL-002",
+    "flightNumber": "CM2001",
+    "flightDate": "2025-12-21",
+    "departure": "LYBE",
+    "arrival": "LQSA",
+    "startEngine": "06:10",
+    "stopEngine": "08:20",
+    "blockTime": "02:10",
+    "takeOff": "06:25",
+    "land": "08:05",
+    "flightTime": "01:40",
+    "loadCargoKg": 300,
+    "loadPassengers": 12,
+    "addFuelKg": 180,
+    "fuelTakeOff": 320,
+    "fuelLand": 140,
+    "flightType": "DHL",
+    "note": "morning hop",
+    "crew": {
+      "captain": "captain one",
+      "pilot": "pilot one",
+      "observer": "",
+      "other": ""
+    },
+    "deIcing": {
+      "enabled": false,
+      "fluidType": "",
+      "startTime": "",
+      "endTime": ""
+    },
+    "oilService": {
+      "enabled": true,
+      "hydraulicOilAddedQt": 2,
+      "engineOil": [
+        {
+          "engineId": "1",
+          "quantity": 3
+        }
+      ]
+    },
+    "defect": {
+      "enabled": false,
+      "ataChapter": "",
+      "defectNotes": ""
+    },
+    "mel": {
+      "enabled": false,
+      "referenceId": "",
+      "category": ""
+    },
+    "cdl": {
+      "enabled": false,
+      "note": "",
+      "cy": null,
+      "time": "",
+      "days": null
+    },
+    "srm": {
+      "enabled": false,
+      "note": ""
+    },
+    "amm": {
+      "enabled": false,
+      "note": ""
+    }
+  },
+  {
+    "id": 4,
+    "atlNumber": "ATL-002",
+    "flightNumber": "CM2002",
+    "flightDate": "2025-12-21",
+    "departure": "LQSA",
+    "arrival": "LYBE",
+    "startEngine": "10:05",
+    "stopEngine": "12:15",
+    "blockTime": "02:10",
+    "takeOff": "10:20",
+    "land": "12:00",
+    "flightTime": "01:40",
+    "loadCargoKg": 280,
+    "loadPassengers": 10,
+    "addFuelKg": 150,
+    "fuelTakeOff": 300,
+    "fuelLand": 120,
+    "flightType": "SCH",
+    "note": "return hop",
+    "crew": {
+      "captain": "captain two",
+      "pilot": "pilot two",
+      "observer": "",
+      "other": ""
+    },
+    "deIcing": {
+      "enabled": true,
+      "fluidType": "Type I",
+      "startTime": "10:10",
+      "endTime": "10:18"
+    },
+    "oilService": {
+      "enabled": false,
+      "hydraulicOilAddedQt": 0,
+      "engineOil": []
+    },
+    "defect": {
+      "enabled": true,
+      "ataChapter": "28",
+      "defectNotes": "fuel gauge fluctuation",
+      "correctiveAction": {
+        "notes": "reset breaker",
+        "reference": "REF-28-001",
+        "componentOn": "CMP-007",
+        "componentOff": "CMP-007"
+      }
+    },
+    "mel": {
+      "enabled": false,
+      "referenceId": "",
+      "category": ""
+    },
+    "cdl": {
+      "enabled": false,
+      "note": "",
+      "cy": null,
+      "time": "",
+      "days": null
+    },
+    "srm": {
+      "enabled": false,
+      "note": ""
+    },
+    "amm": {
+      "enabled": false,
+      "note": ""
+    }
+  }
+]

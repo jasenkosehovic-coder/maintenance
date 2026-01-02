@@ -5,7 +5,7 @@
       <thead>
         <tr>
           <th *ngFor="let h of headers" (click)="onHeaderClick(h)" style="cursor: pointer; white-space: nowrap;">
-            {{ h }}
+            {{ getHeaderLabel(h) }}
             <span *ngIf="sortedColumn === h">
               <ng-container [ngSwitch]="sortDirection">
                 <span *ngSwitchCase="'asc'">▲</span>
@@ -17,7 +17,10 @@
       </thead>
 
       <tbody>
-        <tr *ngFor="let row of pagedData; trackBy: trackByRowIndex">
+        <tr *ngFor="let row of pagedData; trackBy: trackByRowIndex"
+          (click)="onRowClick(row)"
+          [class.row-selected]="isSelectedRow(row)"
+          style="cursor: pointer;">
           <td *ngFor="let h of headers">
             {{ row[h] }}
           </td>
