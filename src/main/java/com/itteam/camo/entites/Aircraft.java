@@ -19,8 +19,8 @@ public class Aircraft implements java.io.Serializable {
 
   private int aircraftId;
   private Companies companies;
-  private Make make;
-  private Model model;
+  private String makeName;
+  private String modelName;
   private String registration;
   private String serial;
   private String aircraftStatus;
@@ -66,24 +66,22 @@ public class Aircraft implements java.io.Serializable {
     this.companies = companies;
   }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "make_id", nullable = false)
-  public Make getMake() {
-    return this.make;
+  @Column(name = "make_name", nullable = false)
+  public String getMakeName() {
+    return this.makeName;
   }
 
-  public void setMake(Make make) {
-    this.make = make;
+  public void setMakeName(String makeName) {
+    this.makeName = makeName;
   }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "model_id", nullable = false)
-  public Model getModel() {
-    return this.model;
+  @Column(name = "model_name", nullable = false)
+  public String getModelName() {
+    return this.modelName;
   }
 
-  public void setModel(Model model) {
-    this.model = model;
+  public void setModelName(String modelName) {
+    this.modelName = modelName;
   }
 
   @Column(name = "registration")

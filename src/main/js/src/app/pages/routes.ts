@@ -33,6 +33,13 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'users',
+    loadComponent: () => import('./users/users.component').then(m => m.UsersComponent),
+    data: {
+      title: 'Users'
+    },
+  },
+  {
     path: '404',
     loadComponent: () => import('./page404/page404.component').then(m => m.Page404Component),
     data: {

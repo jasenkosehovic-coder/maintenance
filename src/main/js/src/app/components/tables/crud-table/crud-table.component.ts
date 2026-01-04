@@ -51,6 +51,8 @@ export class CrudTableComponent implements AfterViewInit {
   @Input() exportName: string = 'Table Export';
   @Input() externalAdd = false;
   @Input() externalEdit = false;
+  @Input() externalSave = false;
+  @Input() externalDelete = false;
 
   /** spinner & disable request-a */
   @Input() saving = false;
@@ -348,14 +350,18 @@ export class CrudTableComponent implements AfterViewInit {
 
   confirmDelete(): void {
     if (this.deleteMode === 'single' && this.itemToDelete) {
-      // local deletion
-      this.data = this.data.filter(d => d !== this.itemToDelete);
+      if (!this.externalDelete) {
+        // local deletion
+        this.data = this.data.filter(d => d !== this.itemToDelete);
+      }
       this.delete.emit(this.itemToDelete);
     }
 
     if (this.deleteMode === 'multiple') {
       const toDelete = Array.from(this.selectedSet);
-      this.data = this.data.filter(d => !this.selectedSet.has(d));
+      if (!this.externalDelete) {
+        this.data = this.data.filter(d => !this.selectedSet.has(d));
+      }
       this.deleteMany.emit(toDelete);
     }
     this.selectedSet.clear();
@@ -378,6 +384,15 @@ export class CrudTableComponent implements AfterViewInit {
     this.editModel = {};
 
     this.fields.forEach(f => {
+      const hasDefault = f.defaultValue !== undefined;
+      if (hasDefault) {
+        if (f.type === 'date') this.editModel[f.key] = this.toInputDate(f.defaultValue);
+        else if (f.type === 'time') this.editModel[f.key] = this.toInputTime(f.defaultValue) || '';
+        else if (f.type === 'multiselect') this.editModel[f.key] = this.normalizeToArray(f.defaultValue);
+        else this.editModel[f.key] = f.defaultValue;
+        return;
+      }
+
       if (f.type === 'boolean') this.editModel[f.key] = false;
       else if (f.type === 'date') this.editModel[f.key] = this.toInputDate(null);
       else if (f.type === 'time') this.editModel[f.key] = this.toInputTime(null) || '';
@@ -464,12 +479,16 @@ export class CrudTableComponent implements AfterViewInit {
 
     // APT call (optimistic update + EventEmitter)
     if (this.editMode === 'add') {
-      this.data = [...this.data, payload];
+      if (!this.externalSave) {
+        this.data = [...this.data, payload];
+      }
       this.add.emit(payload);
     } else if (this.editMode === 'edit' && this.editingIndex !== null) {
-      const updated = [...this.data];
-      updated[this.editingIndex] = payload;
-      this.data = updated;
+      if (!this.externalSave) {
+        const updated = [...this.data];
+        updated[this.editingIndex] = payload;
+        this.data = updated;
+      }
       this.edit.emit(payload);
     }
 
@@ -482,6 +501,15 @@ export class CrudTableComponent implements AfterViewInit {
   // --------------------- VALIDATION AND MESSAGES ---------------------
   private toInputDate(value: string | null | undefined): string | null {
     if (!value) return null;
+
+    if (Array.isArray(value) && value.length >= 3) {
+      const yyyy = Number(value[0]);
+      const mm = Number(value[1]);
+      const dd = Number(value[2]);
+      if (!Number.isNaN(yyyy) && !Number.isNaN(mm) && !Number.isNaN(dd)) {
+        return `${yyyy}-${this.pad(mm)}-${this.pad(dd)}`;
+      }
+    }
 
     // DD.MM.YYYY -> konverzija u YYYY-MM-DD
     if (/^\d{2}\.\d{2}\.\d{4}$/.test(value)) {
@@ -965,7 +993,7 @@ export class CrudTableComponent implements AfterViewInit {
     }
 
     if (field?.type === 'date') {
-      return value || '';
+      return this.toInputDate(value) || '';
     }
 
     if (field?.type === 'time') {
@@ -974,6 +1002,11 @@ export class CrudTableComponent implements AfterViewInit {
 
     if (field?.type === 'multiselect') {
       return this.formatMultiSelectValue(field, value);
+    }
+
+    if (field?.type === 'select') {
+      const opt = field.options?.find(o => o.value === value);
+      return opt ? opt.label : (value != null ? String(value) : '');
     }
 
     return value != null ? String(value) : '';
@@ -1063,7 +1096,7 @@ export class CrudTableComponent implements AfterViewInit {
     const body = rows.map((row, index) => {
       const filteredRow: Record<string, any> = {};
       exportHeaders.forEach(h => {
-        filteredRow[h] = row[h];
+        filteredRow[h] = this.formatCellValue(h, row);
       });
       return {
         __idx: index + 1,

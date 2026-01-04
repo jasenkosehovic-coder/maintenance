@@ -17,6 +17,7 @@ import { DefaultFooterComponent, DefaultHeaderComponent } from './';
 import { navItems } from './_nav';
 import { AuthService } from '../../auth/shared/auth.service';
 import { INavDataWithRoles } from './nav-data-roles';
+import { ToastHostComponent } from '../../shared/toast-host.component';
 
 function isOverflown(element: HTMLElement) {
   return (
@@ -45,6 +46,7 @@ function isOverflown(element: HTMLElement) {
     RouterOutlet,
     RouterLink,
     ShadowOnScrollDirective,
+    ToastHostComponent,
 
   ]
 })

@@ -166,7 +166,7 @@
     "addFuelKg": 180,
     "fuelTakeOff": 320,
     "fuelLand": 140,
-    "flightType": "DHL",
+    "flightType": "SCH",
     "note": "morning hop",
     "crew": {
       "captain": "captain one",
