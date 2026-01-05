@@ -3,6 +3,9 @@ package com.itteam.camo.entites;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -11,6 +14,7 @@ import java.util.Set;
 
 import static jakarta.persistence.GenerationType.IDENTITY;
 
+@EntityListeners(AuditingEntityListener.class)
 @AllArgsConstructor
 @Builder
 @Entity
@@ -24,8 +28,12 @@ public class UserAircrafts implements java.io.Serializable {
     private Aircraft aircraft;
     private Users users;
     private String sysCreatedBy;
+    @CreatedDate
+    @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
     private LocalDateTime sysCreatedDate;
     private String sysModifiedBy;
+    @LastModifiedDate
+    @Column(name = "sys_modified_date", length = 26)
     private LocalDateTime sysModifiedDate;
     private boolean active;
     private Boolean defaultAircraft;

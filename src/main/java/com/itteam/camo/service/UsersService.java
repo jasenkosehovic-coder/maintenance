@@ -155,7 +155,9 @@ public class UsersService {
     private void applyRequestToUser(Users user, UserRequestDTO request, boolean isCreate) {
         if (isCreate) {
             user.setUserName(request.getUserName());
-        }
+            user.setSysCreatedBy(request.getUserName());
+        } else
+            user.setSysModifiedBy(request.getUserName());
         if (isBlank(request.getPassword()) && isCreate) {
             log.error("Password is required for create user: " + request.getUserName());
             throw new BadRequestException("Password is required");
@@ -206,6 +208,8 @@ public class UsersService {
                     userRole.setUsers(user);
                     userRole.setRoles(role);
                     userRole.setActive(true);
+                    userRole.setSysCreatedBy(user.getSysCreatedBy());
+                    userRole.setSysModifiedBy(user.getSysModifiedBy());
                     return userRole;
                 })
                 .toList();

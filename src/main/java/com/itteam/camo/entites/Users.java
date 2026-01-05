@@ -5,12 +5,16 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+@EntityListeners(AuditingEntityListener.class)
 @AllArgsConstructor
 @Builder
 @Entity
@@ -31,8 +35,12 @@ public class Users implements java.io.Serializable {
   private byte[] picture;
   private String pictureType;
   private String sysCreatedBy;
+  @CreatedDate
+  @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
   private LocalDateTime sysCreatedDate;
   private String sysModifiedBy;
+  @LastModifiedDate
+  @Column(name = "sys_modified_date", length = 26)
   private LocalDateTime sysModifiedDate;
   private boolean active;
   private LocalDateTime lastLogin;
@@ -110,7 +118,6 @@ public class Users implements java.io.Serializable {
     this.sysCreatedBy = sysCreatedBy;
   }
 
-  @Column(name = "sys_created_date", length = 26)
   public LocalDateTime getSysCreatedDate() {
     return this.sysCreatedDate;
   }
@@ -128,7 +135,6 @@ public class Users implements java.io.Serializable {
     this.sysModifiedBy = sysModifiedBy;
   }
 
-  @Column(name = "sys_modified_date", length = 26)
   public LocalDateTime getSysModifiedDate() {
     return this.sysModifiedDate;
   }
