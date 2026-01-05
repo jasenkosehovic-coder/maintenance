@@ -19,7 +19,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -129,7 +128,7 @@ public class UsersService {
     public UserResponseDTO toResponseUserDto(Users user) {
         Integer companyId = user.getCompanies() != null ? user.getCompanies().getCompanyId() : null;
         LocalDate licenceDate = user.getLicenceActiveUntil() != null
-                ? user.getLicenceActiveUntil().toLocalDate()
+                ? user.getLicenceActiveUntil()
                 : null;
 
         List<Integer> roleIds = user.getUserRoleses() != null
@@ -176,7 +175,7 @@ public class UsersService {
         }
 
         if (request.getLicenceDate() != null) {
-            user.setLicenceActiveUntil(request.getLicenceDate().atTime(LocalTime.MIDNIGHT));
+            user.setLicenceActiveUntil(request.getLicenceDate());
         } else {
             user.setLicenceActiveUntil(null);
         }

@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -27,6 +28,8 @@ public class Users implements java.io.Serializable {
   private String lastName;
   private String oib;
   private String mail;
+  private byte[] picture;
+  private String pictureType;
   private String sysCreatedBy;
   private LocalDateTime sysCreatedDate;
   private String sysModifiedBy;
@@ -34,9 +37,9 @@ public class Users implements java.io.Serializable {
   private boolean active;
   private LocalDateTime lastLogin;
   private String refreshToken;
-  private Set<UserAircrafts> userAircraftses = new HashSet<UserAircrafts>(0);
-  private Set<UserRoles> userRoleses = new HashSet<UserRoles>(0);
-  private LocalDateTime licenceActiveUntil;
+  private Set<UserAircrafts> userAircraftses = new HashSet<>(0);
+  private Set<UserRoles> userRoleses = new HashSet<>(0);
+  private LocalDate licenceActiveUntil;
 
   public Users() {
   }
@@ -180,11 +183,11 @@ public class Users implements java.io.Serializable {
   }
 
   @Column(name = "licence_active_until", length = 26)
-  public LocalDateTime getLicenceActiveUntil() {
+  public LocalDate getLicenceActiveUntil() {
     return this.licenceActiveUntil;
   }
 
-  public void setLicenceActiveUntil(LocalDateTime licenceActiveUntil) {
+  public void setLicenceActiveUntil(LocalDate licenceActiveUntil) {
     this.licenceActiveUntil = licenceActiveUntil;
   }
 
@@ -204,6 +207,25 @@ public class Users implements java.io.Serializable {
 
   public void setMail(String mail) {
     this.mail = mail;
+  }
+
+  @Lob
+  @Column(name = "picture")
+  public byte[] getPicture() {
+    return picture;
+  }
+
+  public void setPicture(byte[] picture) {
+    this.picture = picture;
+  }
+
+  @Column(name = "picture_type", length = 50)
+  public String getPictureType() {
+    return pictureType;
+  }
+
+  public void setPictureType(String pictureType) {
+    this.pictureType = pictureType;
   }
 
 }

@@ -1,8 +1,7 @@
 package com.itteam.camo.controller;
 
 import com.itteam.camo.dto.AircraftOptionDTO;
-import com.itteam.camo.entites.Aircraft;
-import com.itteam.camo.repositories.AircraftRepository;
+import com.itteam.camo.service.AircraftService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -18,27 +17,17 @@ public class AircraftController {
 
   private static final Logger LOG = LoggerFactory.getLogger(AircraftController.class);
 
-  private final AircraftRepository aircraftRepository;
+  private final AircraftService aircraftService;
 
-  public AircraftController(AircraftRepository aircraftRepository) {
-    this.aircraftRepository = aircraftRepository;
+  public AircraftController(AircraftService aircraftService) {
+      this.aircraftService = aircraftService;
   }
 
   @GetMapping
   public ResponseEntity<List<AircraftOptionDTO>> getActiveAircraft() {
     LOG.debug("AircraftController::getActiveAircraft:entry");
-    List<AircraftOptionDTO> aircraftOptions = aircraftRepository
-        .findAllByActiveTrueOrderByMakeNameAscModelNameAsc()
-        .stream()
-        .map(this::toOption)
-            .toList();
-    return ResponseEntity.ok(aircraftOptions);
-  }
+    List<AircraftOptionDTO> aircraftOptions = aircraftService.findActiveAircraft();
 
-  private AircraftOptionDTO toOption(Aircraft aircraft) {
-    String makeName = aircraft.getMakeName() != null ? aircraft.getMakeName() : "";
-    String modelName = aircraft.getModelName() != null ? aircraft.getModelName() : "";
-    String name = (makeName + " - " + modelName).trim();
-    return new AircraftOptionDTO(aircraft.getAircraftId(), name);
+    return ResponseEntity.ok(aircraftOptions);
   }
 }

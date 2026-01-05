@@ -15,99 +15,107 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 @Builder
 @Entity
 @Table(name = "user_aircrafts"
-    , catalog = "camo_maintenance"
-    , uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "aircraft_id"})
+        , catalog = "camo_maintenance"
+        , uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "aircraft_id"})
 )
 public class UserAircrafts implements java.io.Serializable {
 
-  private Integer userAircraftId;
-  private Aircraft aircraft;
-  private Users users;
-  private String sysCreatedBy;
-  private LocalDateTime sysCreatedDate;
-  private String sysModifiedBy;
-  private LocalDateTime sysModifiedDate;
-  private boolean active;
+    private Integer userAircraftId;
+    private Aircraft aircraft;
+    private Users users;
+    private String sysCreatedBy;
+    private LocalDateTime sysCreatedDate;
+    private String sysModifiedBy;
+    private LocalDateTime sysModifiedDate;
+    private boolean active;
+    private Boolean defaultAircraft;
 
-  public UserAircrafts() {
-  }
+    public UserAircrafts() {
+    }
 
-  @Id
-  @GeneratedValue(strategy = IDENTITY)
-  @Column(name = "user_aircraft_id", unique = true, nullable = false)
-  public Integer getUserAircraftId() {
-    return this.userAircraftId;
-  }
+    @Id
+    @GeneratedValue(strategy = IDENTITY)
+    @Column(name = "user_aircraft_id", unique = true, nullable = false)
+    public Integer getUserAircraftId() {
+        return this.userAircraftId;
+    }
 
-  public void setUserAircraftId(Integer userAircraftId) {
-    this.userAircraftId = userAircraftId;
-  }
+    public void setUserAircraftId(Integer userAircraftId) {
+        this.userAircraftId = userAircraftId;
+    }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "aircraft_id", nullable = false)
-  public Aircraft getAircraft() {
-    return this.aircraft;
-  }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "aircraft_id", nullable = false)
+    public Aircraft getAircraft() {
+        return this.aircraft;
+    }
 
-  public void setAircraft(Aircraft aircraft) {
-    this.aircraft = aircraft;
-  }
+    public void setAircraft(Aircraft aircraft) {
+        this.aircraft = aircraft;
+    }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "user_id", nullable = false)
-  public Users getUsers() {
-    return this.users;
-  }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    public Users getUsers() {
+        return this.users;
+    }
 
-  public void setUsers(Users users) {
-    this.users = users;
-  }
+    public void setUsers(Users users) {
+        this.users = users;
+    }
 
-  @Column(name = "sys_created_by")
-  public String getSysCreatedBy() {
-    return this.sysCreatedBy;
-  }
+    @Column(name = "sys_created_by")
+    public String getSysCreatedBy() {
+        return this.sysCreatedBy;
+    }
 
-  public void setSysCreatedBy(String sysCreatedBy) {
-    this.sysCreatedBy = sysCreatedBy;
-  }
+    public void setSysCreatedBy(String sysCreatedBy) {
+        this.sysCreatedBy = sysCreatedBy;
+    }
 
-  @Column(name = "sys_created_date", length = 26)
-  public LocalDateTime getSysCreatedDate() {
-    return this.sysCreatedDate;
-  }
+    @Column(name = "sys_created_date", length = 26)
+    public LocalDateTime getSysCreatedDate() {
+        return this.sysCreatedDate;
+    }
 
-  public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
-    this.sysCreatedDate = sysCreatedDate;
-  }
+    public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
+        this.sysCreatedDate = sysCreatedDate;
+    }
 
-  @Column(name = "sys_modified_by")
-  public String getSysModifiedBy() {
-    return this.sysModifiedBy;
-  }
+    @Column(name = "sys_modified_by")
+    public String getSysModifiedBy() {
+        return this.sysModifiedBy;
+    }
 
-  public void setSysModifiedBy(String sysModifiedBy) {
-    this.sysModifiedBy = sysModifiedBy;
-  }
+    public void setSysModifiedBy(String sysModifiedBy) {
+        this.sysModifiedBy = sysModifiedBy;
+    }
 
-  @Column(name = "sys_modified_date", length = 26)
-  public LocalDateTime getSysModifiedDate() {
-    return this.sysModifiedDate;
-  }
+    @Column(name = "sys_modified_date", length = 26)
+    public LocalDateTime getSysModifiedDate() {
+        return this.sysModifiedDate;
+    }
 
-  public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
-    this.sysModifiedDate = sysModifiedDate;
-  }
+    public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
+        this.sysModifiedDate = sysModifiedDate;
+    }
 
-  @Column(name = "active")
-  public boolean isActive() {
-    return this.active;
-  }
+    @Column(name = "active")
+    public boolean isActive() {
+        return this.active;
+    }
 
-  public void setActive(boolean active) {
-    this.active = active;
-  }
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    @Column(name = "default_aircraft", nullable = true)
+    public Boolean isDefaultAircraft() {
+        return this.defaultAircraft;
+    }
+
+    public void setDefaultAircraft(Boolean defaultAircraft) {
+        this.defaultAircraft = defaultAircraft;
+    }
 
 }
-
-
