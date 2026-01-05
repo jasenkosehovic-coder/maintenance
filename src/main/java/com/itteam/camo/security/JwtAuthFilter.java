@@ -15,7 +15,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.stream.Collectors;
 
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
@@ -32,7 +31,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     this.revokedTokensRepository = revokedTokensRepository;
   }
 
-  @SuppressWarnings("null")
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
       throws ServletException, IOException {
@@ -70,7 +68,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         if (user != null) {
           var authorities = user.getUserRoleses().stream()
               .map(ur -> new SimpleGrantedAuthority("ROLE_" + ur.getRoles().getRoleCode()))
-              .collect(Collectors.toList());
+                  .toList();
 
           UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(username, null,
               authorities);

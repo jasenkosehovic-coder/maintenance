@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -21,4 +22,16 @@ public interface UsersRepository extends JpaRepository<Users, Integer> {
   Users findByUserAndPass(@Param("user") String user,
                                     @Param("password") String password,
                                     @Param("now") LocalDateTime now);
+
+  @EntityGraph(attributePaths = {
+      "companies",
+      "userRoleses",
+      "userRoleses.roles",
+      "userAircraftses",
+      "userAircraftses.aircraft"
+  })
+  @Query("select u from Users u")
+  List<Users> findAllWithRelations();
+
+  List<Users> findAllByUserNameIn(List<String> userNames);
 }

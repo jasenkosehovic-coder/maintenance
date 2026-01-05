@@ -18,7 +18,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Date;
-import java.util.TimeZone;
 
 @Slf4j
 @Service
@@ -57,6 +56,7 @@ public class AuthService {
 
     Users user = userRepository.findByUserAndPass(request.username(), request.password(), LocalDateTime.now());
     if(user == null){
+      log.warn("Invalid username or password: {}", request.username());
       loginAttemptService.loginFailed(request.username(), ip);
       throw new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.INVALID_UN_PASS));
     }
@@ -99,6 +99,7 @@ public class AuthService {
 
     if (!refreshToken.equals(user.getRefreshToken()) ||
         !jwtService.isRefreshTokenValid(refreshToken, user)) {
+      log.warn("Invalid refresh token: {}", refreshToken);
       throw new AuthenticationFailedException("Invalid refresh token");
     }
 

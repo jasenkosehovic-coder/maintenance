@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -30,7 +29,6 @@ public class Model implements java.io.Serializable {
   private Set<TaskAccessPanel> taskAccessPanels = new HashSet<TaskAccessPanel>(0);
   private Set<TaskDefinition> taskDefinitions = new HashSet<TaskDefinition>(0);
   private Set<TaskModelPositionPart> taskModelPositionParts = new HashSet<TaskModelPositionPart>(0);
-  private Set<Aircraft> aircrafts = new HashSet<Aircraft>(0);
   private Set<Component> components = new HashSet<Component>(0);
   private Set<Part> parts = new HashSet<Part>(0);
   private Set<TaskModelApplicability> taskModelApplicabilities = new HashSet<TaskModelApplicability>(0);
@@ -158,14 +156,6 @@ public class Model implements java.io.Serializable {
     this.taskModelPositionParts = taskModelPositionParts;
   }
 
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "model")
-  public Set<Aircraft> getAircrafts() {
-    return this.aircrafts;
-  }
-
-  public void setAircrafts(Set<Aircraft> aircrafts) {
-    this.aircrafts = aircrafts;
-  }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "model")
   public Set<Component> getComponents() {

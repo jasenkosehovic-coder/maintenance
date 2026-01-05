@@ -32,6 +32,11 @@ export const navItems: INavDataWithRoles[] = [
     ]
   },
   {
+    name: 'Users',
+    url: '/pages/users',
+    iconComponent: { name: 'cil-user' },
+  },
+  {
     name: 'Table',
     url: '/pages/table',
     iconComponent: { name: 'cil-notes' },

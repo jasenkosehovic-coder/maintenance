@@ -19,6 +19,7 @@ export interface CrudFieldConfig {
   visible?: boolean;
   required?: boolean;
   readOnly?: boolean;
+  defaultValue?: any;
   placeholder?: string;
   options?: CrudFieldOption[];
   validationMessage?: string;           // custom message for tooltip

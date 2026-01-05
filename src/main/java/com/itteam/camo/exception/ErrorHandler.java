@@ -111,7 +111,7 @@ public class ErrorHandler {
 
     @ExceptionHandler(BusinessRuleException.class)
     public ResponseEntity<UnifiedResponse<ErrorResponse>> resourceBusinessRoleExceptionHandler(BusinessRuleException ex) {
-        HttpStatus status = HttpStatus.ACCEPTED;
+        HttpStatus status = HttpStatus.NOT_ACCEPTABLE;
         log.error("BusinessRuleException: {}", ex.getErrorMessages());
         return ResponseFactory.getResponse(ErrorResponse.builder()
                 .timeStamp(LocalDateTime.now())
@@ -137,7 +137,7 @@ public class ErrorHandler {
 
     @ExceptionHandler(NoContentFoundException.class)
     public ResponseEntity<UnifiedResponse<ErrorResponse>> noContentFoundExceptionHandler(NoContentFoundException ex) {
-        HttpStatus status = HttpStatus.ACCEPTED;
+        HttpStatus status = HttpStatus.NOT_FOUND;
         log.error("NoContentFoundException: {}", ex.getErrorMessages());
         return ResponseFactory.getResponse(ErrorResponse.builder()
                 .timeStamp(LocalDateTime.now())

@@ -9,6 +9,8 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+import static jakarta.persistence.GenerationType.IDENTITY;
+
 @AllArgsConstructor
 @Builder
 @Entity
@@ -18,7 +20,7 @@ import java.util.Set;
 )
 public class UserAircrafts implements java.io.Serializable {
 
-  private int userAircraftId;
+  private Integer userAircraftId;
   private Aircraft aircraft;
   private Users users;
   private String sysCreatedBy;
@@ -31,12 +33,13 @@ public class UserAircrafts implements java.io.Serializable {
   }
 
   @Id
+  @GeneratedValue(strategy = IDENTITY)
   @Column(name = "user_aircraft_id", unique = true, nullable = false)
-  public int getUserAircraftId() {
+  public Integer getUserAircraftId() {
     return this.userAircraftId;
   }
 
-  public void setUserAircraftId(int userAircraftId) {
+  public void setUserAircraftId(Integer userAircraftId) {
     this.userAircraftId = userAircraftId;
   }
 

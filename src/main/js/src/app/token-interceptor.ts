@@ -6,7 +6,7 @@ import {
   HttpEvent,
   HttpErrorResponse
 } from '@angular/common/http';
-import { Observable, BehaviorSubject, throwError, of } from 'rxjs';
+import { Observable, BehaviorSubject, throwError } from 'rxjs';
 import {
   catchError,
   switchMap,
@@ -15,6 +15,7 @@ import {
   finalize
 } from 'rxjs/operators';
 import { AuthService } from './auth/shared/auth.service';
+import { ToastService } from './shared/toast.service';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +25,10 @@ export class TokenInterceptor implements HttpInterceptor {
   private isRefreshing = false;
   private refreshTokenSubject = new BehaviorSubject<string | null>(null);
 
-  constructor(private authService: AuthService) { }
+  constructor(
+    private authService: AuthService,
+    private toastService: ToastService
+  ) { }
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const excludedEndpoints = ['/login', '/refresh'];
@@ -42,11 +46,17 @@ export class TokenInterceptor implements HttpInterceptor {
     return next.handle(req).pipe(
       catchError(err => {
         if (err instanceof HttpErrorResponse && err.status === 401) {
-             this.authService.logout();
+          this.authService.logout();
+          this.toastService.showApiError(err);
+          return throwError(() => err);
         }
 
         if (err instanceof HttpErrorResponse && err.status === 403) {
           return this.handle403Error(req, next);
+        }
+
+        if (err instanceof HttpErrorResponse) {
+          this.toastService.showApiError(err);
         }
 
         return throwError(() => err);
@@ -70,6 +80,9 @@ export class TokenInterceptor implements HttpInterceptor {
         }),
         catchError(error => {
           this.authService.logout();
+          if (error instanceof HttpErrorResponse) {
+            this.toastService.showApiError(error);
+          }
           return throwError(() => error);
         }),
         finalize(() => this.isRefreshing = false)

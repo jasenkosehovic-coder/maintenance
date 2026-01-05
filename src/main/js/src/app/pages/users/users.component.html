@@ -1,0 +1,14 @@
+<crud-table
+  [headers]="headers"
+  [data]="users"
+  [filterableColumns]="filter"
+  [fields]="fields"
+  [actions]="actions"
+  [externalDelete]="true"
+  [externalSave]="true"
+  exportName="Users table export"
+  (add)="onAdd($event)"
+  (edit)="onEdit($event)"
+  (delete)="onDelete($event)"
+  (deleteMany)="onDeleteMany($event)">
+</crud-table>
