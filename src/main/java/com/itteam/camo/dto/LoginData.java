@@ -26,5 +26,4 @@ public class LoginData {
     private LocalDate licenceDate;
     private List<String> roles;
     private List<UserMessageDTO> userMessageList;
-    private List<UserAircraftDTO> activeUserAircrafts;
 }

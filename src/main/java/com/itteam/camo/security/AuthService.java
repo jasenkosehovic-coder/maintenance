@@ -92,7 +92,6 @@ public class AuthService {
     login.setPictureType(user.getPictureType());
     login.setLicenceDate(user.getLicenceActiveUntil() != null ? user.getLicenceActiveUntil() : null);
     login.setUserMessageList(userMessageService.getMessagesByType(Const.FE));
-    login.setActiveUserAircrafts(toActiveUserAircrafts(user));
     login.setCompanyId(user.getCompanies().getCompanyId());
     login.setCompanyName(user.getCompanies().getName());
     login.setUserId(user.getUserId());

@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, throwError, of } from 'rxjs';
 import { LoginRequestPayload } from '../../pages/login/dto/login-request.payload';
 import { LoginResponse } from '../../pages/login/dto/login-response.payload';
-import { LoginDataResponse, UserAircraft, UserMessageDTO } from '../../pages/login/dto/loginData-response';
+import { LoginDataResponse, UserMessageDTO } from '../../pages/login/dto/loginData-response';
 import { map, tap, catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
@@ -21,6 +21,7 @@ export class AuthService {
   private readonly lastActivityKey = 'lastActivityAt';
   private readonly tokenTtlKey = 'accessTokenTtlMs';
   private readonly selectedAircraftKey = 'selectedAircraftId';
+  private readonly selectedAircraftLabelKey = 'selectedAircraftLabel';
   private tokenRefreshTimeout: any;
 
   constructor(private httpClient: HttpClient,
@@ -115,9 +116,6 @@ export class AuthService {
     if (response.userMessageList) {
       sessionStorage.setItem('userMessageList', JSON.stringify(response.userMessageList));
     }
-    if (response.activeUserAircrafts) {
-      sessionStorage.setItem('activeUserAircrafts', JSON.stringify(response.activeUserAircrafts));
-    }
   }
 
 
@@ -157,9 +155,9 @@ export class AuthService {
 
     sessionStorage.removeItem('roles');
     sessionStorage.removeItem('userMessageList');
-    sessionStorage.removeItem('activeUserAircrafts');
     sessionStorage.removeItem('lastActivityAt');
     sessionStorage.removeItem(this.selectedAircraftKey);
+    sessionStorage.removeItem(this.selectedAircraftLabelKey);
     sessionStorage.removeItem(this.lastActivityKey);
     sessionStorage.removeItem(this.tokenTtlKey);
     this.clearTokenRefreshTimer();
@@ -224,6 +222,18 @@ export class AuthService {
   getSelectedAircraftId(): number | null {
     const value = sessionStorage.getItem(this.selectedAircraftKey);
     return value ? Number(value) : null;
+  }
+
+  setSelectedAircraftLabel(label: string | null): void {
+    if (!label) {
+      sessionStorage.removeItem(this.selectedAircraftLabelKey);
+      return;
+    }
+    sessionStorage.setItem(this.selectedAircraftLabelKey, label);
+  }
+
+  getSelectedAircraftLabel(): string {
+    return sessionStorage.getItem(this.selectedAircraftLabelKey) ?? '';
   }
   getRefreshToken() {
     return sessionStorage.getItem('refreshToken');
@@ -315,10 +325,6 @@ export class AuthService {
 
   getUserMessages(): UserMessageDTO[] {
     return JSON.parse(sessionStorage.getItem('userMessageList') ?? '[]');
-  }
-
-  getActiveUserAircrafts(): UserAircraft[] {
-    return JSON.parse(sessionStorage.getItem('activeUserAircrafts') ?? '[]');
   }
 
   private initActivityTracking(): void {

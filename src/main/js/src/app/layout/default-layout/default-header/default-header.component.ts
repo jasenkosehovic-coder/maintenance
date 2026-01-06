@@ -133,7 +133,7 @@ export class DefaultHeaderComponent extends HeaderComponent {
     const firstName = this.#authService.getFirstName();
     const lastName = this.#authService.getLastName();
     const fullName = [firstName, lastName].filter(Boolean).join(' ');
-    const aircraftLabel = this.getSelectedAircraftLabel();
+    const aircraftLabel = this.#authService.getSelectedAircraftLabel();
 
     if (companyName && fullName) {
       return aircraftLabel ? `${companyName}: ${fullName}: ${aircraftLabel}` : `${companyName}: ${fullName}`;
@@ -148,20 +148,6 @@ export class DefaultHeaderComponent extends HeaderComponent {
     }
 
     return aircraftLabel;
-  }
-
-  private getSelectedAircraftLabel(): string {
-    const aircrafts = this.#authService.getActiveUserAircrafts();
-    if (!aircrafts.length) {
-      return '';
-    }
-
-    const selectedId = this.#authService.getSelectedAircraftId();
-    const selectedAircraft = selectedId
-      ? aircrafts.find(aircraft => aircraft.id === selectedId)
-      : undefined;
-    const defaultAircraft = aircrafts.find(aircraft => aircraft.defaultAircraft);
-    return (selectedAircraft ?? defaultAircraft ?? aircrafts[0]).modelRegistration ?? '';
   }
 
   get userPicture(): string {

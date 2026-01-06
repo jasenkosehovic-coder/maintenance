@@ -739,6 +739,12 @@ export class CrudTableComponent implements AfterViewInit {
     return this.getFieldConfig(col)?.options || [];
   }
 
+  getFilterPlaceholder(col: string): string {
+    const field = this.getFieldConfig(col);
+    const base = field?.placeholder || this.getHeaderLabel(col) || col;
+    return `Filter ${base}`;
+  }
+
   onBooleanFilterChange(col: string, value: 'all' | 'true' | 'false'): void {
     if (value === 'all') {
       delete this.filters[col];
@@ -864,7 +870,9 @@ export class CrudTableComponent implements AfterViewInit {
 
         if (!raw) return false;
 
-        const val: string = String(raw).substring(0, 10);
+        const normalized = this.toInputDate(raw);
+        if (!normalized) return false;
+        const val = normalized.substring(0, 10);
 
         if (range.from && val < range.from) {
           return false;
@@ -1075,7 +1083,7 @@ export class CrudTableComponent implements AfterViewInit {
 
     // 1) Pripare header
     const exportDateTime = this.getExportDateTimeString();
-    const companyName = sessionStorage.getItem('company') || 'Company';
+    const companyName = sessionStorage.getItem('companyName') || '';
     const title = this.exportName || 'Table Export';
 
     doc.setFontSize(12);

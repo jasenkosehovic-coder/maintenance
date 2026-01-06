@@ -60,13 +60,13 @@
               <ng-container [ngSwitch]="getFieldType(h)">
                 <!-- TEXT / EMAIL filter -->
                 <input *ngSwitchCase="'text'" type="text" class="form-control form-control-sm" [(ngModel)]="filters[h]"
-                  (ngModelChange)="onFilterChange()" [placeholder]="'Filter ' + h" />
+                  (ngModelChange)="onFilterChange()" [placeholder]="getFilterPlaceholder(h)" />
                 <input *ngSwitchCase="'email'" type="text" class="form-control form-control-sm" [(ngModel)]="filters[h]"
-                  (ngModelChange)="onFilterChange()" [placeholder]="'Filter ' + h" />
+                  (ngModelChange)="onFilterChange()" [placeholder]="getFilterPlaceholder(h)" />
 
                 <!-- NUMBER filter -->
                 <input *ngSwitchCase="'number'" type="number" class="form-control form-control-sm"
-                  [(ngModel)]="filters[h]" (ngModelChange)="onFilterChange()" [placeholder]="'='" />
+                  [(ngModel)]="filters[h]" (ngModelChange)="onFilterChange()" [placeholder]="getFilterPlaceholder(h)" />
 
                 <!-- TIME filter -->
                 <input *ngSwitchCase="'time'" type="time" class="form-control form-control-sm" [(ngModel)]="filters[h]"
@@ -98,7 +98,7 @@
                 </select>
 
                 <!-- DATE filter -->
-                <div *ngSwitchCase="'date'" class="d-flex flex-column gap-1">
+                <div *ngSwitchCase="'date'" class="date-filter-wrapper d-flex flex-column gap-1">
                   <!-- HIDDEN FROM INPUT -->
                   <input #fromPicker class="date-filter-hidden-input" type="date"
                     [ngModel]="getDateFilter(h).from || ''" (ngModelChange)="onDateFilterChange(h, $event, 'from')" />
@@ -125,7 +125,7 @@
 
                 <!-- default: text filter -->
                 <input *ngSwitchDefault type="text" class="form-control form-control-sm" [(ngModel)]="filters[h]"
-                  (ngModelChange)="onFilterChange()" [placeholder]="'Filter ' + h" />
+                  (ngModelChange)="onFilterChange()" [placeholder]="getFilterPlaceholder(h)" />
               </ng-container>
             </ng-container>
           </th>

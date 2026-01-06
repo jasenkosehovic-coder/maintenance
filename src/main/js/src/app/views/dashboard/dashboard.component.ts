@@ -58,7 +58,7 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.aircraftControl.valueChanges
       .pipe(takeUntilDestroyed(this.#destroyRef))
-      .subscribe(value => this.#authService.setSelectedAircraftId(value));
+      .subscribe(value => this.updateSelectedAircraftSelection(value));
     this.loadAircrafts();
     this.initCharts();
     this.updateChartOnColorModeChange();
@@ -86,6 +86,7 @@ export class DashboardComponent implements OnInit {
     if (!userId) {
       this.aircrafts = [];
       this.aircraftControl.setValue(null);
+      this.#authService.setSelectedAircraftLabel(null);
       return;
     }
 
@@ -99,6 +100,7 @@ export class DashboardComponent implements OnInit {
         error: () => {
           this.aircrafts = [];
           this.aircraftControl.setValue(null);
+          this.#authService.setSelectedAircraftLabel(null);
         }
       });
   }
@@ -115,7 +117,21 @@ export class DashboardComponent implements OnInit {
     const defaultAircraft = this.aircrafts.find(aircraft => aircraft.defaultAircraft);
     const selected = savedAircraft ?? defaultAircraft ?? this.aircrafts[0];
     this.aircraftControl.setValue(selected.id);
-    this.#authService.setSelectedAircraftId(selected.id);
+  }
+
+  private updateSelectedAircraftSelection(selectedId: number | null): void {
+    const normalizedId = selectedId == null ? null : Number(selectedId);
+    if (normalizedId != null && Number.isNaN(normalizedId)) {
+      this.#authService.setSelectedAircraftId(null);
+      this.#authService.setSelectedAircraftLabel(null);
+      return;
+    }
+
+    this.#authService.setSelectedAircraftId(normalizedId);
+    const selectedAircraft = normalizedId
+      ? this.aircrafts.find(aircraft => aircraft.id === normalizedId)
+      : undefined;
+    this.#authService.setSelectedAircraftLabel(selectedAircraft?.modelRegistration ?? null);
   }
 
   updateChartOnColorModeChange() {
@@ -139,4 +155,3 @@ export class DashboardComponent implements OnInit {
     }
   }
 }
-

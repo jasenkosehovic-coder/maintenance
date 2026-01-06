@@ -15,16 +15,9 @@ export interface LoginDataResponse {
   licenceDate: string | Date | number | null;
   roles: string[];
   userMessageList: UserMessageDTO[];
-  activeUserAircrafts: UserAircraft[];
 }
 
 export interface UserMessageDTO {
   messageCode: string;
   messageText: string;
-}
-
-export interface UserAircraft {
-  id: number;
-  modelRegistration: string;
-  defaultAircraft: boolean;
 }
