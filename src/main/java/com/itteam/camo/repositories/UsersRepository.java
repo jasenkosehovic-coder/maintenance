@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,11 +17,16 @@ public interface UsersRepository extends JpaRepository<Users, Integer> {
   @EntityGraph(attributePaths = {"userRoleses", "userRoleses.roles"})
   Optional<Users> findByUserName(String username);
 
-  @EntityGraph(attributePaths = {"userRoleses", "userRoleses.roles"})
+  @EntityGraph(attributePaths = {
+      "userRoleses",
+      "userRoleses.roles",
+      "userAircraftses",
+      "userAircraftses.aircraft"
+  })
   @Query("select u from Users u where u.userName = :user and u.password = :password and u.active = true and (u.licenceActiveUntil >= :now or u.licenceActiveUntil is null)")
   Users findByUserAndPass(@Param("user") String user,
                                     @Param("password") String password,
-                                    @Param("now") LocalDateTime now);
+                                    @Param("now") LocalDate now);
 
   @EntityGraph(attributePaths = {
       "companies",

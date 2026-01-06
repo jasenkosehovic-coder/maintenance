@@ -6,7 +6,6 @@ import com.itteam.camo.dto.LoginData;
 import com.itteam.camo.security.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

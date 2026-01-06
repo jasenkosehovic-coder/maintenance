@@ -1,7 +1,9 @@
 .date-filter-hidden-input {
   position: absolute;
-  width: 0;
-  height: 0;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
   opacity: 0;
   padding: 0;
   margin: 0;
@@ -9,6 +11,10 @@
   pointer-events: none;
 }
 
+.date-filter-wrapper {
+  position: relative;
+  overflow: hidden;
+}
 :host {
   display: contents !important;
   width: 100%;

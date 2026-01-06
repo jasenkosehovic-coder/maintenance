@@ -40,6 +40,13 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'aircrafts',
+    loadComponent: () => import('./aircrafts/aircrafts.component').then(m => m.AircraftsComponent),
+    data: {
+      title: 'Aircrafts'
+    },
+  },
+  {
     path: '404',
     loadComponent: () => import('./page404/page404.component').then(m => m.Page404Component),
     data: {

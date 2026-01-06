@@ -3,6 +3,7 @@ package com.itteam.camo.dto;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
@@ -14,9 +15,15 @@ public class LoginData {
     private Date expiresAt;
     private String username;
     private Integer companyId;
+    private Integer userId;
     private String companyName;
     private String firstName;
     private String lastName;
+    private String mail;
+    private String oib;
+    private byte[] picture;
+    private String pictureType;
+    private LocalDate licenceDate;
     private List<String> roles;
     private List<UserMessageDTO> userMessageList;
 }

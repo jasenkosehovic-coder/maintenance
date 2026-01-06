@@ -181,7 +181,6 @@ CREATE TABLE `aircraft`
     `total_cycles`      int          DEFAULT NULL,
     `total_hours` double DEFAULT NULL,
     `caution_cycles`    int          DEFAULT NULL,
-    `caution_days`      int          DEFAULT NULL,
     `caution_hours` double DEFAULT NULL,
     `company_id`        int          DEFAULT NULL,
     `active`            tinyint(1)  DEFAULT '1',

@@ -19,7 +19,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -129,7 +128,7 @@ public class UsersService {
     public UserResponseDTO toResponseUserDto(Users user) {
         Integer companyId = user.getCompanies() != null ? user.getCompanies().getCompanyId() : null;
         LocalDate licenceDate = user.getLicenceActiveUntil() != null
-                ? user.getLicenceActiveUntil().toLocalDate()
+                ? user.getLicenceActiveUntil()
                 : null;
 
         List<Integer> roleIds = user.getUserRoleses() != null
@@ -156,7 +155,9 @@ public class UsersService {
     private void applyRequestToUser(Users user, UserRequestDTO request, boolean isCreate) {
         if (isCreate) {
             user.setUserName(request.getUserName());
-        }
+            user.setSysCreatedBy(request.getUserName());
+        } else
+            user.setSysModifiedBy(request.getUserName());
         if (isBlank(request.getPassword()) && isCreate) {
             log.error("Password is required for create user: " + request.getUserName());
             throw new BadRequestException("Password is required");
@@ -176,7 +177,7 @@ public class UsersService {
         }
 
         if (request.getLicenceDate() != null) {
-            user.setLicenceActiveUntil(request.getLicenceDate().atTime(LocalTime.MIDNIGHT));
+            user.setLicenceActiveUntil(request.getLicenceDate());
         } else {
             user.setLicenceActiveUntil(null);
         }
@@ -207,6 +208,8 @@ public class UsersService {
                     userRole.setUsers(user);
                     userRole.setRoles(role);
                     userRole.setActive(true);
+                    userRole.setSysCreatedBy(user.getSysCreatedBy());
+                    userRole.setSysModifiedBy(user.getSysModifiedBy());
                     return userRole;
                 })
                 .toList();

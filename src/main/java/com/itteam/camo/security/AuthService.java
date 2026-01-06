@@ -5,6 +5,7 @@ import com.itteam.camo.constants.ConstMsgId;
 import com.itteam.camo.dto.AuthRequest;
 import com.itteam.camo.dto.AuthResponse;
 import com.itteam.camo.dto.LoginData;
+import com.itteam.camo.dto.UserAircraftDTO;
 import com.itteam.camo.entites.RevokedTokens;
 import com.itteam.camo.entites.Users;
 import com.itteam.camo.exception.AuthenticationFailedException;
@@ -16,8 +17,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.List;
 
 @Slf4j
 @Service
@@ -54,7 +57,7 @@ public class AuthService {
       throw new AuthenticationFailedException(userMessageService.getMessage(ConstMsgId.ACCOUNT_LOCKED) + request.username());
     }
 
-    Users user = userRepository.findByUserAndPass(request.username(), request.password(), LocalDateTime.now());
+    Users user = userRepository.findByUserAndPass(request.username(), request.password(), LocalDate.now());
     if(user == null){
       log.warn("Invalid username or password: {}", request.username());
       loginAttemptService.loginFailed(request.username(), ip);
@@ -83,7 +86,15 @@ public class AuthService {
     login.setRoles(roles);
     login.setFirstName(user.getFirstName());
     login.setLastName(user.getLastName());
+    login.setMail(user.getMail());
+    login.setOib(user.getOib());
+    login.setPicture(user.getPicture());
+    login.setPictureType(user.getPictureType());
+    login.setLicenceDate(user.getLicenceActiveUntil() != null ? user.getLicenceActiveUntil() : null);
     login.setUserMessageList(userMessageService.getMessagesByType(Const.FE));
+    login.setCompanyId(user.getCompanies().getCompanyId());
+    login.setCompanyName(user.getCompanies().getName());
+    login.setUserId(user.getUserId());
 
     return login;
   }
@@ -129,5 +140,24 @@ public class AuthService {
     if (!cleanedToken.isEmpty() && !revokedTokensRepository.existsByToken(cleanedToken)) {
       revokedTokensRepository.save(new RevokedTokens(cleanedToken));
     }
+  }
+
+  private List<UserAircraftDTO> toActiveUserAircrafts(Users user) {
+    if (user.getUserAircraftses() == null || user.getUserAircraftses().isEmpty()) {
+      return List.of();
+    }
+
+    return user.getUserAircraftses().stream()
+        .filter(userAircraft -> userAircraft.isActive()
+            && userAircraft.getAircraft() != null
+            && userAircraft.getAircraft().isActive())
+        .map(userAircraft -> {
+          var aircraft = userAircraft.getAircraft();
+          String modelName = aircraft.getModelName() != null ? aircraft.getModelName() : "";
+          String registration = aircraft.getRegistration() != null ? aircraft.getRegistration() : "";
+          String modelRegistration = (modelName + " - " + registration).trim();
+          return new UserAircraftDTO(aircraft.getAircraftId(), modelRegistration, userAircraft.isDefaultAircraft());
+        })
+        .toList();
   }
 }

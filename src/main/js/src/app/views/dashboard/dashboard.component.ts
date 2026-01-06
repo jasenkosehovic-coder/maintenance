@@ -1,47 +1,36 @@
 import { NgStyle } from '@angular/common';
 import { Component, DestroyRef, DOCUMENT, effect, inject, OnInit, Renderer2, signal, WritableSignal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ChartOptions } from 'chart.js';
 import {
-  AvatarComponent,
   ButtonDirective,
   ButtonGroupComponent,
   CardBodyComponent,
   CardComponent,
-  CardFooterComponent,
-  CardHeaderComponent,
   ColComponent,
   FormCheckLabelDirective,
-  GutterDirective,
-  ProgressComponent,
-  RowComponent,
-  TableDirective
+  FormSelectDirective,
+  RowComponent
 } from '@coreui/angular';
 import { ChartjsComponent } from '@coreui/angular-chartjs';
 import { IconDirective } from '@coreui/icons-angular';
 
-import { WidgetsBrandComponent } from '../widgets/widgets-brand/widgets-brand.component';
-import { WidgetsDropdownComponent } from '../widgets/widgets-dropdown/widgets-dropdown.component';
+import { AuthService } from '../../auth/shared/auth.service';
+import { environment } from '../../../environments/environment';
 import { DashboardChartsData, IChartProps } from './dashboard-charts-data';
 
-interface IUser {
-  name: string;
-  state: string;
-  registered: string;
-  country: string;
-  usage: number;
-  period: string;
-  payment: string;
-  activity: string;
-  avatar: string;
-  status: string;
-  color: string;
+interface DashboardAircraft {
+  id: number;
+  modelRegistration: string;
+  defaultAircraft: boolean;
 }
 
 @Component({
   templateUrl: 'dashboard.component.html',
   styleUrls: ['dashboard.component.scss'],
-  imports: [WidgetsDropdownComponent, CardComponent, CardBodyComponent, RowComponent, ColComponent, ButtonDirective, IconDirective, ReactiveFormsModule, ButtonGroupComponent, FormCheckLabelDirective, ChartjsComponent, NgStyle, CardFooterComponent, GutterDirective, ProgressComponent, WidgetsBrandComponent, CardHeaderComponent, TableDirective, AvatarComponent]
+  imports: [CardComponent, CardBodyComponent, RowComponent, ColComponent, ButtonDirective, IconDirective, ReactiveFormsModule, ButtonGroupComponent, FormCheckLabelDirective, ChartjsComponent, NgStyle, FormSelectDirective]
 })
 export class DashboardComponent implements OnInit {
 
@@ -49,87 +38,11 @@ export class DashboardComponent implements OnInit {
   readonly #document: Document = inject(DOCUMENT);
   readonly #renderer: Renderer2 = inject(Renderer2);
   readonly #chartsData: DashboardChartsData = inject(DashboardChartsData);
+  readonly #http: HttpClient = inject(HttpClient);
+  readonly #authService: AuthService = inject(AuthService);
 
-  public users: IUser[] = [
-    {
-      name: 'Yiorgos Avraamu',
-      state: 'New',
-      registered: 'Jan 1, 2021',
-      country: 'Us',
-      usage: 50,
-      period: 'Jun 11, 2021 - Jul 10, 2021',
-      payment: 'Mastercard',
-      activity: '10 sec ago',
-      avatar: './assets/images/avatars/1.jpg',
-      status: 'success',
-      color: 'success'
-    },
-    {
-      name: 'Avram Tarasios',
-      state: 'Recurring ',
-      registered: 'Jan 1, 2021',
-      country: 'Br',
-      usage: 10,
-      period: 'Jun 11, 2021 - Jul 10, 2021',
-      payment: 'Visa',
-      activity: '5 minutes ago',
-      avatar: './assets/images/avatars/2.jpg',
-      status: 'danger',
-      color: 'info'
-    },
-    {
-      name: 'Quintin Ed',
-      state: 'New',
-      registered: 'Jan 1, 2021',
-      country: 'In',
-      usage: 74,
-      period: 'Jun 11, 2021 - Jul 10, 2021',
-      payment: 'Stripe',
-      activity: '1 hour ago',
-      avatar: './assets/images/avatars/3.jpg',
-      status: 'warning',
-      color: 'warning'
-    },
-    {
-      name: 'Enéas Kwadwo',
-      state: 'Sleep',
-      registered: 'Jan 1, 2021',
-      country: 'Fr',
-      usage: 98,
-      period: 'Jun 11, 2021 - Jul 10, 2021',
-      payment: 'Paypal',
-      activity: 'Last month',
-      avatar: './assets/images/avatars/4.jpg',
-      status: 'secondary',
-      color: 'danger'
-    },
-    {
-      name: 'Agapetus Tadeáš',
-      state: 'New',
-      registered: 'Jan 1, 2021',
-      country: 'Es',
-      usage: 22,
-      period: 'Jun 11, 2021 - Jul 10, 2021',
-      payment: 'ApplePay',
-      activity: 'Last week',
-      avatar: './assets/images/avatars/5.jpg',
-      status: 'success',
-      color: 'primary'
-    },
-    {
-      name: 'Friderik Dávid',
-      state: 'New',
-      registered: 'Jan 1, 2021',
-      country: 'Pl',
-      usage: 43,
-      period: 'Jun 11, 2021 - Jul 10, 2021',
-      payment: 'Amex',
-      activity: 'Yesterday',
-      avatar: './assets/images/avatars/6.jpg',
-      status: 'info',
-      color: 'dark'
-    }
-  ];
+  public aircrafts: DashboardAircraft[] = [];
+  public aircraftControl = new FormControl<number | null>(null);
 
   public mainChart: IChartProps = { type: 'line' };
   public mainChartRef: WritableSignal<any> = signal(undefined);
@@ -138,12 +51,15 @@ export class DashboardComponent implements OnInit {
       this.setChartStyles();
     }
   });
-  public chart: Array<IChartProps> = [];
   public trafficRadioGroup = new FormGroup({
     trafficRadio: new FormControl('Month')
   });
 
   ngOnInit(): void {
+    this.aircraftControl.valueChanges
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe(value => this.updateSelectedAircraftSelection(value));
+    this.loadAircrafts();
     this.initCharts();
     this.updateChartOnColorModeChange();
   }
@@ -163,6 +79,59 @@ export class DashboardComponent implements OnInit {
     if ($chartRef) {
       this.mainChartRef.set($chartRef);
     }
+  }
+
+  loadAircrafts(): void {
+    const userId = this.#authService.getUserId();
+    if (!userId) {
+      this.aircrafts = [];
+      this.aircraftControl.setValue(null);
+      this.#authService.setSelectedAircraftLabel(null);
+      return;
+    }
+
+    this.#http
+      .get<DashboardAircraft[]>(`${environment.apiUrl}/user-aircrafts/${userId}`)
+      .subscribe({
+        next: aircrafts => {
+          this.aircrafts = aircrafts ?? [];
+          this.setDefaultAircraft();
+        },
+        error: () => {
+          this.aircrafts = [];
+          this.aircraftControl.setValue(null);
+          this.#authService.setSelectedAircraftLabel(null);
+        }
+      });
+  }
+
+  private setDefaultAircraft(): void {
+    if (this.aircrafts.length === 0) {
+      this.aircraftControl.setValue(null);
+      this.#authService.setSelectedAircraftId(null);
+      return;
+    }
+
+    const savedId = this.#authService.getSelectedAircraftId();
+    const savedAircraft = savedId ? this.aircrafts.find(aircraft => aircraft.id === savedId) : undefined;
+    const defaultAircraft = this.aircrafts.find(aircraft => aircraft.defaultAircraft);
+    const selected = savedAircraft ?? defaultAircraft ?? this.aircrafts[0];
+    this.aircraftControl.setValue(selected.id);
+  }
+
+  private updateSelectedAircraftSelection(selectedId: number | null): void {
+    const normalizedId = selectedId == null ? null : Number(selectedId);
+    if (normalizedId != null && Number.isNaN(normalizedId)) {
+      this.#authService.setSelectedAircraftId(null);
+      this.#authService.setSelectedAircraftLabel(null);
+      return;
+    }
+
+    this.#authService.setSelectedAircraftId(normalizedId);
+    const selectedAircraft = normalizedId
+      ? this.aircrafts.find(aircraft => aircraft.id === normalizedId)
+      : undefined;
+    this.#authService.setSelectedAircraftLabel(selectedAircraft?.modelRegistration ?? null);
   }
 
   updateChartOnColorModeChange() {

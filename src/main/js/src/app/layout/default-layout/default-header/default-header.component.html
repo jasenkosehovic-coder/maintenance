@@ -7,13 +7,7 @@
     </button>
     <c-header-nav class="d-none d-md-flex">
       <c-nav-item>
-        <a cNavLink routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-      </c-nav-item>
-      <c-nav-item>
-        <a cNavLink routerLink="/users" routerLinkActive="active">Users</a>
-      </c-nav-item>
-      <c-nav-item>
-        <a cNavLink routerLink="/settings" routerLinkActive="active">Settings</a>
+        <span class="nav-link fw-semibold">{{ userHeaderLabel }}</span>
       </c-nav-item>
     </c-header-nav>
 
@@ -53,8 +47,12 @@
 <ng-template #userDropdown>
   <c-dropdown [popperOptions]="{ placement: 'bottom-start' }" variant="nav-item">
     <button [caret]="false" cDropdownToggle class="py-0 pe-0" aria-label="Open user menu">
-      <c-avatar shape="rounded-1" size="md" src="./assets/images/avatars/8.jpg" status="success" textColor="primary"
-        alt="User avatar" />
+      @if (userPicture) {
+        <c-avatar shape="rounded-1" size="md" [src]="userPicture" status="success" textColor="primary"
+          alt="User avatar" />
+      } @else {
+        <svg cIcon name="cilUser" size="lg"></svg>
+      }
     </button>
     <ul cDropdownMenu class="pt-0 w-auto">
       <li>

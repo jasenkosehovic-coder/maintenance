@@ -3,12 +3,18 @@ package com.itteam.camo.entites;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+import static jakarta.persistence.GenerationType.IDENTITY;
+
+@EntityListeners(AuditingEntityListener.class)
 @AllArgsConstructor
 @Builder
 @Entity
@@ -17,7 +23,7 @@ import java.util.Set;
 )
 public class Aircraft implements java.io.Serializable {
 
-  private int aircraftId;
+  private Integer aircraftId;
   private Companies companies;
   private String makeName;
   private String modelName;
@@ -29,13 +35,20 @@ public class Aircraft implements java.io.Serializable {
   private String mpdReference;
   private Double mtowKg;
   private Integer totalCycles;
-  private Double totalHours;
+  private String totalHours;
+  private LocalDate installDate;
+  private Integer installCycles;
+  private String installHours;
   private Integer cautionCycles;
-  private Integer cautionDays;
-  private Double cautionHours;
+  private String cautionHours;
+  private LocalDate cautionDate;
   private String sysCreatedBy;
+  @CreatedDate
+  @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
   private LocalDateTime sysCreatedDate;
   private String sysModifiedBy;
+  @LastModifiedDate
+  @Column(name = "sys_modified_date", length = 26)
   private LocalDateTime sysModifiedDate;
   private boolean active;
   private Set<TaskInitializeAircraft> taskInitializeAircrafts = new HashSet<TaskInitializeAircraft>(0);
@@ -47,12 +60,13 @@ public class Aircraft implements java.io.Serializable {
   }
 
   @Id
+  @GeneratedValue(strategy = IDENTITY)
   @Column(name = "aircraft_id", unique = true, nullable = false)
-  public int getAircraftId() {
+  public Integer getAircraftId() {
     return this.aircraftId;
   }
 
-  public void setAircraftId(int aircraftId) {
+  public void setAircraftId(Integer aircraftId) {
     this.aircraftId = aircraftId;
   }
 
@@ -66,7 +80,7 @@ public class Aircraft implements java.io.Serializable {
     this.companies = companies;
   }
 
-  @Column(name = "make_name", nullable = false)
+  @Column(name = "make_name", nullable = false, length = 50)
   public String getMakeName() {
     return this.makeName;
   }
@@ -75,7 +89,7 @@ public class Aircraft implements java.io.Serializable {
     this.makeName = makeName;
   }
 
-  @Column(name = "model_name", nullable = false)
+  @Column(name = "model_name", nullable = false, length = 50)
   public String getModelName() {
     return this.modelName;
   }
@@ -84,7 +98,7 @@ public class Aircraft implements java.io.Serializable {
     this.modelName = modelName;
   }
 
-  @Column(name = "registration")
+  @Column(name = "registration", nullable = false, length = 50)
   public String getRegistration() {
     return this.registration;
   }
@@ -93,7 +107,7 @@ public class Aircraft implements java.io.Serializable {
     this.registration = registration;
   }
 
-  @Column(name = "serial")
+  @Column(name = "serial", nullable = false, length = 50)
   public String getSerial() {
     return this.serial;
   }
@@ -102,7 +116,7 @@ public class Aircraft implements java.io.Serializable {
     this.serial = serial;
   }
 
-  @Column(name = "aircraft_status")
+  @Column(name = "aircraft_status", length = 20)
   public String getAircraftStatus() {
     return this.aircraftStatus;
   }
@@ -156,12 +170,12 @@ public class Aircraft implements java.io.Serializable {
     this.totalCycles = totalCycles;
   }
 
-  @Column(name = "total_hours", precision = 22, scale = 0)
-  public Double getTotalHours() {
+  @Column(name = "total_hours", length = 20)
+  public String getTotalHours() {
     return this.totalHours;
   }
 
-  public void setTotalHours(Double totalHours) {
+  public void setTotalHours(String totalHours) {
     this.totalHours = totalHours;
   }
 
@@ -174,21 +188,12 @@ public class Aircraft implements java.io.Serializable {
     this.cautionCycles = cautionCycles;
   }
 
-  @Column(name = "caution_days")
-  public Integer getCautionDays() {
-    return this.cautionDays;
-  }
-
-  public void setCautionDays(Integer cautionDays) {
-    this.cautionDays = cautionDays;
-  }
-
-  @Column(name = "caution_hours", precision = 22, scale = 0)
-  public Double getCautionHours() {
+  @Column(name = "caution_hours", length = 20)
+  public String getCautionHours() {
     return this.cautionHours;
   }
 
-  public void setCautionHours(Double cautionHours) {
+  public void setCautionHours(String cautionHours) {
     this.cautionHours = cautionHours;
   }
 
@@ -201,7 +206,6 @@ public class Aircraft implements java.io.Serializable {
     this.sysCreatedBy = sysCreatedBy;
   }
 
-  @Column(name = "sys_created_date", length = 26)
   public LocalDateTime getSysCreatedDate() {
     return this.sysCreatedDate;
   }
@@ -219,7 +223,6 @@ public class Aircraft implements java.io.Serializable {
     this.sysModifiedBy = sysModifiedBy;
   }
 
-  @Column(name = "sys_modified_date", length = 26)
   public LocalDateTime getSysModifiedDate() {
     return this.sysModifiedDate;
   }
@@ -235,6 +238,42 @@ public class Aircraft implements java.io.Serializable {
 
   public void setActive(boolean active) {
     this.active = active;
+  }
+
+  @Column(name = "caution_date", length = 10)
+  public LocalDate getCautionDate() {
+    return cautionDate;
+  }
+
+  public void setCautionDate(LocalDate cautionDate) {
+    this.cautionDate = cautionDate;
+  }
+
+  @Column(name = "install_date", length = 10)
+  public LocalDate getInstallDate() {
+    return installDate;
+  }
+
+  public void setInstallDate(LocalDate installDate) {
+    this.installDate = installDate;
+  }
+
+  @Column(name = "install_cycles")
+  public Integer getInstallCycles() {
+    return installCycles;
+  }
+
+  public void setInstallCycles(Integer installCycles) {
+    this.installCycles = installCycles;
+  }
+
+  @Column(name = "install_hours", length = 20)
+  public String getInstallHours() {
+    return installHours;
+  }
+
+  public void setInstallHours(String installHours) {
+    this.installHours = installHours;
   }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "aircraft")

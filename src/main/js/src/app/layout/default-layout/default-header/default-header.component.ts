@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../auth/shared/auth.service';
 
 import {
@@ -28,7 +28,7 @@ import { IconDirective } from '@coreui/icons-angular';
 @Component({
   selector: 'app-default-header',
   templateUrl: './default-header.component.html',
-  imports: [ContainerComponent, HeaderTogglerDirective, SidebarToggleDirective, IconDirective, HeaderNavComponent, NavItemComponent, NavLinkDirective, RouterLink, RouterLinkActive, NgTemplateOutlet, BreadcrumbRouterComponent, DropdownComponent, DropdownToggleDirective, AvatarComponent, DropdownMenuDirective, DropdownHeaderDirective, DropdownItemDirective, BadgeComponent, DropdownDividerDirective]
+  imports: [ContainerComponent, HeaderTogglerDirective, SidebarToggleDirective, IconDirective, HeaderNavComponent, NavItemComponent, NavLinkDirective, RouterLink, NgTemplateOutlet, BreadcrumbRouterComponent, DropdownComponent, DropdownToggleDirective, AvatarComponent, DropdownMenuDirective, DropdownHeaderDirective, DropdownItemDirective, BadgeComponent, DropdownDividerDirective]
 })
 export class DefaultHeaderComponent extends HeaderComponent {
 
@@ -127,6 +127,37 @@ export class DefaultHeaderComponent extends HeaderComponent {
     { id: 3, title: 'Add new layouts', value: 75, color: 'info' },
     { id: 4, title: 'Angular Version', value: 100, color: 'success' }
   ];
+
+  get userHeaderLabel(): string {
+    const companyName = this.#authService.getCompanyName();
+    const firstName = this.#authService.getFirstName();
+    const lastName = this.#authService.getLastName();
+    const fullName = [firstName, lastName].filter(Boolean).join(' ');
+    const aircraftLabel = this.#authService.getSelectedAircraftLabel();
+
+    if (companyName && fullName) {
+      return aircraftLabel ? `${companyName}: ${fullName}: ${aircraftLabel}` : `${companyName}: ${fullName}`;
+    }
+
+    if (companyName) {
+      return aircraftLabel ? `${companyName}: ${aircraftLabel}` : companyName;
+    }
+
+    if (fullName) {
+      return aircraftLabel ? `${fullName}: ${aircraftLabel}` : fullName;
+    }
+
+    return aircraftLabel;
+  }
+
+  get userPicture(): string {
+    const raw = this.#authService.getUserPicture();
+    if (!raw) {
+      return '';
+    }
+    const type = this.#authService.getUserPictureType() || 'image/jpeg';
+    return raw.startsWith('data:') ? raw : `data:${type};base64,${raw}`;
+  }
 
   logout(): void {
     this.#authService.logout();
