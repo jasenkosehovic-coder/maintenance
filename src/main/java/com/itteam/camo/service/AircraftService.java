@@ -55,7 +55,7 @@ public class AircraftService {
     private AircraftOptionDTO toAircraftDtoOption(Aircraft aircraft) {
         String makeName = aircraft.getMakeName() != null ? aircraft.getMakeName() : "";
         String modelName = aircraft.getModelName() != null ? aircraft.getModelName() : "";
-        String name = (makeName + " - " + modelName).trim();
+        String name = (makeName + " : " + modelName).trim();
         return new AircraftOptionDTO(aircraft.getAircraftId(), name);
     }
 
@@ -73,7 +73,6 @@ public class AircraftService {
         validateRequired(request);
         Aircraft aircraft = new Aircraft();
         applyRequest(aircraft, request, user, true);
-        setAuditFields(aircraft, true);
         Aircraft saved = aircraftRepository.save(aircraft);
 
         UserAircrafts link = new UserAircrafts();
@@ -85,7 +84,7 @@ public class AircraftService {
             clearDefaultAircraft(userId, null);
         }
         link.setDefaultAircraft(makeDefault);
-        setAuditFields(link, true);
+        setAuditFields(link, true, user);
         userAircraftsRepository.save(link);
 
         return toAircraftResponseDto(saved, link);
@@ -97,17 +96,13 @@ public class AircraftService {
         validateRequired(request);
         Aircraft aircraft = userAircraft.getAircraft();
         applyRequest(aircraft, request, userAircraft.getUsers(), false);
-        setAuditFields(aircraft, false);
+        setAuditFields(userAircraft, false, userAircraft.getUsers());
         Aircraft saved = aircraftRepository.save(aircraft);
-        if (request.getDefaultAircraft() != null) {
-            boolean makeDefault = Boolean.TRUE.equals(request.getDefaultAircraft());
-            if (makeDefault) {
-                clearDefaultAircraft(userId, userAircraft.getUserAircraftId());
-            }
-            userAircraft.setDefaultAircraft(makeDefault);
-            setAuditFields(userAircraft, false);
-            userAircraftsRepository.save(userAircraft);
+        if (request.getDefaultAircraft()) {
+            clearDefaultAircraft(userId, userAircraft.getUserAircraftId());
         }
+        userAircraft.setDefaultAircraft(request.getDefaultAircraft());
+        userAircraftsRepository.save(userAircraft);
         return toAircraftResponseDto(saved, userAircraft);
     }
 
@@ -115,7 +110,7 @@ public class AircraftService {
     public void deleteAircraftForUser(Integer userId, Integer aircraftId) {
         UserAircrafts userAircraft = getUserAircraftOrThrow(userId, aircraftId);
         userAircraft.setActive(false);
-        setAuditFields(userAircraft, false);
+        setAuditFields(userAircraft, false, userAircraft.getUsers());
         userAircraftsRepository.save(userAircraft);
     }
 
@@ -158,14 +153,17 @@ public class AircraftService {
 
         if (isCreate) {
             aircraft.setCompanies(resolveCompany(request.getCompanyId(), user));
-        } else if (request.getCompanyId() != null) {
-            aircraft.setCompanies(resolveCompany(request.getCompanyId(), null));
+            aircraft.setActive(true);
+            aircraft.setSysCreatedBy(user.getUserName());
+        } else {
+            aircraft.setSysModifiedBy(user.getUserName());
+            if (request.getCompanyId() != null) {
+                aircraft.setCompanies(resolveCompany(request.getCompanyId(), null));
+            }
         }
 
         if (request.getActive() != null) {
             aircraft.setActive(request.getActive());
-        } else if (isCreate) {
-            aircraft.setActive(true);
         }
     }
 
@@ -230,19 +228,10 @@ public class AircraftService {
         }
     }
 
-    private void setAuditFields(Aircraft aircraft, boolean isCreate) {
-        String user = authenticationService.getCurrentUserName();
+    private void setAuditFields(UserAircrafts userAircrafts, boolean isCreate, Users user) {
         if (isCreate) {
-            aircraft.setSysCreatedBy(user);
-        }
-        aircraft.setSysModifiedBy(user);
-    }
-
-    private void setAuditFields(UserAircrafts userAircrafts, boolean isCreate) {
-        String user = authenticationService.getCurrentUserName();
-        if (isCreate) {
-            userAircrafts.setSysCreatedBy(user);
-        }
-        userAircrafts.setSysModifiedBy(user);
+            userAircrafts.setSysCreatedBy(user.getUserName());
+        } else
+            userAircrafts.setSysModifiedBy(user.getUserName());
     }
 }
