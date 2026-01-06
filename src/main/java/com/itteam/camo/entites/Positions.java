@@ -1,137 +1,115 @@
-package com.itteam.camo.entites;
+package com.itteam.camo.entites;// default package
+// Generated 6 Jan 2026, 22:18:37 by Hibernate Tools 5.4.11.Final
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+import static jakarta.persistence.GenerationType.IDENTITY;
+
+@EntityListeners(AuditingEntityListener.class)
 @AllArgsConstructor
 @Builder
 @Entity
 @Table(name = "positions"
-    , catalog = "camo_maintenance"
+        , catalog = "camo_maintenance"
 )
 public class Positions implements java.io.Serializable {
 
-  private int positionId;
-  private String positionName;
-  private String ata;
-  private String sysCreatedBy;
-  private LocalDateTime sysCreatedDate;
-  private String sysModifiedBy;
-  private LocalDateTime sysModifiedDate;
-  private Set<TaskModelPositionPart> taskModelPositionParts = new HashSet<TaskModelPositionPart>(0);
-  private Set<Component> components = new HashSet<Component>(0);
-  private Set<TaskPartPosition> taskPartPositions = new HashSet<TaskPartPosition>(0);
-  private Set<TaskModelPosition> taskModelPositions = new HashSet<TaskModelPosition>(0);
+    private String number;
+    private String name;
+    private String ata;
+    private String sysCreatedBy;
+    @CreatedDate
+    @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
+    private LocalDateTime sysCreatedDate;
+    private String sysModifiedBy;
+    @LastModifiedDate
+    @Column(name = "sys_modified_date", length = 26)
+    private LocalDateTime sysModifiedDate;
+    private Set<Component> components = new HashSet<Component>(0);
 
-  public Positions() {
-  }
+    public Positions() {
+    }
 
-  @Id
-  @Column(name = "position_id", unique = true, nullable = false)
-  public int getPositionId() {
-    return this.positionId;
-  }
+    @Id
+    @GeneratedValue(strategy = IDENTITY)
+    @Column(name = "number", unique = true, nullable = false, length = 50)
+    public String getNumber() {
+        return this.number;
+    }
 
-  public void setPositionId(int positionId) {
-    this.positionId = positionId;
-  }
+    public void setNumber(String number) {
+        this.number = number;
+    }
 
-  @Column(name = "position_name")
-  public String getPositionName() {
-    return this.positionName;
-  }
+    @Column(name = "name", length = 50)
+    public String getName() {
+        return this.name;
+    }
 
-  public void setPositionName(String positionName) {
-    this.positionName = positionName;
-  }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-  @Column(name = "ata")
-  public String getAta() {
-    return this.ata;
-  }
+    @Column(name = "ata", length = 50)
+    public String getAta() {
+        return this.ata;
+    }
 
-  public void setAta(String ata) {
-    this.ata = ata;
-  }
+    public void setAta(String ata) {
+        this.ata = ata;
+    }
 
-  @Column(name = "sys_created_by")
-  public String getSysCreatedBy() {
-    return this.sysCreatedBy;
-  }
+    @Column(name = "sys_created_by")
+    public String getSysCreatedBy() {
+        return this.sysCreatedBy;
+    }
 
-  public void setSysCreatedBy(String sysCreatedBy) {
-    this.sysCreatedBy = sysCreatedBy;
-  }
+    public void setSysCreatedBy(String sysCreatedBy) {
+        this.sysCreatedBy = sysCreatedBy;
+    }
 
-  @Column(name = "sys_created_date", length = 19)
-  public LocalDateTime getSysCreatedDate() {
-    return this.sysCreatedDate;
-  }
+    @Column(name = "sys_created_date", length = 26)
+    public LocalDateTime getSysCreatedDate() {
+        return this.sysCreatedDate;
+    }
 
-  public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
-    this.sysCreatedDate = sysCreatedDate;
-  }
+    public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
+        this.sysCreatedDate = sysCreatedDate;
+    }
 
-  @Column(name = "sys_modified_by")
-  public String getSysModifiedBy() {
-    return this.sysModifiedBy;
-  }
+    @Column(name = "sys_modified_by")
+    public String getSysModifiedBy() {
+        return this.sysModifiedBy;
+    }
 
-  public void setSysModifiedBy(String sysModifiedBy) {
-    this.sysModifiedBy = sysModifiedBy;
-  }
+    public void setSysModifiedBy(String sysModifiedBy) {
+        this.sysModifiedBy = sysModifiedBy;
+    }
 
-  @Column(name = "sys_modified_date", length = 19)
-  public LocalDateTime getSysModifiedDate() {
-    return this.sysModifiedDate;
-  }
+    @Column(name = "sys_modified_date", length = 26)
+    public LocalDateTime getSysModifiedDate() {
+        return this.sysModifiedDate;
+    }
 
-  public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
-    this.sysModifiedDate = sysModifiedDate;
-  }
+    public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
+        this.sysModifiedDate = sysModifiedDate;
+    }
 
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "positions")
-  public Set<TaskModelPositionPart> getTaskModelPositionParts() {
-    return this.taskModelPositionParts;
-  }
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "positions")
+    public Set<Component> getComponents() {
+        return this.components;
+    }
 
-  public void setTaskModelPositionParts(Set<TaskModelPositionPart> taskModelPositionParts) {
-    this.taskModelPositionParts = taskModelPositionParts;
-  }
-
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "positions")
-  public Set<Component> getComponents() {
-    return this.components;
-  }
-
-  public void setComponents(Set<Component> components) {
-    this.components = components;
-  }
-
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "positions")
-  public Set<TaskPartPosition> getTaskPartPositions() {
-    return this.taskPartPositions;
-  }
-
-  public void setTaskPartPositions(Set<TaskPartPosition> taskPartPositions) {
-    this.taskPartPositions = taskPartPositions;
-  }
-
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "positions")
-  public Set<TaskModelPosition> getTaskModelPositions() {
-    return this.taskModelPositions;
-  }
-
-  public void setTaskModelPositions(Set<TaskModelPosition> taskModelPositions) {
-    this.taskModelPositions = taskModelPositions;
-  }
-
+    public void setComponents(Set<Component> components) {
+        this.components = components;
+    }
 }
-
-

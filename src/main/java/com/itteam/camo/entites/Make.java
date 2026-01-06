@@ -27,9 +27,7 @@ public class Make implements java.io.Serializable {
   private Set<TaskModelApplicability> taskModelApplicabilities = new HashSet<TaskModelApplicability>(0);
   private Set<TaskModelPosition> taskModelPositions = new HashSet<TaskModelPosition>(0);
   private Set<AccessPanel> accessPanels = new HashSet<AccessPanel>(0);
-  private Set<Component> components = new HashSet<Component>(0);
   private Set<Model> models = new HashSet<Model>(0);
-  private Set<Part> parts = new HashSet<Part>(0);
   private Set<TaskDefinition> taskDefinitions = new HashSet<TaskDefinition>(0);
   private Set<TaskModelPositionPart> taskModelPositionParts = new HashSet<TaskModelPositionPart>(0);
   private Set<TaskAccessPanel> taskAccessPanels = new HashSet<TaskAccessPanel>(0);
@@ -139,30 +137,12 @@ public class Make implements java.io.Serializable {
   }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "make")
-  public Set<Component> getComponents() {
-    return this.components;
-  }
-
-  public void setComponents(Set<Component> components) {
-    this.components = components;
-  }
-
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "make")
   public Set<Model> getModels() {
     return this.models;
   }
 
   public void setModels(Set<Model> models) {
     this.models = models;
-  }
-
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "make")
-  public Set<Part> getParts() {
-    return this.parts;
-  }
-
-  public void setParts(Set<Part> parts) {
-    this.parts = parts;
   }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "make")

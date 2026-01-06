@@ -29,8 +29,6 @@ public class Model implements java.io.Serializable {
   private Set<TaskAccessPanel> taskAccessPanels = new HashSet<TaskAccessPanel>(0);
   private Set<TaskDefinition> taskDefinitions = new HashSet<TaskDefinition>(0);
   private Set<TaskModelPositionPart> taskModelPositionParts = new HashSet<TaskModelPositionPart>(0);
-  private Set<Component> components = new HashSet<Component>(0);
-  private Set<Part> parts = new HashSet<Part>(0);
   private Set<TaskModelApplicability> taskModelApplicabilities = new HashSet<TaskModelApplicability>(0);
   private Set<TaskModelPosition> taskModelPositions = new HashSet<TaskModelPosition>(0);
 
@@ -154,25 +152,6 @@ public class Model implements java.io.Serializable {
 
   public void setTaskModelPositionParts(Set<TaskModelPositionPart> taskModelPositionParts) {
     this.taskModelPositionParts = taskModelPositionParts;
-  }
-
-
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "model")
-  public Set<Component> getComponents() {
-    return this.components;
-  }
-
-  public void setComponents(Set<Component> components) {
-    this.components = components;
-  }
-
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "model")
-  public Set<Part> getParts() {
-    return this.parts;
-  }
-
-  public void setParts(Set<Part> parts) {
-    this.parts = parts;
   }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "model")
