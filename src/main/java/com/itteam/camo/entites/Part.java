@@ -28,6 +28,7 @@ public class Part implements java.io.Serializable {
     private String makeName;
     private String modelName;
     private String sysCreatedBy;
+    private Integer aircraftId;
     @CreatedDate
     @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
     private LocalDateTime sysCreatedDate;
@@ -76,6 +77,15 @@ public class Part implements java.io.Serializable {
 
     public void setModelName(String modelName) {
         this.modelName = modelName;
+    }
+
+    @Column(name = "aircraft_id")
+    public Integer getAircraftId() {
+        return aircraftId;
+    }
+
+    public void setAircraftId(Integer aircraftId) {
+        this.aircraftId = aircraftId;
     }
 
     @Column(name = "sys_created_by")

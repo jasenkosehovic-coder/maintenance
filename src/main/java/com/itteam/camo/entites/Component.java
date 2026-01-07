@@ -56,6 +56,7 @@ public class Component implements java.io.Serializable {
     private Integer maxCycles;
     private LocalDate maxDate;
     private String maxHours;
+    private String ata;
     private Set<DefectComponent> defectComponents = new HashSet<DefectComponent>(0);
     private Set<ParagraphInformationComp> paragraphInformationComps = new HashSet<ParagraphInformationComp>(0);
     private Set<TaskInitializeComponent> taskInitializeComponents = new HashSet<TaskInitializeComponent>(0);
@@ -326,6 +327,14 @@ public class Component implements java.io.Serializable {
         this.maxHours = maxHours;
     }
 
+    @Column(name = "ata", length = 20)
+    public String getAta() {
+        return this.ata;
+    }
+
+    public void setAta(String ata) {
+        this.ata = ata;
+    }
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "component")
     public Set<DefectComponent> getDefectComponents() {
         return this.defectComponents;

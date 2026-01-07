@@ -26,6 +26,7 @@ public class Positions implements java.io.Serializable {
     private String number;
     private String name;
     private String ata;
+    private Integer aircraftId;
     private String sysCreatedBy;
     @CreatedDate
     @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
@@ -66,6 +67,15 @@ public class Positions implements java.io.Serializable {
 
     public void setAta(String ata) {
         this.ata = ata;
+    }
+
+    @Column(name = "aircraft_id")
+    public Integer getAircraftId() {
+        return aircraftId;
+    }
+
+    public void setAircraftId(Integer aircraftId) {
+        this.aircraftId = aircraftId;
     }
 
     @Column(name = "sys_created_by")
