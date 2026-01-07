@@ -17,6 +17,8 @@ public class LoginData {
     private Integer companyId;
     private Integer userId;
     private String companyName;
+    private byte[] companyPicture;
+    private String companyPictureType;
     private String firstName;
     private String lastName;
     private String mail;

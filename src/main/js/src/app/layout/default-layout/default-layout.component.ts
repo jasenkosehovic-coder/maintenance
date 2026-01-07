@@ -67,4 +67,17 @@ export class DefaultLayoutComponent {
       (!item.children || item.children.length > 0)
     );
   }
+
+  get companyName(): string {
+    return this.authService.getCompanyName();
+  }
+
+  get companyPicture(): string {
+    const raw = this.authService.getCompanyPicture();
+    if (!raw) {
+      return '';
+    }
+    const type = this.authService.getCompanyPictureType() || 'image/jpeg';
+    return raw.startsWith('data:') ? raw : `data:${type};base64,${raw}`;
+  }
 }

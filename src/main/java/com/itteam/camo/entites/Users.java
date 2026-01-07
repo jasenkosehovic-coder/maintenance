@@ -225,7 +225,7 @@ public class Users implements java.io.Serializable {
     this.picture = picture;
   }
 
-  @Column(name = "picture_type", length = 50)
+  @Column(name = "picture_type", length = 10)
   public String getPictureType() {
     return pictureType;
   }

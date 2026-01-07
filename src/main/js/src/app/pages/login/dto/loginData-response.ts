@@ -6,6 +6,8 @@ export interface LoginDataResponse {
   userId: number;
   companyId: number;
   companyName: string;
+  companyPicture: string | null;
+  companyPictureType: string | null;
   firstName: string;
   lastName: string;
   mail: string;

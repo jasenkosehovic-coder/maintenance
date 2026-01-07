@@ -29,6 +29,8 @@ public class Companies implements java.io.Serializable {
     private String mail;
     private String city;
     private Countries country;
+    private byte[] picture;
+    private String pictureType;
     private Set<Aircraft> aircrafts = new HashSet<Aircraft>(0);
     private Set<Users> userses = new HashSet<Users>(0);
 
@@ -142,6 +144,25 @@ public class Companies implements java.io.Serializable {
 
     public void setCity(String city) {
         this.city = city;
+    }
+
+    @Lob
+    @Column(name = "picture")
+    public byte[] getPicture() {
+        return picture;
+    }
+
+    public void setPicture(byte[] picture) {
+        this.picture = picture;
+    }
+
+    @Column(name = "picture_type", length = 10)
+    public String getPictureType() {
+        return pictureType;
+    }
+
+    public void setPictureType(String pictureType) {
+        this.pictureType = pictureType;
     }
 
     @ManyToOne(fetch = FetchType.LAZY)
