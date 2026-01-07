@@ -47,6 +47,13 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'components',
+    loadComponent: () => import('./components/components.component').then(m => m.ComponentsComponent),
+    data: {
+      title: 'Components'
+    },
+  },
+  {
     path: '404',
     loadComponent: () => import('./page404/page404.component').then(m => m.Page404Component),
     data: {

@@ -291,7 +291,7 @@ public class Component implements java.io.Serializable {
         this.replaceComponentSerial = replaceComponentSerial;
     }
 
-    @Column(name = "status", length = 10)
+    @Column(name = "status", length = 20)
     public String getStatus() {
         return this.status;
     }

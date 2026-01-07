@@ -41,7 +41,6 @@ public class UsersController {
   }
 
   @PostMapping
-  @Transactional
   public ResponseEntity<UserResponseDTO> createUser(@RequestBody UserRequestDTO request) {
     LOG.debug("UsersController::createUser:entry:userName={}", request.getUserName());
     Users saved = usersService.createUser(request);
@@ -49,7 +48,6 @@ public class UsersController {
   }
 
   @PutMapping("/{userName}")
-  @Transactional
   public ResponseEntity<UserResponseDTO> updateUser(
       @PathVariable String userName,
       @RequestBody UserRequestDTO request) {
@@ -59,7 +57,6 @@ public class UsersController {
   }
 
   @DeleteMapping("/{userName}")
-  @Transactional
   public ResponseEntity<Void> deleteUser(@PathVariable String userName) {
     LOG.debug("UsersController::deleteUser:entry:userName={}", userName);
     usersService.deleteUser(userName);
@@ -67,7 +64,6 @@ public class UsersController {
   }
 
   @PostMapping("/delete-many")
-  @Transactional
   public ResponseEntity<Void> deleteUsers(@RequestBody List<String> userNames) {
     LOG.debug("UsersController::deleteUsers:entry:count={}", userNames != null ? userNames.size() : 0);
     usersService.deleteUsers(userNames);

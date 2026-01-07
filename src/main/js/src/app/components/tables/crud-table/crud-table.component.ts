@@ -10,6 +10,7 @@ import { IconDirective, IconSetService } from '@coreui/icons-angular';
 import { CrudActionsConfig, CrudFieldConfig, CrudFieldOption, CrudFieldType } from './crud-field-config';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 
 @Component({
@@ -27,7 +28,8 @@ import autoTable from 'jspdf-autotable';
     ModalTitleDirective,
     ButtonCloseDirective,
     ModalBodyComponent,
-    TooltipDirective
+    TooltipDirective,
+    NgSelectModule
   ],
   templateUrl: './crud-table.component.html',
   styleUrls: ['./crud-table.component.scss'],
@@ -750,6 +752,25 @@ export class CrudTableComponent implements AfterViewInit {
       delete this.filters[col];
     } else {
       this.filters[col] = value;
+    }
+    this.onFilterChange();
+  }
+
+  onSelectFilterChange(col: string, value: any): void {
+    if (value === null || value === undefined || value === '') {
+      delete this.filters[col];
+    } else {
+      this.filters[col] = value;
+    }
+    this.onFilterChange();
+  }
+
+  onMultiSelectFilterChange(col: string, value: any): void {
+    const values = this.normalizeToArray(value);
+    if (values.length === 0) {
+      delete this.filters[col];
+    } else {
+      this.filters[col] = values;
     }
     this.onFilterChange();
   }
