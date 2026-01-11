@@ -22,7 +22,13 @@
           [class.row-selected]="isSelectedRow(row)"
           style="cursor: pointer;">
           <td *ngFor="let h of headers">
-            {{ row[h] }}
+            <ng-container *ngIf="isLinkColumn(h); else defaultCell">
+              <ng-container *ngIf="row[h]; else emptyCell">
+                <a [href]="row[h]" target="_blank" rel="noopener" (click)="$event.stopPropagation()">Open</a>
+              </ng-container>
+            </ng-container>
+            <ng-template #defaultCell>{{ row[h] }}</ng-template>
+            <ng-template #emptyCell>-</ng-template>
           </td>
         </tr>
       </tbody>

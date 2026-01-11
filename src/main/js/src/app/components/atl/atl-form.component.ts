@@ -90,6 +90,7 @@ export class AtlFormComponent implements OnInit {
   loadError = '';
   statusMessage = '';
   statusType: 'success' | 'danger' | '' = '';
+  atlDocumentName = '';
 
   ngOnInit(): void {
     this.buildForm();
@@ -104,6 +105,7 @@ export class AtlFormComponent implements OnInit {
       atlNumber: ['000001', Validators.required],
       flightNumber: ['', Validators.required],
       flightDate: ['', Validators.required],
+      atlDocument: [null],
       departure: ['', Validators.required],
       arrival: ['', Validators.required],
       startEngine: ['', Validators.required],
@@ -536,6 +538,7 @@ export class AtlFormComponent implements OnInit {
       atlNumber: saveAtl ? this.atlForm?.get('atlNumber')?.value : '',
       flightNumber: '',
       flightDate: saveAtl ? this.atlForm?.get('flightDate')?.value : '',
+      atlDocument: null,
       departure: '',
       arrival: '',
       startEngine: '',
@@ -623,6 +626,7 @@ export class AtlFormComponent implements OnInit {
       this.atlForm.get('flightDate')?.enable({ emitEvent: false });
       this.atlForm.get('maintenanceEntry')?.enable({ emitEvent: false });
     }
+    this.atlDocumentName = '';
     this.setMaintenanceEntryState(false);
     this.resetDeIcing();
     this.resetDefect();
@@ -1116,6 +1120,28 @@ export class AtlFormComponent implements OnInit {
     }
     const num = Number(value);
     return Number.isFinite(num) ? num : undefined;
+  }
+
+  handleAtlDocumentSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    if (!file) {
+      this.atlForm.get('atlDocument')?.setValue(null);
+      this.atlDocumentName = '';
+      return;
+    }
+
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    const allowedExtensions = new Set(['pdf', 'jpg', 'jpeg']);
+    if (!extension || !allowedExtensions.has(extension)) {
+      this.atlForm.get('atlDocument')?.setValue(null);
+      this.atlDocumentName = '';
+      input.value = '';
+      return;
+    }
+
+    this.atlForm.get('atlDocument')?.setValue(file);
+    this.atlDocumentName = file.name;
   }
 
   private requireDurationEntry(group: AbstractControl): ValidationErrors | null {
