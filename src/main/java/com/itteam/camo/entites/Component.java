@@ -42,6 +42,13 @@ public class Component implements java.io.Serializable {
     private Integer installCycles;
     private LocalDate installDate;
     private String installHours;
+    private Boolean active;
+    private String replaceComponentSerial;
+    private String status;
+    private Integer maxCycles;
+    private LocalDate maxDate;
+    private String maxHours;
+    private String ata;
     private String sysCreatedBy;
     @CreatedDate
     @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
@@ -50,13 +57,6 @@ public class Component implements java.io.Serializable {
     @LastModifiedDate
     @Column(name = "sys_modified_date", length = 26)
     private LocalDateTime sysModifiedDate;
-    private Boolean active;
-    private String replaceComponentSerial;
-    private String status;
-    private Integer maxCycles;
-    private LocalDate maxDate;
-    private String maxHours;
-    private String ata;
     private Set<DefectComponent> defectComponents = new HashSet<DefectComponent>(0);
     private Set<ParagraphInformationComp> paragraphInformationComps = new HashSet<ParagraphInformationComp>(0);
     private Set<TaskInitializeComponent> taskInitializeComponents = new HashSet<TaskInitializeComponent>(0);
@@ -100,7 +100,7 @@ public class Component implements java.io.Serializable {
     }
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "part_number")
+    @JoinColumn(name = "part_id")
     public Part getPart() {
         return this.part;
     }
@@ -110,7 +110,7 @@ public class Component implements java.io.Serializable {
     }
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "position_number")
+    @JoinColumn(name = "position_id")
     public Positions getPositions() {
         return this.positions;
     }

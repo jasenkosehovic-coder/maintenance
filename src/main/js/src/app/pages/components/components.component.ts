@@ -7,19 +7,21 @@ import { AuthService } from '../../auth/shared/auth.service';
 import { forkJoin } from 'rxjs';
 
 interface PartOptionResponse {
-  id: string;
+  id: number;
   name: string | null;
+  aircraftId: number | null;
 }
 
 interface PositionOptionResponse {
-  id: string;
+  id: number;
   name: string | null;
+  aircraftId: number | null;
 }
 
 interface ComponentResponse {
   componentId: number;
-  partNumber: string | null;
-  positionNumber: string | null;
+  partId: number | null;
+  positionId: number | null;
   serialNumber: string;
   makeName?: string | null;
   modelName?: string | null;
@@ -41,8 +43,8 @@ interface ComponentResponse {
 }
 
 interface ComponentRequest {
-  partNumber: string | null;
-  positionNumber: string | null;
+  partId: number | null;
+  positionId: number | null;
   aircraftId: number | null;
   serialNumber: string;
   makeName: string | null;
@@ -75,8 +77,8 @@ interface ComponentRequest {
 })
 export class ComponentsComponent {
   headers = [
-    'partNumber',
-    'positionNumber',
+    'partId',
+    'positionId',
     'serialNumber',
     'name',
     'makeName',
@@ -98,8 +100,8 @@ export class ComponentsComponent {
   ];
 
   filter = [
-    'partNumber',
-    'positionNumber',
+    'partId',
+    'positionId',
     'serialNumber',
     'name',
     'makeName',
@@ -131,7 +133,7 @@ export class ComponentsComponent {
 
   fields: CrudFieldConfig[] = [
     {
-      key: 'partNumber',
+      key: 'partId',
       label: 'Part',
       type: 'select',
       visible: true,
@@ -141,7 +143,7 @@ export class ComponentsComponent {
       requiredMessage: 'Part is required.'
     },
     {
-      key: 'positionNumber',
+      key: 'positionId',
       label: 'Position',
       type: 'select',
       visible: true,
@@ -370,22 +372,24 @@ export class ComponentsComponent {
   }
 
   private loadOptions() {
-    const partRequest = this.http.get<PartOptionResponse[]>(`${environment.apiUrl}/parts`);
-    const positionRequest = this.http.get<PositionOptionResponse[]>(`${environment.apiUrl}/positions`);
+    const selectedAircraftId = this.authService.getSelectedAircraftId();
+    const query = selectedAircraftId ? `?aircraftId=${selectedAircraftId}` : '';
+    const partRequest = this.http.get<PartOptionResponse[]>(`${environment.apiUrl}/parts${query}`);
+    const positionRequest = this.http.get<PositionOptionResponse[]>(`${environment.apiUrl}/positions${query}`);
     forkJoin([partRequest, positionRequest]).subscribe(([parts, positions]) => {
       const partOptions = parts.map(part => ({
-        label: part.name ? `${part.id} - ${part.name}` : part.id,
+        label: part.name || String(part.id),
         value: part.id
       }));
       const positionOptions = positions.map(position => ({
-        label: position.name ? `${position.id} - ${position.name}` : position.id,
+        label: position.name || String(position.id),
         value: position.id
       }));
-      const partField = this.fields.find(field => field.key === 'partNumber');
+      const partField = this.fields.find(field => field.key === 'partId');
       if (partField) {
         partField.options = partOptions;
       }
-      const positionField = this.fields.find(field => field.key === 'positionNumber');
+      const positionField = this.fields.find(field => field.key === 'positionId');
       if (positionField) {
         positionField.options = positionOptions;
       }
@@ -394,8 +398,8 @@ export class ComponentsComponent {
 
   private toRequest(row: any): ComponentRequest {
     return {
-      partNumber: row.partNumber ?? null,
-      positionNumber: row.positionNumber ?? null,
+      partId: row.partId ?? null,
+      positionId: row.positionId ?? null,
       aircraftId: this.authService.getSelectedAircraftId(),
       serialNumber: row.serialNumber,
       makeName: row.makeName || null,

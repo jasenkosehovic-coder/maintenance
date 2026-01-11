@@ -11,8 +11,8 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class ComponentRequestDTO {
 
-  private String partNumber;
-  private String positionNumber;
+  private Integer partId;
+  private Integer positionId;
   private Integer aircraftId;
   private String serialNumber;
   private String makeName;

@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class PositionOptionDTO {
 
-  private String id;
+  private Integer id;
   private String name;
+  private Integer aircraftId;
 }

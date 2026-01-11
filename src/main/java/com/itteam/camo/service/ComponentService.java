@@ -112,8 +112,8 @@ public class ComponentService {
     if (request.getAircraftId() != null) {
       component.setAircraft(resolveAircraft(request.getAircraftId()));
     }
-    component.setPart(resolvePart(request.getPartNumber()));
-    component.setPositions(resolvePosition(request.getPositionNumber()));
+    component.setPart(resolvePart(request.getPartId()));
+    component.setPositions(resolvePosition(request.getPositionId()));
 
     if (isCreate) {
       component.setUsers(user);
@@ -129,20 +129,20 @@ public class ComponentService {
     }
   }
 
-  private Part resolvePart(String partNumber) {
-    if (isBlank(partNumber)) {
+  private Part resolvePart(Integer partId) {
+    if (partId == null) {
       return null;
     }
-    return partRepository.findById(partNumber)
-        .orElseThrow(() -> new BadRequestException("Part not found: " + partNumber));
+    return partRepository.findById(partId)
+        .orElseThrow(() -> new BadRequestException("Part not found: " + partId));
   }
 
-  private Positions resolvePosition(String positionNumber) {
-    if (isBlank(positionNumber)) {
+  private Positions resolvePosition(Integer positionId) {
+    if (positionId == null) {
       return null;
     }
-    return positionsRepository.findById(positionNumber)
-        .orElseThrow(() -> new BadRequestException("Position not found: " + positionNumber));
+    return positionsRepository.findById(positionId)
+        .orElseThrow(() -> new BadRequestException("Position not found: " + positionId));
   }
 
   private Aircraft resolveAircraft(Integer aircraftId) {
@@ -166,12 +166,12 @@ public class ComponentService {
   }
 
   private ComponentResponseDTO toComponentResponseDto(Component component) {
-    String partNumber = component.getPart() != null ? component.getPart().getNumber() : null;
-    String positionNumber = component.getPositions() != null ? component.getPositions().getNumber() : null;
+    Integer partId = component.getPart() != null ? component.getPart().getPartId() : null;
+    Integer positionId = component.getPositions() != null ? component.getPositions().getPositionId() : null;
     return new ComponentResponseDTO(
         component.getComponentId(),
-        partNumber,
-        positionNumber,
+        partId,
+        positionId,
         component.getSerialNumber(),
         component.getMakeName(),
         component.getModelName(),

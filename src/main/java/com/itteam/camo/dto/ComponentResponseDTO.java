@@ -12,8 +12,8 @@ import java.time.LocalDate;
 public class ComponentResponseDTO {
 
   private Integer componentId;
-  private String partNumber;
-  private String positionNumber;
+  private Integer partId;
+  private Integer positionId;
   private String serialNumber;
   private String makeName;
   private String modelName;

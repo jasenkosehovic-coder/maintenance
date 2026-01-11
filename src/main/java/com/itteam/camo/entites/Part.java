@@ -23,12 +23,13 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 )
 public class Part implements java.io.Serializable {
 
-    private String number;
+    private Integer partId;
+    private String description;
     private String name;
     private String makeName;
     private String modelName;
-    private String sysCreatedBy;
     private Integer aircraftId;
+    private String sysCreatedBy;
     @CreatedDate
     @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
     private LocalDateTime sysCreatedDate;
@@ -43,16 +44,25 @@ public class Part implements java.io.Serializable {
 
     @Id
     @GeneratedValue(strategy = IDENTITY)
-    @Column(name = "number", unique = true, nullable = false, length = 50)
-    public String getNumber() {
-        return this.number;
+    @Column(name = "part_id", unique = true, nullable = false)
+    public Integer getPartId() {
+        return partId;
     }
 
-    public void setNumber(String number) {
-        this.number = number;
+    public void setPartId(Integer partId) {
+        this.partId = partId;
     }
 
-    @Column(name = "name", length = 65535)
+    @Column(name = "description", length = 255)
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    @Column(name = "name", length = 50, nullable = false)
     public String getName() {
         return this.name;
     }

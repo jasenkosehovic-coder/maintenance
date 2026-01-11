@@ -7,7 +7,9 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface PartRepository extends JpaRepository<Part, String> {
+public interface PartRepository extends JpaRepository<Part, Integer> {
 
-  List<Part> findAllByOrderByNumberAsc();
+  List<Part> findAllByOrderByPartIdAsc();
+
+  List<Part> findByAircraftIdOrAircraftIdIsNullOrderByNameAsc(Integer aircraftId);
 }

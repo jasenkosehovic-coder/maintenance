@@ -23,7 +23,8 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 )
 public class Positions implements java.io.Serializable {
 
-    private String number;
+    private Integer positionId;
+    private String description;
     private String name;
     private String ata;
     private Integer aircraftId;
@@ -42,16 +43,25 @@ public class Positions implements java.io.Serializable {
 
     @Id
     @GeneratedValue(strategy = IDENTITY)
-    @Column(name = "number", unique = true, nullable = false, length = 50)
-    public String getNumber() {
-        return this.number;
+    @Column(name = "position_id", unique = true, nullable = false)
+    public Integer getPositionId() {
+        return positionId;
     }
 
-    public void setNumber(String number) {
-        this.number = number;
+    public void setPositionId(Integer positionId) {
+        this.positionId = positionId;
     }
 
-    @Column(name = "name", length = 50)
+    @Column(name = "description", length = 255)
+    public String getDescription() {
+        return this.description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    @Column(name = "name", length = 50, nullable = false)
     public String getName() {
         return this.name;
     }
