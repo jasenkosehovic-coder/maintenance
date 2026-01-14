@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface PositionsRepository extends JpaRepository<Positions, Integer> {
 
-  List<Positions> findAllByOrderByPositionIdAsc();
-
   List<Positions> findByAircraftIdOrAircraftIdIsNullOrderByNameAsc(Integer aircraftId);
+
+  List<Positions> findByAircraftIdOrAircraftIdIsNullAndActiveTrueOrderByNameAsc(Integer aircraftId);
 }

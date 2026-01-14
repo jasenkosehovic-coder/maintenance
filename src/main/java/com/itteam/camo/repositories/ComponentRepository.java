@@ -12,5 +12,7 @@ public interface ComponentRepository extends JpaRepository<Component, Integer> {
 
   List<Component> findByUsers_UserIdAndActiveTrueOrderBySerialNumberAsc(Integer userId);
 
+  List<Component> findByUsers_UserIdOrderBySerialNumberAsc(Integer userId);
+
   Optional<Component> findByComponentIdAndUsers_UserId(Integer componentId, Integer userId);
 }

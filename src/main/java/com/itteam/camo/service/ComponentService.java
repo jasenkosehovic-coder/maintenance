@@ -50,7 +50,7 @@ public class ComponentService {
     }
 
     public List<ComponentResponseDTO> findActiveComponentsByUserId(Integer userId) {
-        return componentRepository.findByUsers_UserIdAndActiveTrueOrderBySerialNumberAsc(userId)
+        return componentRepository.findByUsers_UserIdOrderBySerialNumberAsc(userId)
                 .stream()
                 .map(this::toComponentResponseDto)
                 .toList();

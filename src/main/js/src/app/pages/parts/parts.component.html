@@ -1,0 +1,15 @@
+<crud-table
+  [headers]="headers"
+  [data]="parts"
+  [filterableColumns]="filter"
+  [fields]="fields"
+  [actions]="actions"
+  [externalDelete]="true"
+  [externalSave]="true"
+  [idField]="'partId'"
+  exportName="Parts table export"
+  (add)="onAdd($event)"
+  (edit)="onEdit($event)"
+  (delete)="onDelete($event)"
+  (deleteMany)="onDeleteMany($event)">
+</crud-table>

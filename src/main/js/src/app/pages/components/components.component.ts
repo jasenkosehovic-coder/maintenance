@@ -374,8 +374,8 @@ export class ComponentsComponent {
   private loadOptions() {
     const selectedAircraftId = this.authService.getSelectedAircraftId();
     const query = selectedAircraftId ? `?aircraftId=${selectedAircraftId}` : '';
-    const partRequest = this.http.get<PartOptionResponse[]>(`${environment.apiUrl}/parts${query}`);
-    const positionRequest = this.http.get<PositionOptionResponse[]>(`${environment.apiUrl}/positions${query}`);
+    const partRequest = this.http.get<PartOptionResponse[]>(`${environment.apiUrl}/parts/options${query}`);
+    const positionRequest = this.http.get<PositionOptionResponse[]>(`${environment.apiUrl}/positions/options${query}`);
     forkJoin([partRequest, positionRequest]).subscribe(([parts, positions]) => {
       const partOptions = parts.map(part => ({
         label: part.name || String(part.id),

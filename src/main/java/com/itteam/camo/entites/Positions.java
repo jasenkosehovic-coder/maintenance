@@ -36,6 +36,7 @@ public class Positions implements java.io.Serializable {
     @LastModifiedDate
     @Column(name = "sys_modified_date", length = 26)
     private LocalDateTime sysModifiedDate;
+    private boolean active;
     private Set<Component> components = new HashSet<Component>(0);
 
     public Positions() {
@@ -122,6 +123,15 @@ public class Positions implements java.io.Serializable {
 
     public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
         this.sysModifiedDate = sysModifiedDate;
+    }
+
+    @Column(name = "active", columnDefinition = "TINYINT(1) DEFAULT 1")
+    public boolean isActive() {
+        return this.active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "positions")
