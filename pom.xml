@@ -78,6 +78,7 @@
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-webmvc</artifactId>
+			<version>6.3.0</version>
 		</dependency>
 		<!-- Excel i Jasper -->
 		<dependency>
@@ -93,7 +94,7 @@
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports</artifactId>
-			<version>6.20.6</version>
+			<version>7.1.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.hibernate</groupId>
