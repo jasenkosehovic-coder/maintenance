@@ -1,0 +1,432 @@
+import { Component } from '@angular/core';
+import { CrudTableComponent } from '../../components/tables/crud-table/crud-table.component';
+import { CrudActionsConfig, CrudFieldConfig } from '../../components/tables/crud-table/crud-field-config';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
+import { AuthService } from '../../auth/shared/auth.service';
+import { forkJoin } from 'rxjs';
+
+interface PartOptionResponse {
+  id: number;
+  name: string | null;
+  aircraftId: number | null;
+}
+
+interface PositionOptionResponse {
+  id: number;
+  name: string | null;
+  aircraftId: number | null;
+}
+
+interface ComponentResponse {
+  componentId: number;
+  partId: number | null;
+  positionId: number | null;
+  serialNumber: string;
+  makeName?: string | null;
+  modelName?: string | null;
+  parentPartNumber?: string | null;
+  parentSerialNumber?: string | null;
+  manufacturingDate?: string | null;
+  name?: string | null;
+  totalCycles?: number | null;
+  totalHours?: string | null;
+  installCycles?: number | null;
+  installDate?: string | null;
+  installHours?: string | null;
+  active?: boolean | null;
+  status?: string | null;
+  maxCycles?: number | null;
+  maxDate?: string | null;
+  maxHours?: string | null;
+  ata?: string | null;
+}
+
+interface ComponentRequest {
+  partId: number | null;
+  positionId: number | null;
+  aircraftId: number | null;
+  serialNumber: string;
+  makeName: string | null;
+  modelName: string | null;
+  parentPartNumber: string | null;
+  parentSerialNumber: string | null;
+  manufacturingDate: string | null;
+  name: string | null;
+  totalCycles: number | null;
+  totalHours: string | null;
+  installCycles: number | null;
+  installDate: string | null;
+  installHours: string | null;
+  active: boolean | null;
+  status: string | null;
+  maxCycles: number | null;
+  maxDate: string | null;
+  maxHours: string | null;
+  ata: string | null;
+}
+
+@Component({
+  selector: 'app-components',
+  standalone: true,
+  imports: [
+    CrudTableComponent
+  ],
+  templateUrl: './components.component.html',
+  styleUrl: './components.component.scss',
+})
+export class ComponentsComponent {
+  headers = [
+    'partId',
+    'positionId',
+    'serialNumber',
+    'name',
+    'makeName',
+    'modelName',
+    'parentPartNumber',
+    'parentSerialNumber',
+    'manufacturingDate',
+    'installDate',
+    'installCycles',
+    'installHours',
+    'totalCycles',
+    'totalHours',
+    'maxCycles',
+    'maxHours',
+    'maxDate',
+    'status',
+    'ata',
+    'active'
+  ];
+
+  filter = [
+    'partId',
+    'positionId',
+    'serialNumber',
+    'name',
+    'makeName',
+    'modelName',
+    'parentPartNumber',
+    'parentSerialNumber',
+    'manufacturingDate',
+    'installDate',
+    'installCycles',
+    'installHours',
+    'totalCycles',
+    'totalHours',
+    'maxCycles',
+    'maxHours',
+    'maxDate',
+    'status',
+    'ata',
+    'active'
+  ];
+
+  components: any[] = [];
+
+  actions: CrudActionsConfig = {
+    add: true,
+    edit: true,
+    delete: true,
+    export: true
+  };
+
+  fields: CrudFieldConfig[] = [
+    {
+      key: 'partId',
+      label: 'Part',
+      type: 'select',
+      visible: true,
+      required: true,
+      options: [],
+      placeholder: 'Select part',
+      requiredMessage: 'Part is required.'
+    },
+    {
+      key: 'positionId',
+      label: 'Position',
+      type: 'select',
+      visible: true,
+      options: [],
+      placeholder: 'Select position'
+    },
+    {
+      key: 'serialNumber',
+      label: 'Serial Number',
+      type: 'text',
+      visible: true,
+      required: true,
+      placeholder: 'Serial number',
+      requiredMessage: 'Serial number is required.'
+    },
+    {
+      key: 'name',
+      label: 'Name',
+      type: 'text',
+      visible: true,
+      placeholder: 'Component name'
+    },
+    {
+      key: 'makeName',
+      label: 'Make Name',
+      type: 'text',
+      visible: true,
+      placeholder: 'Make name'
+    },
+    {
+      key: 'modelName',
+      label: 'Model Name',
+      type: 'text',
+      visible: true,
+      placeholder: 'Model name'
+    },
+    {
+      key: 'parentPartNumber',
+      label: 'Parent Part Number',
+      type: 'text',
+      visible: true,
+      placeholder: 'Parent part number'
+    },
+    {
+      key: 'parentSerialNumber',
+      label: 'Parent Serial Number',
+      type: 'text',
+      visible: true,
+      placeholder: 'Parent serial number'
+    },
+    {
+      key: 'manufacturingDate',
+      label: 'Manufacturing Date',
+      type: 'date',
+      visible: true,
+      placeholder: 'YYYY-MM-DD'
+    },
+    {
+      key: 'installDate',
+      label: 'Install Date',
+      type: 'date',
+      visible: true,
+      placeholder: 'YYYY-MM-DD'
+    },
+    {
+      key: 'installCycles',
+      label: 'Install Cycles',
+      type: 'number',
+      visible: true,
+      min: 0,
+      placeholder: 'Install cycles'
+    },
+    {
+      key: 'installHours',
+      label: 'Install Hours',
+      type: 'text',
+      visible: true,
+      placeholder: 'HH:MM format',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,5}:[0-5]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'totalCycles',
+      label: 'Total Cycles',
+      type: 'number',
+      visible: true,
+      min: 0,
+      placeholder: 'Total cycles'
+    },
+    {
+      key: 'totalHours',
+      label: 'Total Hours',
+      type: 'text',
+      visible: true,
+      placeholder: 'HH:MM format',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,5}:[0-5]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'maxCycles',
+      label: 'Max Cycles',
+      type: 'number',
+      visible: true,
+      min: 0,
+      placeholder: 'Max cycles'
+    },
+    {
+      key: 'maxHours',
+      label: 'Max Hours',
+      type: 'text',
+      visible: true,
+      placeholder: 'HH:MM format',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,5}:[0-5]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'maxDate',
+      label: 'Max Date',
+      type: 'date',
+      visible: true,
+      placeholder: 'YYYY-MM-DD'
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      type: 'select',
+      visible: true,
+      required: true,
+      options: [
+        { label: 'Installed', value: 'INSTALLED' },
+        { label: 'Not Installed', value: 'NOT_INSTALLED' },
+        { label: 'In Stock', value: 'IN_STOCK' }
+      ],
+      placeholder: 'Select status',
+      requiredMessage: 'Status is required.'
+    },
+    {
+      key: 'ata',
+      label: 'ATA',
+      type: 'text',
+      visible: true,
+      placeholder: 'ATA'
+    },
+    {
+      key: 'active',
+      label: 'Active',
+      type: 'boolean',
+      visible: true,
+      defaultValue: true
+    }
+  ];
+
+  constructor(private http: HttpClient, private authService: AuthService) { }
+
+  ngOnInit() {
+    this.loadOptions();
+    this.loadComponents();
+  }
+
+  loadComponents() {
+    const userId = this.authService.getUserId();
+    if (!userId) {
+      this.components = [];
+      return;
+    }
+    this.http.get<ComponentResponse[]>(`${environment.apiUrl}/components/user/${userId}`).subscribe(res => {
+      this.components = res;
+    });
+  }
+
+  onAdd(row: any) {
+    const userId = this.authService.getUserId();
+    if (!userId) {
+      return;
+    }
+    const payload = this.toRequest(row);
+    this.http.post<ComponentResponse>(`${environment.apiUrl}/components/user/${userId}`, payload).subscribe({
+      next: () => this.loadComponents()
+    });
+  }
+
+  onEdit(row: any) {
+    const userId = this.authService.getUserId();
+    if (!userId || !row?.componentId) {
+      return;
+    }
+    const payload = this.toRequest(row);
+    this.http.put<ComponentResponse>(`${environment.apiUrl}/components/user/${userId}/${row.componentId}`, payload).subscribe({
+      next: () => this.loadComponents()
+    });
+  }
+
+  onDelete(row: any) {
+    const userId = this.authService.getUserId();
+    if (!userId || !row?.componentId) {
+      return;
+    }
+    this.http.delete(`${environment.apiUrl}/components/user/${userId}/${row.componentId}`).subscribe({
+      next: () => this.loadComponents()
+    });
+  }
+
+  onDeleteMany(rows: any[]) {
+    const userId = this.authService.getUserId();
+    if (!userId || !rows || rows.length === 0) {
+      return;
+    }
+    const deletions = rows
+      .map(row => row?.componentId)
+      .filter((componentId: number | undefined) => !!componentId)
+      .map((componentId: number) =>
+        this.http.delete(`${environment.apiUrl}/components/user/${userId}/${componentId}`)
+      );
+    if (deletions.length === 0) {
+      return;
+    }
+    forkJoin(deletions).subscribe({
+      next: () => this.loadComponents()
+    });
+  }
+
+  private loadOptions() {
+    const selectedAircraftId = this.authService.getSelectedAircraftId();
+    const query = selectedAircraftId ? `?aircraftId=${selectedAircraftId}` : '';
+    const partRequest = this.http.get<PartOptionResponse[]>(`${environment.apiUrl}/parts${query}`);
+    const positionRequest = this.http.get<PositionOptionResponse[]>(`${environment.apiUrl}/positions${query}`);
+    forkJoin([partRequest, positionRequest]).subscribe(([parts, positions]) => {
+      const partOptions = parts.map(part => ({
+        label: part.name || String(part.id),
+        value: part.id
+      }));
+      const positionOptions = positions.map(position => ({
+        label: position.name || String(position.id),
+        value: position.id
+      }));
+      const partField = this.fields.find(field => field.key === 'partId');
+      if (partField) {
+        partField.options = partOptions;
+      }
+      const positionField = this.fields.find(field => field.key === 'positionId');
+      if (positionField) {
+        positionField.options = positionOptions;
+      }
+    });
+  }
+
+  private toRequest(row: any): ComponentRequest {
+    return {
+      partId: row.partId ?? null,
+      positionId: row.positionId ?? null,
+      aircraftId: this.authService.getSelectedAircraftId(),
+      serialNumber: row.serialNumber,
+      makeName: row.makeName || null,
+      modelName: row.modelName || null,
+      parentPartNumber: row.parentPartNumber || null,
+      parentSerialNumber: row.parentSerialNumber || null,
+      manufacturingDate: row.manufacturingDate || null,
+      name: row.name || null,
+      totalCycles: this.toNumberOrNull(row.totalCycles),
+      totalHours: row.totalHours || null,
+      installCycles: this.toNumberOrNull(row.installCycles),
+      installDate: row.installDate || null,
+      installHours: row.installHours || null,
+      active: row.active ?? true,
+      status: row.status || null,
+      maxCycles: this.toNumberOrNull(row.maxCycles),
+      maxDate: row.maxDate || null,
+      maxHours: row.maxHours || null,
+      ata: row.ata || null
+    };
+  }
+
+  private toNumberOrNull(value: any): number | null {
+    if (value === null || value === undefined || value === '') {
+      return null;
+    }
+    const num = Number(value);
+    return Number.isNaN(num) ? null : num;
+  }
+}

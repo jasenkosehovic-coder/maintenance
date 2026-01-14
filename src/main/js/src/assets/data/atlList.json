@@ -1,5 +1,5 @@
 [
-  { "id": 1, "type": "MNT", "ATL number": "ATL-001", "date": "2025-12-01", "note": "Scheduled check" },
+  { "id": 1, "type": "MNT", "ATL number": "ATL-001", "date": "2025-12-01", "atlDocument": "assets/data/atl-documents/ATL-001.pdf", "note": "Scheduled check" },
   { "id": 2, "type": "FLY", "ATL number": "ATL-002", "date": "2025-12-02", "note": "Post-flight inspection" },
   { "id": 3, "type": "MNT", "ATL number": "ATL-003", "date": "2025-12-03", "note": "Component replacement" },
   { "id": 4, "type": "FLY", "ATL number": "ATL-004", "date": "2025-12-04", "note": "Routine line check" },

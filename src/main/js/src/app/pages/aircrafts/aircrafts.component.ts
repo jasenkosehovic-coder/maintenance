@@ -211,7 +211,8 @@ export class AircraftsComponent {
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
-      pattern: '^[1-9]\\d{0,4}:[0-5]\\d$',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,5}:[0-5]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
@@ -236,7 +237,8 @@ export class AircraftsComponent {
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
-      pattern: '^[1-9]\\d{0,4}:[0-5]\\d$',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,5}:[0-5]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
 
@@ -262,7 +264,8 @@ export class AircraftsComponent {
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
-      pattern: '^[1-9]\\d{0,4}:[0-5]\\d$',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,5}:[0-5]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },

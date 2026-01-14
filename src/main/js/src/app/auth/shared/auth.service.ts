@@ -101,6 +101,8 @@ export class AuthService {
 
     sessionStorage.setItem('companyId', response.companyId?.toString() ?? '');
     sessionStorage.setItem('companyName', response.companyName ?? '');
+    sessionStorage.setItem('companyPicture', response.companyPicture ?? '');
+    sessionStorage.setItem('companyPictureType', response.companyPictureType ?? '');
     sessionStorage.setItem('firstName', response.firstName ?? '');
     sessionStorage.setItem('lastName', response.lastName ?? '');
     sessionStorage.setItem('mail', response.mail ?? '');
@@ -145,6 +147,8 @@ export class AuthService {
 
     sessionStorage.removeItem('companyId');
     sessionStorage.removeItem('companyName');
+    sessionStorage.removeItem('companyPicture');
+    sessionStorage.removeItem('companyPictureType');
     sessionStorage.removeItem('firstName');
     sessionStorage.removeItem('lastName');
     sessionStorage.removeItem('mail');
@@ -289,6 +293,14 @@ export class AuthService {
 
   getCompanyName(): string {
     return sessionStorage.getItem('companyName') ?? '';
+  }
+
+  getCompanyPicture(): string {
+    return sessionStorage.getItem('companyPicture') ?? '';
+  }
+
+  getCompanyPictureType(): string {
+    return sessionStorage.getItem('companyPictureType') ?? '';
   }
 
   getFirstName(): string {

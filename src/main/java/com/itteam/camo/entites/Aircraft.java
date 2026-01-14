@@ -116,7 +116,7 @@ public class Aircraft implements java.io.Serializable {
     this.serial = serial;
   }
 
-  @Column(name = "aircraft_status", length = 20)
+  @Column(name = "status", length = 20)
   public String getAircraftStatus() {
     return this.aircraftStatus;
   }

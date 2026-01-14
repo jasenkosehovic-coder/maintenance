@@ -32,6 +32,16 @@
               </div>
             </div>
             <div class="col-md-3">
+              <label cFormLabel for="atlDocument">ATL document</label>
+              <div class="input-group">
+                <input cFormControl id="atlDocument" type="text" [value]="atlDocumentName" readonly
+                  placeholder="PDF or JPG">
+                <button cButton color="secondary" type="button" (click)="atlDocumentInput.click()">Browse</button>
+              </div>
+              <input #atlDocumentInput type="file" class="d-none" accept=".pdf,.jpg,.jpeg"
+                (change)="handleAtlDocumentSelected($event)">
+            </div>
+            <div class="col-md-3">
               <label cFormLabel for="flightNumber">Flight number *</label>
               <input cFormControl id="flightNumber" type="text" formControlName="flightNumber" required
                 [class.is-invalid]="isInvalid('flightNumber')">

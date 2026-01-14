@@ -14,19 +14,19 @@ import { AtlPrefillService } from '../../components/atl/atl-prefill.service';
   templateUrl: './atl.component.html',
 })
 export class AtlComponent {
-  headers = ['id', 'type', 'ATL number', 'date', 'note'];
+  headers = ['id', 'type', 'ATL number', 'date', 'atlDocument', 'note'];
   atlHeaderLabels: Record<string, string> = {
     id: 'id',
     type: 'Type',
     'ATL number': 'ATL number',
     date: 'Date',
+    atlDocument: 'Document',
     note: 'Note'
   };
   atlRows: any[] = [];
   atlDetailsRows: any[] = [];
   selectedAtlRow: any | null = null;
   detailsHeaders = [
-    'id',
     'flightNumber',
     'flightType',
     'departure',
@@ -61,7 +61,7 @@ export class AtlComponent {
       key: 'id',
       label: 'id',
       type: 'number',
-      visible: true,
+      visible: false,
       required: true,
       readOnly: true,
       generalErrorMessage: 'Invalid ID value.'

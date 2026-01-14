@@ -22,6 +22,7 @@ export class SimpleTableComponent {
   @Input() exportName: string = 'Table Export';
   @Input() enableExports: boolean = true;
   @Input() headerLabels: Record<string, string> = {};
+  @Input() linkColumns: string[] = [];
   @Output() rowClick = new EventEmitter<any>();
   pageSize = 5;
   currentPage = 1;
@@ -115,6 +116,10 @@ export class SimpleTableComponent {
 
   getHeaderLabel(key: string): string {
     return this.headerLabels[key] ?? key;
+  }
+
+  isLinkColumn(key: string): boolean {
+    return this.linkColumns.includes(key);
   }
 
   onPageSizeChange(value: string): void {

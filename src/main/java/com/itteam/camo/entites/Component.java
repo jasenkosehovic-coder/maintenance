@@ -1,263 +1,364 @@
-package com.itteam.camo.entites;
+package com.itteam.camo.entites;// default package
+// Generated 6 Jan 2026, 22:18:37 by Hibernate Tools 5.4.11.Final
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+import static jakarta.persistence.GenerationType.IDENTITY;
+
+@EntityListeners(AuditingEntityListener.class)
 @AllArgsConstructor
 @Builder
 @Entity
 @Table(name = "component"
-    , catalog = "camo_maintenance"
+        , catalog = "camo_maintenance"
 )
 public class Component implements java.io.Serializable {
 
-  private int componentId;
-  private Aircraft aircraft;
-  private Make make;
-  private Model model;
-  private Part partByPartId;
-  private Part partByParentPartId;
-  private Positions positions;
-  private String serial;
-  private String parentSerial;
-  private LocalDate manufacturingDate;
-  private String note;
-  private Integer totalCycles;
-  private Float totalHours;
-  private Integer installCycles;
-  private LocalDate installDate;
-  private Float installHours;
-  private String sysCreatedBy;
-  private LocalDateTime sysCreatedDate;
-  private String sysModifiedBy;
-  private LocalDateTime sysModifiedDate;
-  private Set<DefectComponent> defectComponents = new HashSet<DefectComponent>(0);
-  private Set<ParagraphInformationComp> paragraphInformationComps = new HashSet<ParagraphInformationComp>(0);
-  private Set<TaskInitializeComponent> taskInitializeComponents = new HashSet<TaskInitializeComponent>(0);
+    private Integer componentId;
+    private Aircraft aircraft;
+    private Companies companies;
+    private Part part;
+    private Positions positions;
+    private Users users;
+    private String serialNumber;
+    private String makeName;
+    private String modelName;
+    private String parentPartNumber;
+    private String parentSerialNumber;
+    private LocalDate manufacturingDate;
+    private String name;
+    private Integer totalCycles;
+    private String totalHours;
+    private Integer installCycles;
+    private LocalDate installDate;
+    private String installHours;
+    private Boolean active;
+    private String replaceComponentSerial;
+    private String status;
+    private Integer maxCycles;
+    private LocalDate maxDate;
+    private String maxHours;
+    private String ata;
+    private String sysCreatedBy;
+    @CreatedDate
+    @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
+    private LocalDateTime sysCreatedDate;
+    private String sysModifiedBy;
+    @LastModifiedDate
+    @Column(name = "sys_modified_date", length = 26)
+    private LocalDateTime sysModifiedDate;
+    private Set<DefectComponent> defectComponents = new HashSet<DefectComponent>(0);
+    private Set<ParagraphInformationComp> paragraphInformationComps = new HashSet<ParagraphInformationComp>(0);
+    private Set<TaskInitializeComponent> taskInitializeComponents = new HashSet<TaskInitializeComponent>(0);
 
-  public Component() {
-  }
+    public Component() {
+    }
 
-  @Id
-  @Column(name = "component_id", unique = true, nullable = false)
-  public int getComponentId() {
-    return this.componentId;
-  }
+    public Component(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
 
-  public void setComponentId(int componentId) {
-    this.componentId = componentId;
-  }
+    @Id
+    @GeneratedValue(strategy = IDENTITY)
+    @Column(name = "component_id", unique = true, nullable = false)
+    public Integer getComponentId() {
+        return this.componentId;
+    }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "aircraft_id")
-  public Aircraft getAircraft() {
-    return this.aircraft;
-  }
+    public void setComponentId(Integer componentId) {
+        this.componentId = componentId;
+    }
 
-  public void setAircraft(Aircraft aircraft) {
-    this.aircraft = aircraft;
-  }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "aircraft_id")
+    public Aircraft getAircraft() {
+        return this.aircraft;
+    }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "make_id")
-  public Make getMake() {
-    return this.make;
-  }
+    public void setAircraft(Aircraft aircraft) {
+        this.aircraft = aircraft;
+    }
 
-  public void setMake(Make make) {
-    this.make = make;
-  }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "company_id")
+    public Companies getCompanies() {
+        return this.companies;
+    }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "model_id")
-  public Model getModel() {
-    return this.model;
-  }
+    public void setCompanies(Companies companies) {
+        this.companies = companies;
+    }
 
-  public void setModel(Model model) {
-    this.model = model;
-  }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "part_id")
+    public Part getPart() {
+        return this.part;
+    }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "part_id")
-  public Part getPartByPartId() {
-    return this.partByPartId;
-  }
+    public void setPart(Part part) {
+        this.part = part;
+    }
 
-  public void setPartByPartId(Part partByPartId) {
-    this.partByPartId = partByPartId;
-  }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "position_id")
+    public Positions getPositions() {
+        return this.positions;
+    }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "parent_part_id")
-  public Part getPartByParentPartId() {
-    return this.partByParentPartId;
-  }
+    public void setPositions(Positions positions) {
+        this.positions = positions;
+    }
 
-  public void setPartByParentPartId(Part partByParentPartId) {
-    this.partByParentPartId = partByParentPartId;
-  }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    public Users getUsers() {
+        return this.users;
+    }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "position_id")
-  public Positions getPositions() {
-    return this.positions;
-  }
+    public void setUsers(Users users) {
+        this.users = users;
+    }
 
-  public void setPositions(Positions positions) {
-    this.positions = positions;
-  }
+    @Column(name = "serial_number", nullable = false, length = 50)
+    public String getSerialNumber() {
+        return this.serialNumber;
+    }
 
-  @Column(name = "serial")
-  public String getSerial() {
-    return this.serial;
-  }
+    public void setSerialNumber(String serialNumber) {
+        this.serialNumber = serialNumber;
+    }
 
-  public void setSerial(String serial) {
-    this.serial = serial;
-  }
+    @Column(name = "make_name", length = 50)
+    public String getMakeName() {
+        return this.makeName;
+    }
 
-  @Column(name = "parent_serial")
-  public String getParentSerial() {
-    return this.parentSerial;
-  }
+    public void setMakeName(String makeName) {
+        this.makeName = makeName;
+    }
 
-  public void setParentSerial(String parentSerial) {
-    this.parentSerial = parentSerial;
-  }
+    @Column(name = "model_name", length = 50)
+    public String getModelName() {
+        return this.modelName;
+    }
 
-  @Column(name = "manufacturing_date", length = 10)
-  public LocalDate getManufacturingDate() {
-    return this.manufacturingDate;
-  }
+    public void setModelName(String modelName) {
+        this.modelName = modelName;
+    }
 
-  public void setManufacturingDate(LocalDate manufacturingDate) {
-    this.manufacturingDate = manufacturingDate;
-  }
+    @Column(name = "parent_part_number", length = 50)
+    public String getParentPartNumber() {
+        return this.parentPartNumber;
+    }
 
-  @Column(name = "note", length = 65535)
-  public String getNote() {
-    return this.note;
-  }
+    public void setParentPartNumber(String parentPartNumber) {
+        this.parentPartNumber = parentPartNumber;
+    }
 
-  public void setNote(String note) {
-    this.note = note;
-  }
+    @Column(name = "parent_serial_number", length = 50)
+    public String getParentSerialNumber() {
+        return this.parentSerialNumber;
+    }
 
-  @Column(name = "total_cycles")
-  public Integer getTotalCycles() {
-    return this.totalCycles;
-  }
+    public void setParentSerialNumber(String parentSerialNumber) {
+        this.parentSerialNumber = parentSerialNumber;
+    }
 
-  public void setTotalCycles(Integer totalCycles) {
-    this.totalCycles = totalCycles;
-  }
+    @Column(name = "manufacturing_date", length = 10)
+    public LocalDate getManufacturingDate() {
+        return this.manufacturingDate;
+    }
 
-  @Column(name = "total_hours", precision = 12, scale = 0)
-  public Float getTotalHours() {
-    return this.totalHours;
-  }
+    public void setManufacturingDate(LocalDate manufacturingDate) {
+        this.manufacturingDate = manufacturingDate;
+    }
 
-  public void setTotalHours(Float totalHours) {
-    this.totalHours = totalHours;
-  }
+    @Column(name = "name", length = 100)
+    public String getName() {
+        return this.name;
+    }
 
-  @Column(name = "install_cycles")
-  public Integer getInstallCycles() {
-    return this.installCycles;
-  }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-  public void setInstallCycles(Integer installCycles) {
-    this.installCycles = installCycles;
-  }
+    @Column(name = "total_cycles")
+    public Integer getTotalCycles() {
+        return this.totalCycles;
+    }
 
-  @Column(name = "install_date", length = 10)
-  public LocalDate getInstallDate() {
-    return this.installDate;
-  }
+    public void setTotalCycles(Integer totalCycles) {
+        this.totalCycles = totalCycles;
+    }
 
-  public void setInstallDate(LocalDate installDate) {
-    this.installDate = installDate;
-  }
+    @Column(name = "total_hours", length = 20)
+    public String getTotalHours() {
+        return this.totalHours;
+    }
 
-  @Column(name = "install_hours", precision = 12, scale = 0)
-  public Float getInstallHours() {
-    return this.installHours;
-  }
+    public void setTotalHours(String totalHours) {
+        this.totalHours = totalHours;
+    }
 
-  public void setInstallHours(Float installHours) {
-    this.installHours = installHours;
-  }
+    @Column(name = "install_cycles")
+    public Integer getInstallCycles() {
+        return this.installCycles;
+    }
 
-  @Column(name = "sys_created_by")
-  public String getSysCreatedBy() {
-    return this.sysCreatedBy;
-  }
+    public void setInstallCycles(Integer installCycles) {
+        this.installCycles = installCycles;
+    }
 
-  public void setSysCreatedBy(String sysCreatedBy) {
-    this.sysCreatedBy = sysCreatedBy;
-  }
+    @Column(name = "install_date", length = 10)
+    public LocalDate getInstallDate() {
+        return this.installDate;
+    }
 
-  @Column(name = "sys_created_date", length = 19)
-  public LocalDateTime getSysCreatedDate() {
-    return this.sysCreatedDate;
-  }
+    public void setInstallDate(LocalDate installDate) {
+        this.installDate = installDate;
+    }
 
-  public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
-    this.sysCreatedDate = sysCreatedDate;
-  }
+    @Column(name = "install_hours", length = 20)
+    public String getInstallHours() {
+        return this.installHours;
+    }
 
-  @Column(name = "sys_modified_by")
-  public String getSysModifiedBy() {
-    return this.sysModifiedBy;
-  }
+    public void setInstallHours(String installHours) {
+        this.installHours = installHours;
+    }
 
-  public void setSysModifiedBy(String sysModifiedBy) {
-    this.sysModifiedBy = sysModifiedBy;
-  }
+    @Column(name = "sys_created_by")
+    public String getSysCreatedBy() {
+        return this.sysCreatedBy;
+    }
 
-  @Column(name = "sys_modified_date", length = 19)
-  public LocalDateTime getSysModifiedDate() {
-    return this.sysModifiedDate;
-  }
+    public void setSysCreatedBy(String sysCreatedBy) {
+        this.sysCreatedBy = sysCreatedBy;
+    }
 
-  public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
-    this.sysModifiedDate = sysModifiedDate;
-  }
+    @Column(name = "sys_created_date", length = 26)
+    public LocalDateTime getSysCreatedDate() {
+        return this.sysCreatedDate;
+    }
 
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "component")
-  public Set<DefectComponent> getDefectComponents() {
-    return this.defectComponents;
-  }
+    public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
+        this.sysCreatedDate = sysCreatedDate;
+    }
 
-  public void setDefectComponents(Set<DefectComponent> defectComponents) {
-    this.defectComponents = defectComponents;
-  }
+    @Column(name = "sys_modified_by")
+    public String getSysModifiedBy() {
+        return this.sysModifiedBy;
+    }
 
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "component")
-  public Set<ParagraphInformationComp> getParagraphInformationComps() {
-    return this.paragraphInformationComps;
-  }
+    public void setSysModifiedBy(String sysModifiedBy) {
+        this.sysModifiedBy = sysModifiedBy;
+    }
 
-  public void setParagraphInformationComps(Set<ParagraphInformationComp> paragraphInformationComps) {
-    this.paragraphInformationComps = paragraphInformationComps;
-  }
+    @Column(name = "sys_modified_date", length = 26)
+    public LocalDateTime getSysModifiedDate() {
+        return this.sysModifiedDate;
+    }
 
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "component")
-  public Set<TaskInitializeComponent> getTaskInitializeComponents() {
-    return this.taskInitializeComponents;
-  }
+    public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
+        this.sysModifiedDate = sysModifiedDate;
+    }
 
-  public void setTaskInitializeComponents(Set<TaskInitializeComponent> taskInitializeComponents) {
-    this.taskInitializeComponents = taskInitializeComponents;
-  }
+    @Column(name = "active")
+    public Boolean getActive() {
+        return this.active;
+    }
 
+    public void setActive(Boolean active) {
+        this.active = active;
+    }
+
+    @Column(name = "replace_component_serial", length = 50)
+    public String getReplaceComponentSerial() {
+        return this.replaceComponentSerial;
+    }
+
+    public void setReplaceComponentSerial(String replaceComponentSerial) {
+        this.replaceComponentSerial = replaceComponentSerial;
+    }
+
+    @Column(name = "status", length = 20)
+    public String getStatus() {
+        return this.status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    @Column(name = "max_cycles")
+    public Integer getMaxCycles() {
+        return this.maxCycles;
+    }
+
+    public void setMaxCycles(Integer maxCycles) {
+        this.maxCycles = maxCycles;
+    }
+
+    @Column(name = "max_date", length = 10)
+    public LocalDate getMaxDate() {
+        return this.maxDate;
+    }
+
+    public void setMaxDate(LocalDate maxDate) {
+        this.maxDate = maxDate;
+    }
+
+    @Column(name = "max_hours", length = 20)
+    public String getMaxHours() {
+        return this.maxHours;
+    }
+
+    public void setMaxHours(String maxHours) {
+        this.maxHours = maxHours;
+    }
+
+    @Column(name = "ata", length = 20)
+    public String getAta() {
+        return this.ata;
+    }
+
+    public void setAta(String ata) {
+        this.ata = ata;
+    }
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "component")
+    public Set<DefectComponent> getDefectComponents() {
+        return this.defectComponents;
+    }
+
+    public void setDefectComponents(Set<DefectComponent> defectComponents) {
+        this.defectComponents = defectComponents;
+    }
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "component")
+    public Set<ParagraphInformationComp> getParagraphInformationComps() {
+        return this.paragraphInformationComps;
+    }
+
+    public void setParagraphInformationComps(Set<ParagraphInformationComp> paragraphInformationComps) {
+        this.paragraphInformationComps = paragraphInformationComps;
+    }
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "component")
+    public Set<TaskInitializeComponent> getTaskInitializeComponents() {
+        return this.taskInitializeComponents;
+    }
+
+    public void setTaskInitializeComponents(Set<TaskInitializeComponent> taskInitializeComponents) {
+        this.taskInitializeComponents = taskInitializeComponents;
+    }
 }
-
-

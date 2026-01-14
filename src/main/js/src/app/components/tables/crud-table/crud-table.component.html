@@ -80,22 +80,19 @@
                   <option value="false">No</option>
                 </select>
 
-                <!-- SELECT filter -->
-                <select *ngSwitchCase="'select'" class="form-select form-select-sm" [(ngModel)]="filters[h]"
-                  (ngModelChange)="onFilterChange()">
-                  <option [ngValue]="''">All</option>
-                  <option *ngFor="let opt of getFieldOptions(h)" [ngValue]="opt.value">
-                    {{ opt.label }}
-                  </option>
-                </select>
+                <!-- SELECT filter (searchable) -->
+                <ng-select *ngSwitchCase="'select'" class="form-select form-select-sm"
+                  [items]="getFieldOptions(h)" bindLabel="label" bindValue="value"
+                  [searchable]="true" [clearable]="true" placeholder="All"
+                  [ngModel]="filters[h] || null" (ngModelChange)="onSelectFilterChange(h, $event)">
+                </ng-select>
 
-                <!-- MULTISELECT filter -->
-                <select *ngSwitchCase="'multiselect'" class="form-select form-select-sm" multiple
-                  [(ngModel)]="filters[h]" (ngModelChange)="onFilterChange()">
-                  <option *ngFor="let opt of getFieldOptions(h)" [ngValue]="opt.value">
-                    {{ opt.label }}
-                  </option>
-                </select>
+                <!-- MULTISELECT filter (searchable) -->
+                <ng-select *ngSwitchCase="'multiselect'" class="form-select form-select-sm"
+                  [items]="getFieldOptions(h)" bindLabel="label" bindValue="value"
+                  [multiple]="true" [closeOnSelect]="false" [searchable]="true" placeholder="All"
+                  [ngModel]="filters[h] || []" (ngModelChange)="onMultiSelectFilterChange(h, $event)">
+                </ng-select>
 
                 <!-- DATE filter -->
                 <div *ngSwitchCase="'date'" class="date-filter-wrapper d-flex flex-column gap-1">
@@ -307,26 +304,23 @@
           </label>
         </div>
 
-        <!-- select -->
-        <select *ngIf="f.type === 'select'" #crudFieldInput class="form-select"
+        <!-- select (searchable) -->
+        <ng-select *ngIf="f.type === 'select'" #crudFieldInput class="ng-select-control"
           [ngClass]="{'is-invalid': isFieldInvalid(crudForm, f)}" [name]="f.key" [(ngModel)]="editModel[f.key]"
-          [required]="!!f.required" [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''"
-          cTooltipPlacement="top" cTooltipTrigger="hover">
-          <option [ngValue]="null">-- select --</option>
-          <option *ngFor="let opt of f.options || []" [ngValue]="opt.value">
-            {{ opt.label }}
-          </option>
-        </select>
+          [required]="!!f.required" [items]="f.options || []" bindLabel="label" bindValue="value"
+          [searchable]="true" [clearable]="!f.required" [placeholder]="f.placeholder || '-- select --'"
+          [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''" cTooltipPlacement="top"
+          cTooltipTrigger="hover">
+        </ng-select>
 
-        <!-- multiselect -->
-        <select *ngIf="f.type === 'multiselect'" #crudFieldInput class="form-select" multiple
+        <!-- multiselect (searchable) -->
+        <ng-select *ngIf="f.type === 'multiselect'" #crudFieldInput class="ng-select-control"
           [ngClass]="{'is-invalid': isFieldInvalid(crudForm, f)}" [name]="f.key" [(ngModel)]="editModel[f.key]"
-          [required]="!!f.required" [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''"
-          cTooltipPlacement="top" cTooltipTrigger="hover">
-          <option *ngFor="let opt of f.options || []" [ngValue]="opt.value">
-            {{ opt.label }}
-          </option>
-        </select>
+          [required]="!!f.required" [items]="f.options || []" bindLabel="label" bindValue="value"
+          [multiple]="true" [closeOnSelect]="false" [searchable]="true" [placeholder]="f.placeholder || '-- select --'"
+          [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''" cTooltipPlacement="top"
+          cTooltipTrigger="hover">
+        </ng-select>
 
         <!-- error -->
         <div *ngIf="isFieldInvalid(crudForm, f)" class="invalid-feedback d-block">

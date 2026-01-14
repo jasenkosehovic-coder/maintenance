@@ -151,6 +151,36 @@ thead tr:nth-child(2) {
   }
 }
 
+// ng-select filter: remove outer border so only the inner control shows
+:host ::ng-deep table thead tr:nth-child(2) .ng-select.form-select {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:host ::ng-deep table thead tr:nth-child(2) .ng-select.form-select .ng-select-container {
+  border: 1px solid #bcd3ff;
+  min-height: 28px;
+  height: 28px;
+  box-shadow: none;
+}
+
+// ng-select modal inputs: remove outer border so only inner control shows
+:host ::ng-deep .c-modal-body .ng-select.form-select {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:host ::ng-deep .c-modal-body .ng-select.form-select .ng-select-container {
+  border: 1px solid #bcd3ff;
+  min-height: 38px;
+  height: 38px;
+  box-shadow: none;
+}
+
 /* ========================= */
 /*  DATE FILTER BUTTONS      */
 /* ========================= */
