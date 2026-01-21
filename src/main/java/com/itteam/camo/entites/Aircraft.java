@@ -152,7 +152,7 @@ public class Aircraft implements java.io.Serializable {
     this.mpdReference = mpdReference;
   }
 
-  @Column(name = "mtow_kg", precision = 22, scale = 0)
+  @Column(name = "mtow_kg", columnDefinition = "DECIMAL(22,2)")
   public Double getMtowKg() {
     return this.mtowKg;
   }

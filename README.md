@@ -37,7 +37,7 @@ mvn spring-boot:run -D"spring-boot.run.profiles"=dev
 With Java, by executing the spring jar file with active profile (dev, test, prod):
 
   ```bash
-  java -jar target/fin-collect-<version>.jar -Dspring.profiles.active=dev
+  java -jar target/CamoMaintenance-<version>.jar -Dspring.profiles.active=dev
   ```
 
 With Maven, by executing the spring-boot maven plugin's run task:

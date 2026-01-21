@@ -2,6 +2,9 @@
 <!DOCTYPE hibernate-reverse-engineering SYSTEM
         "http://hibernate.org/dtd/hibernate-reverse-engineering-3.0.dtd" >
 <hibernate-reverse-engineering>
+    <!-- Schema selection - only process camo_maintenance schema -->
+    <schema-selection match-schema="camo_maintenance" match-catalog="NULL"/>
+
     <!-- Pravila za mapiranje tipova kolona u Java tipove -->
     <type-mapping>
         <sql-type jdbc-type="DATE" hibernate-type="java.time.LocalDate"/>

@@ -200,36 +200,6 @@
 				</configuration>
 			</plugin>
 			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>hibernate3-maven-plugin</artifactId>
-				<version>2.2</version>
-				<configuration>
-					<components>
-						<component>
-							<name>hbm2java</name>
-							<implementation>jdbcconfiguration</implementation>
-						</component>
-					</components>
-					<componentProperties>
-						<drop>true</drop>
-						<jdk5>true</jdk5>
-						<configurationfile>src/main/resources/hibernate/hibernate.cfg.xml</configurationfile>
-					</componentProperties>
-				</configuration>
-				<dependencies>
-					<dependency>
-						<groupId>mysql</groupId>
-						<artifactId>mysql-connector-java</artifactId>
-						<version>8.0.33</version>
-					</dependency>
-					<dependency>
-						<groupId>org.hibernate</groupId>
-						<artifactId>hibernate-core</artifactId>
-						<version>5.4.11.Final</version>
-					</dependency>
-				</dependencies>
-			</plugin>
-			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<executions>
@@ -265,13 +235,6 @@
 						</dependencies>
 						<executions>
 							<execution>
-								<id>Display Help</id>
-								<phase>validate</phase>
-								<goals>
-									<goal>help</goal>
-								</goals>
-							</execution>
-							<execution>
 								<id>Entity generation</id>
 								<phase>generate-sources</phase>
 								<goals>
@@ -280,6 +243,7 @@
 								<configuration>
 									<ejb3>true</ejb3>
 									<jdk5>true</jdk5>
+									<outputDirectory>src/main/java</outputDirectory>
 								</configuration>
 							</execution>
 						</executions>
@@ -291,6 +255,7 @@
 							<detectOptimisticLock>true</detectOptimisticLock>
 							<createCollectionForForeignKey>true</createCollectionForForeignKey>
 							<createManyToOneForForeignKey>true</createManyToOneForForeignKey>
+							<packageName>com.itteam.camo.entites</packageName>
 						</configuration>
 					</plugin>
 				</plugins>
