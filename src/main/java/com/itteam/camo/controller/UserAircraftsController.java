@@ -28,8 +28,9 @@ public class UserAircraftsController {
   @GetMapping("/{userId}")
   public ResponseEntity<List<UserAircraftDTO>> getActiveAircraftsByUser(@PathVariable Integer userId) {
     LOG.debug("UserAircraftsController::getActiveAircraftsByUser userId={}", userId);
-    List<UserAircraftDTO> aircrafts = userAircraftsRepository
-        .findByUsers_UserIdAndActiveTrue(userId)
+    List<UserAircraftDTO> aircrafts = java.util.Optional.ofNullable(userAircraftsRepository
+        .findByUsers_UserIdAndActiveTrue(userId))
+        .orElse(List.of())
         .stream()
         .filter(userAircraft -> userAircraft.getAircraft() != null && userAircraft.getAircraft().isActive())
         .map(this::toDto)

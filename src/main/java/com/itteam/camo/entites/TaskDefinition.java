@@ -19,8 +19,6 @@ public class TaskDefinition implements java.io.Serializable {
 
   private int taskId;
   private CriticalInspection criticalInspection;
-  private Make make;
-  private Model model;
   private Section section;
   private Skill skill;
   private TaskTypes taskTypes;
@@ -83,26 +81,6 @@ public class TaskDefinition implements java.io.Serializable {
 
   public void setCriticalInspection(CriticalInspection criticalInspection) {
     this.criticalInspection = criticalInspection;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "make_id")
-  public Make getMake() {
-    return this.make;
-  }
-
-  public void setMake(Make make) {
-    this.make = make;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "model_id")
-  public Model getModel() {
-    return this.model;
-  }
-
-  public void setModel(Model model) {
-    this.model = model;
   }
 
   @ManyToOne(fetch = FetchType.LAZY)

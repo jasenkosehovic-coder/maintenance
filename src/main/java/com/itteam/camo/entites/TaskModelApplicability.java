@@ -18,8 +18,6 @@ import java.util.Set;
 public class TaskModelApplicability implements java.io.Serializable {
 
   private int taskModelApplicabilityId;
-  private Make make;
-  private Model model;
   private TaskDefinition taskDefinition;
   private String sysCreatedBy;
   private LocalDateTime sysCreatedDate;
@@ -37,26 +35,6 @@ public class TaskModelApplicability implements java.io.Serializable {
 
   public void setTaskModelApplicabilityId(int taskModelApplicabilityId) {
     this.taskModelApplicabilityId = taskModelApplicabilityId;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "make_id")
-  public Make getMake() {
-    return this.make;
-  }
-
-  public void setMake(Make make) {
-    this.make = make;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "model_id")
-  public Model getModel() {
-    return this.model;
-  }
-
-  public void setModel(Model model) {
-    this.model = model;
   }
 
   @ManyToOne(fetch = FetchType.LAZY)

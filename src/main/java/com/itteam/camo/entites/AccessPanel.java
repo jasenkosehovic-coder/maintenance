@@ -17,8 +17,6 @@ import java.util.Set;
 public class AccessPanel implements java.io.Serializable {
 
   private int accessPanelId;
-  private Make make;
-  private Model model;
   private Float manHours;
   private String description;
   private String sysCreatedBy;
@@ -38,26 +36,6 @@ public class AccessPanel implements java.io.Serializable {
 
   public void setAccessPanelId(int accessPanelId) {
     this.accessPanelId = accessPanelId;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "make_id")
-  public Make getMake() {
-    return this.make;
-  }
-
-  public void setMake(Make make) {
-    this.make = make;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "model_id")
-  public Model getModel() {
-    return this.model;
-  }
-
-  public void setModel(Model model) {
-    this.model = model;
   }
 
   @Column(name = "man_hours", precision = 12, scale = 0)

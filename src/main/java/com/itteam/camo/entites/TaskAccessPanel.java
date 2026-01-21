@@ -19,8 +19,6 @@ public class TaskAccessPanel implements java.io.Serializable {
 
   private int taskAccessPanelId;
   private AccessPanel accessPanel;
-  private Make make;
-  private Model model;
   private String taskNumber;
   private String sysCreatedBy;
   private LocalDateTime sysCreatedDate;
@@ -48,26 +46,6 @@ public class TaskAccessPanel implements java.io.Serializable {
 
   public void setAccessPanel(AccessPanel accessPanel) {
     this.accessPanel = accessPanel;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "make_id")
-  public Make getMake() {
-    return this.make;
-  }
-
-  public void setMake(Make make) {
-    this.make = make;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "model_id")
-  public Model getModel() {
-    return this.model;
-  }
-
-  public void setModel(Model model) {
-    this.model = model;
   }
 
   @Column(name = "task_number")

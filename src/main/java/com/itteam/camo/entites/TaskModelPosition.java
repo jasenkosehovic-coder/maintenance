@@ -18,8 +18,6 @@ import java.util.Set;
 public class TaskModelPosition implements java.io.Serializable {
 
   private int taskModelPositionId;
-  private Make make;
-  private Model model;
   private Positions positions;
   private TaskDefinition taskDefinition;
   private String sysCreatedBy;
@@ -38,26 +36,6 @@ public class TaskModelPosition implements java.io.Serializable {
 
   public void setTaskModelPositionId(int taskModelPositionId) {
     this.taskModelPositionId = taskModelPositionId;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "make_id")
-  public Make getMake() {
-    return this.make;
-  }
-
-  public void setMake(Make make) {
-    this.make = make;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "model_id")
-  public Model getModel() {
-    return this.model;
-  }
-
-  public void setModel(Model model) {
-    this.model = model;
   }
 
   @ManyToOne(fetch = FetchType.LAZY)
