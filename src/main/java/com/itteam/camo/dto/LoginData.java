@@ -22,7 +22,6 @@ public class LoginData {
     private String firstName;
     private String lastName;
     private String mail;
-    private String oib;
     private byte[] picture;
     private String pictureType;
     private LocalDate licenceDate;

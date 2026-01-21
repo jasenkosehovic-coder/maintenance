@@ -16,7 +16,6 @@ public class UserResponseDTO {
   private String firstName;
   private String lastName;
   private Integer company;
-  private String oib;
   private String mail;
   private List<Integer> roles;
   private LocalDate licenceDate;

@@ -19,7 +19,6 @@ interface UserResponse {
   firstName: string;
   lastName: string;
   company: number | null;
-  oib: string;
   mail: string;
   roles: number[];
   licenceDate: string | null;
@@ -32,7 +31,6 @@ interface UserRequest {
   firstName: string;
   lastName: string;
   companyId: number | null;
-  oib: string;
   mail: string;
   roleIds: number[];
   licenceDate: string | null;
@@ -54,7 +52,6 @@ export class UsersComponent {
     'firstName',
     'lastName',
     'company',
-    'oib',
     'mail',
     'roles',
     'licenceDate',
@@ -66,7 +63,6 @@ export class UsersComponent {
     'firstName',
     'lastName',
     'company',
-    'oib',
     'mail',
     'roles',
     'licenceDate',
@@ -127,15 +123,6 @@ export class UsersComponent {
       visible: true,
       options: [],
       placeholder: 'Select company'
-    },
-    {
-      key: 'oib',
-      label: 'OIB',
-      type: 'text',
-      visible: true,
-      required: true,
-      placeholder: 'OIB',
-      requiredMessage: 'OIB is required.'
     },
     {
       key: 'mail',
@@ -256,7 +243,6 @@ export class UsersComponent {
       firstName: row.firstName,
       lastName: row.lastName,
       companyId: row.company ?? null,
-      oib: row.oib,
       mail: row.mail,
       roleIds: Array.isArray(row.roles) ? row.roles : [],
       licenceDate: row.licenceDate || null,

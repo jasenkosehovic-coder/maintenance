@@ -144,7 +144,6 @@ public class UsersService {
                 user.getFirstName(),
                 user.getLastName(),
                 companyId,
-                user.getOib(),
                 user.getMail(),
                 roleIds,
                 licenceDate,
@@ -167,7 +166,6 @@ public class UsersService {
         }
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
-        user.setOib(request.getOib());
         user.setMail(request.getMail());
 
         if (request.getActive() != null) {

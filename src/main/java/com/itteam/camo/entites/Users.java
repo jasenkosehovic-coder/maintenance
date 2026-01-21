@@ -30,7 +30,6 @@ public class Users implements java.io.Serializable {
   private String password;
   private String firstName;
   private String lastName;
-  private String oib;
   private String mail;
   private byte[] picture;
   private String pictureType;
@@ -195,15 +194,6 @@ public class Users implements java.io.Serializable {
 
   public void setLicenceActiveUntil(LocalDate licenceActiveUntil) {
     this.licenceActiveUntil = licenceActiveUntil;
-  }
-
-  @Column(name = "oib", length = 13)
-  public String getOib() {
-    return oib;
-  }
-
-  public void setOib(String oib) {
-    this.oib = oib;
   }
 
   @Column(name = "mail", length = 100)

@@ -87,7 +87,6 @@ public class AuthService {
     login.setFirstName(user.getFirstName());
     login.setLastName(user.getLastName());
     login.setMail(user.getMail());
-    login.setOib(user.getOib());
     login.setPicture(user.getPicture());
     login.setPictureType(user.getPictureType());
     login.setLicenceDate(user.getLicenceActiveUntil() != null ? user.getLicenceActiveUntil() : null);

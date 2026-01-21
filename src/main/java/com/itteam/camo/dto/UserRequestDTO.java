@@ -17,7 +17,6 @@ public class UserRequestDTO {
   private String firstName;
   private String lastName;
   private Integer companyId;
-  private String oib;
   private String mail;
   private LocalDate licenceDate;
   private Boolean active;

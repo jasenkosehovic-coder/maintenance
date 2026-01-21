@@ -11,7 +11,6 @@ export interface LoginDataResponse {
   firstName: string;
   lastName: string;
   mail: string;
-  oib: string;
   picture: string | null;
   pictureType: string | null;
   licenceDate: string | Date | number | null;

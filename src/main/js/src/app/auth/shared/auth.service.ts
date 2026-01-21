@@ -106,7 +106,6 @@ export class AuthService {
     sessionStorage.setItem('firstName', response.firstName ?? '');
     sessionStorage.setItem('lastName', response.lastName ?? '');
     sessionStorage.setItem('mail', response.mail ?? '');
-    sessionStorage.setItem('oib', response.oib ?? '');
     sessionStorage.setItem('userPicture', response.picture ?? '');
     sessionStorage.setItem('userPictureType', response.pictureType ?? '');
     sessionStorage.setItem('licenceDate', this.toDateString(response.licenceDate));
@@ -152,7 +151,6 @@ export class AuthService {
     sessionStorage.removeItem('firstName');
     sessionStorage.removeItem('lastName');
     sessionStorage.removeItem('mail');
-    sessionStorage.removeItem('oib');
     sessionStorage.removeItem('userPicture');
     sessionStorage.removeItem('userPictureType');
     sessionStorage.removeItem('licenceDate');
@@ -313,10 +311,6 @@ export class AuthService {
 
   getMail(): string {
     return sessionStorage.getItem('mail') ?? '';
-  }
-
-  getOib(): string {
-    return sessionStorage.getItem('oib') ?? '';
   }
 
   getUserPicture(): string {
