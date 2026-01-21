@@ -4,6 +4,7 @@ import { CrudActionsConfig, CrudFieldConfig } from '../../components/tables/crud
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../auth/shared/auth.service';
+import { forkJoin } from 'rxjs';
 
 interface PositionOptionResponse {
   id: number;
