@@ -5,14 +5,12 @@ import com.itteam.camo.dto.ComponentResponseDTO;
 import com.itteam.camo.entites.Component;
 import com.itteam.camo.entites.Companies;
 import com.itteam.camo.entites.Aircraft;
-import com.itteam.camo.entites.Part;
 import com.itteam.camo.entites.Positions;
 import com.itteam.camo.entites.Users;
 import com.itteam.camo.exception.BadRequestException;
 import com.itteam.camo.exception.NoContentFoundException;
 import com.itteam.camo.repositories.AircraftRepository;
 import com.itteam.camo.repositories.ComponentRepository;
-import com.itteam.camo.repositories.PartRepository;
 import com.itteam.camo.repositories.PositionsRepository;
 import com.itteam.camo.repositories.UsersRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +28,6 @@ public class ComponentService {
     private final ComponentRepository componentRepository;
     private final UsersRepository usersRepository;
     private final AircraftRepository aircraftRepository;
-    private final PartRepository partRepository;
     private final PositionsRepository positionsRepository;
     private final AuthenticationService authenticationService;
 
@@ -38,13 +35,11 @@ public class ComponentService {
             ComponentRepository componentRepository,
             UsersRepository usersRepository,
             AircraftRepository aircraftRepository,
-            PartRepository partRepository,
             PositionsRepository positionsRepository,
             AuthenticationService authenticationService) {
         this.componentRepository = componentRepository;
         this.usersRepository = usersRepository;
         this.aircraftRepository = aircraftRepository;
-        this.partRepository = partRepository;
         this.positionsRepository = positionsRepository;
         this.authenticationService = authenticationService;
     }
@@ -114,7 +109,6 @@ public class ComponentService {
         if (request.getAircraftId() != null) {
             component.setAircraft(resolveAircraft(request.getAircraftId()));
         }
-        component.setPart(resolvePart(request.getPartId()));
         component.setPositions(resolvePosition(request.getPositionId()));
         component.setActive(request.getActive());
         component.setUsers(user);
@@ -126,14 +120,6 @@ public class ComponentService {
         } else {
             component.setSysModifiedBy(user.getUserName());
         }
-    }
-
-    private Part resolvePart(Integer partId) {
-        if (partId == null) {
-            return null;
-        }
-        return partRepository.findById(partId)
-                .orElseThrow(() -> new BadRequestException("Part not found: " + partId));
     }
 
     private Positions resolvePosition(Integer positionId) {
@@ -165,11 +151,9 @@ public class ComponentService {
     }
 
     private ComponentResponseDTO toComponentResponseDto(Component component) {
-        Integer partId = component.getPart() != null ? component.getPart().getPartId() : null;
         Integer positionId = component.getPositions() != null ? component.getPositions().getPositionId() : null;
         return new ComponentResponseDTO(
                 component.getComponentId(),
-                partId,
                 positionId,
                 component.getSerialNumber(),
                 component.getMakeName(),

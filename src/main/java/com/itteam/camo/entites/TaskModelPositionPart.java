@@ -20,7 +20,6 @@ public class TaskModelPositionPart implements java.io.Serializable {
   private int taskModelPositionPartId;
   private Make make;
   private Model model;
-  private Part part;
   private Positions positions;
   private TaskDefinition taskDefinition;
   private String sysCreatedBy;
@@ -59,16 +58,6 @@ public class TaskModelPositionPart implements java.io.Serializable {
 
   public void setModel(Model model) {
     this.model = model;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "part_id")
-  public Part getPart() {
-    return this.part;
-  }
-
-  public void setPart(Part part) {
-    this.part = part;
   }
 
   @ManyToOne(fetch = FetchType.LAZY)

@@ -18,7 +18,6 @@ import java.util.Set;
 public class TaskPartApplicability implements java.io.Serializable {
 
   private int taskPartApplicabilityId;
-  private Part part;
   private TaskDefinition taskDefinition;
   private String sysCreatedBy;
   private LocalDateTime sysCreatedDate;
@@ -36,16 +35,6 @@ public class TaskPartApplicability implements java.io.Serializable {
 
   public void setTaskPartApplicabilityId(int taskPartApplicabilityId) {
     this.taskPartApplicabilityId = taskPartApplicabilityId;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "part_id")
-  public Part getPart() {
-    return this.part;
-  }
-
-  public void setPart(Part part) {
-    this.part = part;
   }
 
   @ManyToOne(fetch = FetchType.LAZY)

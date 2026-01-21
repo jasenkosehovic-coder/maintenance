@@ -54,13 +54,6 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'parts',
-    loadComponent: () => import('./parts/parts.component').then(m => m.PartsComponent),
-    data: {
-      title: 'Parts'
-    },
-  },
-  {
     path: 'positions',
     loadComponent: () => import('./positions/positions.component').then(m => m.PositionsComponent),
     data: {

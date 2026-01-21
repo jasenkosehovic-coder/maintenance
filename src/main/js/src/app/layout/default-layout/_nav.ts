@@ -30,11 +30,6 @@ export const navItems: INavDataWithRoles[] = [
         icon: 'nav-icon-bullet',
       },
       {
-        name: 'Parts',
-        url: '/pages/parts',
-        icon: 'nav-icon-bullet',
-      },
-      {
         name: 'Positions',
         url: '/pages/positions',
         icon: 'nav-icon-bullet',

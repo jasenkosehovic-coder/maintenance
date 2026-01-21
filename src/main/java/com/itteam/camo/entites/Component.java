@@ -27,7 +27,6 @@ public class Component implements java.io.Serializable {
     private Integer componentId;
     private Aircraft aircraft;
     private Companies companies;
-    private Part part;
     private Positions positions;
     private Users users;
     private String serialNumber;
@@ -97,16 +96,6 @@ public class Component implements java.io.Serializable {
 
     public void setCompanies(Companies companies) {
         this.companies = companies;
-    }
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "part_id")
-    public Part getPart() {
-        return this.part;
-    }
-
-    public void setPart(Part part) {
-        this.part = part;
     }
 
     @ManyToOne(fetch = FetchType.LAZY)

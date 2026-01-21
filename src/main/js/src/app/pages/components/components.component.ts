@@ -4,13 +4,6 @@ import { CrudActionsConfig, CrudFieldConfig } from '../../components/tables/crud
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../auth/shared/auth.service';
-import { forkJoin } from 'rxjs';
-
-interface PartOptionResponse {
-  id: number;
-  name: string | null;
-  aircraftId: number | null;
-}
 
 interface PositionOptionResponse {
   id: number;
@@ -20,7 +13,6 @@ interface PositionOptionResponse {
 
 interface ComponentResponse {
   componentId: number;
-  partId: number | null;
   positionId: number | null;
   serialNumber: string;
   makeName?: string | null;
@@ -43,7 +35,6 @@ interface ComponentResponse {
 }
 
 interface ComponentRequest {
-  partId: number | null;
   positionId: number | null;
   aircraftId: number | null;
   serialNumber: string;
@@ -77,7 +68,6 @@ interface ComponentRequest {
 })
 export class ComponentsComponent {
   headers = [
-    'partId',
     'positionId',
     'serialNumber',
     'name',
@@ -100,7 +90,6 @@ export class ComponentsComponent {
   ];
 
   filter = [
-    'partId',
     'positionId',
     'serialNumber',
     'name',
@@ -132,16 +121,6 @@ export class ComponentsComponent {
   };
 
   fields: CrudFieldConfig[] = [
-    {
-      key: 'partId',
-      label: 'Part',
-      type: 'select',
-      visible: true,
-      required: true,
-      options: [],
-      placeholder: 'Select part',
-      requiredMessage: 'Part is required.'
-    },
     {
       key: 'positionId',
       label: 'Position',
@@ -374,21 +353,12 @@ export class ComponentsComponent {
   private loadOptions() {
     const selectedAircraftId = this.authService.getSelectedAircraftId();
     const query = selectedAircraftId ? `?aircraftId=${selectedAircraftId}` : '';
-    const partRequest = this.http.get<PartOptionResponse[]>(`${environment.apiUrl}/parts/options${query}`);
     const positionRequest = this.http.get<PositionOptionResponse[]>(`${environment.apiUrl}/positions/options${query}`);
-    forkJoin([partRequest, positionRequest]).subscribe(([parts, positions]) => {
-      const partOptions = parts.map(part => ({
-        label: part.name || String(part.id),
-        value: part.id
-      }));
+    positionRequest.subscribe((positions) => {
       const positionOptions = positions.map(position => ({
         label: position.name || String(position.id),
         value: position.id
       }));
-      const partField = this.fields.find(field => field.key === 'partId');
-      if (partField) {
-        partField.options = partOptions;
-      }
       const positionField = this.fields.find(field => field.key === 'positionId');
       if (positionField) {
         positionField.options = positionOptions;
@@ -398,7 +368,6 @@ export class ComponentsComponent {
 
   private toRequest(row: any): ComponentRequest {
     return {
-      partId: row.partId ?? null,
       positionId: row.positionId ?? null,
       aircraftId: this.authService.getSelectedAircraftId(),
       serialNumber: row.serialNumber,
