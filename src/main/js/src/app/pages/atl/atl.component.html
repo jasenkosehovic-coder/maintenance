@@ -1,7 +1,7 @@
 <c-container fluid class="py-1">
   <h5 class="mb-2">Aircraft tehnical log</h5>
   <simple-table [headers]="headers" [headerLabels]="atlHeaderLabels" [data]="atlRows" [enableExports]="true"
-    [linkColumns]="['atlDocument']" exportName="Aircraft tehnical log"
+    [linkColumns]="['atlDocument']" [dateColumns]="['date']" exportName="Aircraft tehnical log"
     (rowClick)="onAtlRowClick($event)">
   </simple-table>
 

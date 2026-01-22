@@ -148,7 +148,7 @@ export class UsersComponent {
       label: 'Licence Date',
       type: 'date',
       visible: true,
-      placeholder: 'YYYY-MM-DD',
+      placeholder: 'DD-MM-YYYY',
       requiredMessage: 'Licence date is required.',
       min: '2026-01-01',
       max: '2030-12-31',

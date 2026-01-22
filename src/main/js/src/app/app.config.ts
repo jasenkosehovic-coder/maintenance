@@ -1,4 +1,4 @@
-import { ApplicationConfig, importProvidersFrom } from '@angular/core';
+import { ApplicationConfig, importProvidersFrom, LOCALE_ID } from '@angular/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import {
   provideRouter,
@@ -38,5 +38,9 @@ export const appConfig: ApplicationConfig = {
       useClass: TokenInterceptor,
       multi: true
     },
+    {
+      provide: LOCALE_ID,
+      useValue: 'de-DE' // Set locale to German (Europe) for dd.mm.yyyy date format
+    }
   ]
 };

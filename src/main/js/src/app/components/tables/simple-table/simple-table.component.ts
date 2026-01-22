@@ -6,6 +6,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { brandSet, cilDescription, cilSpreadsheet } from '@coreui/icons';
 import { IconDirective, IconSetService } from '@coreui/icons-angular';
+import { DateFormatterService } from '../../../shared/date-formatter.service';
 
 @Component({
   selector: 'simple-table',
@@ -23,6 +24,7 @@ export class SimpleTableComponent {
   @Input() enableExports: boolean = true;
   @Input() headerLabels: Record<string, string> = {};
   @Input() linkColumns: string[] = [];
+  @Input() dateColumns: string[] = []; // columns to format as dates
   @Output() rowClick = new EventEmitter<any>();
   pageSize = 5;
   currentPage = 1;
@@ -32,7 +34,7 @@ export class SimpleTableComponent {
   sortedColumn: string | null = null;
   sortDirection: 'asc' | 'desc' | null = null;
 
-  constructor(public iconSet: IconSetService) {
+  constructor(public iconSet: IconSetService, private dateFormatter: DateFormatterService) {
     iconSet.icons = { cilSpreadsheet, cilDescription, ...brandSet };
   }
 
@@ -120,6 +122,17 @@ export class SimpleTableComponent {
 
   isLinkColumn(key: string): boolean {
     return this.linkColumns.includes(key);
+  }
+
+  isDateColumn(key: string): boolean {
+    return this.dateColumns.includes(key);
+  }
+
+  formatCellDisplay(key: string, value: any): string {
+    if (this.isDateColumn(key)) {
+      return this.dateFormatter.formatToDdMmYyyy(value);
+    }
+    return value;
   }
 
   onPageSizeChange(value: string): void {

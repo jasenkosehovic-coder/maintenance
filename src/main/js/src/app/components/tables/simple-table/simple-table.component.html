@@ -27,7 +27,7 @@
                 <a [href]="row[h]" target="_blank" rel="noopener" (click)="$event.stopPropagation()">Open</a>
               </ng-container>
             </ng-container>
-            <ng-template #defaultCell>{{ row[h] }}</ng-template>
+            <ng-template #defaultCell>{{ formatCellDisplay(h, row[h]) }}</ng-template>
             <ng-template #emptyCell>-</ng-template>
           </td>
         </tr>

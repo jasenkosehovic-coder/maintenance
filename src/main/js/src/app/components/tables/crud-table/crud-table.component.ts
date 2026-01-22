@@ -532,6 +532,45 @@ export class CrudTableComponent implements AfterViewInit {
     return value;
   }
 
+  /**
+   * Format date value for display in table cells (dd-mm-yyyy format)
+   */
+  private formatDateForDisplay(value: any): string {
+    if (!value) return '';
+
+    try {
+      // Handle array format [yyyy, mm, dd]
+      if (Array.isArray(value) && value.length >= 3) {
+        const yyyy = Number(value[0]);
+        const mm = Number(value[1]);
+        const dd = Number(value[2]);
+        if (!Number.isNaN(yyyy) && !Number.isNaN(mm) && !Number.isNaN(dd)) {
+          return `${this.pad(dd)}-${this.pad(mm)}-${yyyy}`;
+        }
+      }
+
+      // Handle DD.MM.YYYY format
+      if (/^\d{2}\.\d{2}\.\d{4}$/.test(value)) {
+        return value.replace(/\./g, '-');
+      }
+
+      // Handle YYYY-MM-DD format (from input or ISO)
+      if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
+        const [yyyy, mm, dd] = value.substring(0, 10).split('-');
+        return `${dd}-${mm}-${yyyy}`;
+      }
+
+      // Handle ISO timestamp (2025-12-08T12:34:56Z)
+      if (value.includes('T')) {
+        const [yyyy, mm, dd] = value.substring(0, 10).split('-');
+        return `${dd}-${mm}-${yyyy}`;
+      }
+
+      return String(value);
+    } catch {
+      return String(value);
+    }
+  }
 
   getErrorMessage(f: CrudFieldConfig): string {
     if (f.validationMessage) return f.validationMessage;
@@ -1022,7 +1061,7 @@ export class CrudTableComponent implements AfterViewInit {
     }
 
     if (field?.type === 'date') {
-      return this.toInputDate(value) || '';
+      return this.formatDateForDisplay(value);
     }
 
     if (field?.type === 'time') {

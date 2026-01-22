@@ -179,14 +179,14 @@ export class ComponentsComponent {
       label: 'Manufacturing Date',
       type: 'date',
       visible: true,
-      placeholder: 'YYYY-MM-DD'
+      placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'installDate',
       label: 'Install Date',
       type: 'date',
       visible: true,
-      placeholder: 'YYYY-MM-DD'
+      placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'installCycles',
@@ -250,7 +250,7 @@ export class ComponentsComponent {
       label: 'Max Date',
       type: 'date',
       visible: true,
-      placeholder: 'YYYY-MM-DD'
+      placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'status',

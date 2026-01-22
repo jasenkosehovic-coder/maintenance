@@ -195,7 +195,7 @@ export class AircraftsComponent {
       label: 'Manufacture Date',
       type: 'date',
       visible: true,
-      placeholder: 'YYYY-MM-DD'
+      placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'totalCycles',
@@ -221,7 +221,7 @@ export class AircraftsComponent {
       label: 'Install Date',
       type: 'date',
       visible: true,
-      placeholder: 'YYYY-MM-DD'
+      placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'installCycles',
@@ -248,7 +248,7 @@ export class AircraftsComponent {
       label: 'Caution Date',
       type: 'date',
       visible: true,
-      placeholder: 'YYYY-MM-DD'
+      placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'cautionCycles',
