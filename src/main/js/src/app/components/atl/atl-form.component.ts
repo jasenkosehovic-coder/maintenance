@@ -64,6 +64,7 @@ export class AtlFormComponent implements OnInit {
   components: ComponentOption[] = [];
   melReferences: MelReferenceOption[] = [];
   nextAtlNumber = "";
+  dateLabel = 'Flight date';
   airportSearch = (term: string, item: AirportOption): boolean => {
     if (!term) {
       return true;
@@ -139,7 +140,7 @@ export class AtlFormComponent implements OnInit {
         hydraulicOilAddedQt: [0, [Validators.min(0)]],
         engineOilSelection: this.fb.group({
           engineId: [''],
-          quantity: [0, [Validators.min(0)]]
+          quantity: [0, [Validators.required, Validators.min(0.01)]]
         }),
         engineOil: this.fb.array([])
       }),
@@ -162,7 +163,7 @@ export class AtlFormComponent implements OnInit {
         catCy: [{ value: null, disabled: true }, [Validators.min(0)]],
         catTime: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
         catDays: [{ value: null, disabled: true }, [Validators.min(0)]],
-        dueDate: [{ value: '', disabled: true }],
+        dueDate: [''],
       }, { validators: this.requireMelCategoryAEntry }),
       includeCdl: [false],
       cdl: this.fb.group({
@@ -837,12 +838,16 @@ export class AtlFormComponent implements OnInit {
     return this.engineOilArray.controls as FormGroup[];
   }
 
+  getOilSelectionControl(controlName: string): AbstractControl | null {
+    return this.atlForm.get(`oilService.engineOilSelection.${controlName}`);
+  }
+
   addEngineOilEntry(): void {
     const selectionGroup = this.atlForm.get('oilService.engineOilSelection') as FormGroup;
     const engineId = selectionGroup.get('engineId')?.value;
     const quantity = Number(selectionGroup.get('quantity')?.value);
 
-    if (!engineId || !Number.isInteger(quantity) || quantity < 0) {
+    if (!engineId || quantity <= 0) {
       selectionGroup.markAllAsTouched();
       return;
     }
@@ -980,6 +985,8 @@ export class AtlFormComponent implements OnInit {
   }
 
   private setMaintenanceEntryState(isMaintenance: boolean): void {
+    this.dateLabel = isMaintenance ? 'Maintenance date' : 'Flight date';
+    
     const controlNames = [
       'flightNumber',
       'flightType',

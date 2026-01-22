@@ -370,41 +370,25 @@
   ],
   "melReferences": [
     {
-      "id": "A320-MEL-21-01-01",
-      "reference": "MEL 21-01-01",
-      "category": "A",
-      "catCy": 5,
-      "catTime": "10:00",
-      "catDays": 2
+      "id": "A",
+      "reference": "",
+      "category": "A"
     },
     {
-      "id": "A320-MEL-24-02-01",
-      "reference": "MEL 24-02-01",
-      "category": "A",
-      "catTime": "25:00"
-    },
-    {
-      "id": "A320-MEL-27-11-02",
-      "reference": "MEL 27-11-02",
-      "category": "A",
-      "catCy": 12,
-      "catDays": 4
-    },
-    {
-      "id": "A320-MEL-25-10-03",
-      "reference": "MEL 25-10-03",
+      "id": "B",
+      "reference": "",
       "category": "B",
       "catDays": 3
     },
     {
-      "id": "A320-MEL-28-20-01",
-      "reference": "MEL 28-20-01",
+      "id": "C",
+      "reference": "",
       "category": "C",
       "catDays": 10
     },
     {
-      "id": "A320-MEL-49-10-01",
-      "reference": "MEL 49-10-01",
+      "id": "D",
+      "reference": "",
       "category": "D",
       "catDays": 120
     }
