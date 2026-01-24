@@ -360,17 +360,6 @@ CREATE TABLE defect_component
             REFERENCES skill (skill_id)
 );
 
-CREATE TABLE section
-(
-    section_id        INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name              VARCHAR(255),
-    description       TEXT,
-    sys_created_by    VARCHAR(255),
-    sys_created_date  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    sys_modified_by   VARCHAR(255),
-    sys_modified_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
 CREATE TABLE access_panel
 (
     access_panel_id   INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -419,7 +408,6 @@ CREATE TABLE task_definition
     effectivity            VARCHAR(255),
     source                 VARCHAR(255),
     interval_type          VARCHAR(255),
-    section_id             INT,
     skill_id               INT,
     ata                    VARCHAR(255),
     cdccl                  BOOLEAN,
@@ -445,9 +433,6 @@ CREATE TABLE task_definition
     CONSTRAINT fk_task_type
         FOREIGN KEY (task_type_id)
             REFERENCES task_types (task_type_id),
-    CONSTRAINT fk_task_section
-        FOREIGN KEY (section_id)
-            REFERENCES section (section_id),
     CONSTRAINT fk_task_skill
         FOREIGN KEY (skill_id)
             REFERENCES skill (skill_id),

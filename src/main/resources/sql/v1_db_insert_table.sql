@@ -22,16 +22,6 @@ VALUES ('A', 'Minor scheduled line maintenance and simple defect rectification',
         FALSE),
        ('C', 'Base maintenance', TRUE);
 
-INSERT INTO section (name, description)
-VALUES (1, 'Introduction'),
-       (2, 'Systems and Powerplant'),
-       (3, 'Structures'),
-       (4, 'Zonal Inspections'),
-       (5, 'Life limited parts'),
-       (6, 'Airworthiness Direktives or Inspection Service Bulletin repettitive tasks'),
-       (7, 'STC and motifications derived tasks'),
-       (8, 'Structual repairs tasks');
-
 INSERT INTO task_types (task_code, task_name, task_description)
 VALUES ('SVC', 'Service', 'Refers to tasks like checking fluid levels, draining traps, or refilling a system.'),
        ('CHK', 'Check', 'A general inspection to verify the condition or presence of an item.'),
