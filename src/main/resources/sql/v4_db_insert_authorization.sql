@@ -1,4 +1,4 @@
-INSERT INTO camo_maintenance.authorizations
+INSERT INTO camo_maintenance.user_authorizations
 (active, authorization_code, authorization_description, sys_created_by, sys_created_date, sys_modified_by,
  sys_modified_date, role_id)
 VALUES (1, 'add', 'addind items', NULL, NULL, NULL, NULL, 1),

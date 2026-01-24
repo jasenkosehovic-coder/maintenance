@@ -11,10 +11,10 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "authorizations"
+@Table(name = "user_authorizations"
     , catalog = "camo_maintenance"
 )
-public class Authorizations implements java.io.Serializable {
+public class UserAuthorizations implements java.io.Serializable {
 
   private Integer authorizationId;
   private Roles roles;
@@ -26,7 +26,7 @@ public class Authorizations implements java.io.Serializable {
   private LocalDateTime sysModifiedDate;
   private boolean active;
 
-  public Authorizations() {
+  public UserAuthorizations() {
   }
 
   @Id

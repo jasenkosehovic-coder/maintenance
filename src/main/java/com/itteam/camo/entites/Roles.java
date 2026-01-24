@@ -27,7 +27,7 @@ public class Roles implements java.io.Serializable {
   private LocalDateTime sysModifiedDate;
   private boolean active;
   private Set<UserRoles> userRoleses = new HashSet<UserRoles>(0);
-  private Set<Authorizations> authorizations = new HashSet<Authorizations>(0);
+  private Set<UserAuthorizations> authorizations = new HashSet<UserAuthorizations>(0);
 
   public Roles() {
   }
@@ -116,11 +116,11 @@ public class Roles implements java.io.Serializable {
   }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "roles")
-  public Set<Authorizations> getAuthorizations() {
+  public Set<UserAuthorizations> getAuthorizations() {
     return this.authorizations;
   }
 
-  public void setAuthorizations(Set<Authorizations> authorizations) {
+  public void setAuthorizations(Set<UserAuthorizations> authorizations) {
     this.authorizations = authorizations;
   }
 
