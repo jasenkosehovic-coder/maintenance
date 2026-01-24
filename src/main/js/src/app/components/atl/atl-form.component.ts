@@ -64,6 +64,7 @@ export class AtlFormComponent implements OnInit {
   components: ComponentOption[] = [];
   melReferences: MelReferenceOption[] = [];
   nextAtlNumber = "";
+  dateLabel = 'Flight date';
   airportSearch = (term: string, item: AirportOption): boolean => {
     if (!term) {
       return true;
@@ -136,17 +137,17 @@ export class AtlFormComponent implements OnInit {
       }),
       includeOilService: [false],
       oilService: this.fb.group({
-        hydraulicOilAddedQt: [0, [Validators.min(0)]],
+        hydraulicOilAddedQt: [{ value: 0, disabled: true }, [Validators.min(0)]],
         engineOilSelection: this.fb.group({
           engineId: [''],
-          quantity: [0, [Validators.min(0)]]
+          quantity: [{ value: 0, disabled: true }]
         }),
         engineOil: this.fb.array([])
       }),
       includeDefect: [false],
       defect: this.fb.group({
         ataChapter: [''],
-        defectNotes: [''],
+        defectNotes: ['', Validators.required],
         discrepancyNotes: [''],
         correctiveAction: this.fb.group({
           notes: [''],
@@ -158,11 +159,12 @@ export class AtlFormComponent implements OnInit {
       includeMel: [false],
       mel: this.fb.group({
         referenceId: [{ value: '', disabled: true }, Validators.required],
+        reference: [{ value: '', disabled: true }, Validators.required],
         category: [{ value: '', disabled: true }],
         catCy: [{ value: null, disabled: true }, [Validators.min(0)]],
         catTime: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
         catDays: [{ value: null, disabled: true }, [Validators.min(0)]],
-        dueDate: [{ value: '', disabled: true }],
+        dueDate: [''],
       }, { validators: this.requireMelCategoryAEntry }),
       includeCdl: [false],
       cdl: this.fb.group({
@@ -201,7 +203,10 @@ export class AtlFormComponent implements OnInit {
     });
 
     this.atlForm.get('includeOilService')?.valueChanges.subscribe(enabled => {
-      if (!enabled) {
+      const oilGroup = this.atlForm.get('oilService') as FormGroup;
+      if (enabled) {
+        oilGroup.enable({ emitEvent: false });
+      } else {
         this.resetOilService();
       }
     });
@@ -837,12 +842,21 @@ export class AtlFormComponent implements OnInit {
     return this.engineOilArray.controls as FormGroup[];
   }
 
+  getOilSelectionControl(controlName: string): AbstractControl | null {
+    return this.atlForm.get(`oilService.engineOilSelection.${controlName}`);
+  }
+
+  isEngineQuantityInvalid(): boolean {
+    const quantity = this.getOilSelectionControl('quantity')?.value;
+    return Number(quantity) <= 0;
+  }
+
   addEngineOilEntry(): void {
     const selectionGroup = this.atlForm.get('oilService.engineOilSelection') as FormGroup;
     const engineId = selectionGroup.get('engineId')?.value;
     const quantity = Number(selectionGroup.get('quantity')?.value);
 
-    if (!engineId || !Number.isInteger(quantity) || quantity < 0) {
+    if (!engineId || quantity <= 0) {
       selectionGroup.markAllAsTouched();
       return;
     }
@@ -980,6 +994,8 @@ export class AtlFormComponent implements OnInit {
   }
 
   private setMaintenanceEntryState(isMaintenance: boolean): void {
+    this.dateLabel = isMaintenance ? 'Maintenance date' : 'Flight date';
+
     const controlNames = [
       'flightNumber',
       'flightType',

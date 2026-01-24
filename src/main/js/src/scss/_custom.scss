@@ -15,13 +15,3 @@
 .select-week .calendar-row.current {
   cursor: pointer;
 }
-
-// Force date input format to dd/mm/yyyy (German locale)
-input[type="date"] {
-  direction: ltr;
-}
-
-// Ensure all HTML elements use German locale for date formatting
-html {
-  font-language-override: "de";
-}
