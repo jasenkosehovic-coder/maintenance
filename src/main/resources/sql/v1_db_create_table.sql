@@ -779,23 +779,11 @@ CREATE TABLE paragraph_information
             REFERENCES compliance_task_type (compliance_task_type_id)
 );
 
-CREATE TABLE paragraph_status_code
-(
-    paragraph_status_id INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    code                VARCHAR(255) NOT NULL,
-    is_closed           BOOLEAN,
-    sys_created_by      VARCHAR(255),
-    sys_created_date    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    sys_modified_by     VARCHAR(255),
-    sys_modified_date   TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
 CREATE TABLE paragraph_information_ac
 (
     paragraph_information_ac_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     issue_number                VARCHAR(255),
     remarks                     TEXT,
-    paragraph_status_code_id    INT,
     last_acc_hours              FLOAT,
     last_acc_cycles             INT,
     last_acc_date               DATE,
@@ -805,10 +793,7 @@ CREATE TABLE paragraph_information_ac
     sys_created_by              VARCHAR(255),
     sys_created_date            TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     sys_modified_by             VARCHAR(255),
-    sys_modified_date           TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_paragraph_info_ac_status
-        FOREIGN KEY (paragraph_status_code_id)
-            REFERENCES paragraph_status_code (paragraph_status_id)
+    sys_modified_date           TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE paragraph_information_comp
@@ -819,7 +804,6 @@ CREATE TABLE paragraph_information_comp
     si_definition_id         INT,
     identifier               VARCHAR(255),
     remarks                  TEXT,
-    paragraph_status_code_id INT,
     last_acc_hours           FLOAT,
     last_acc_cycles          INT,
     last_acc_date            DATE,
@@ -838,8 +822,5 @@ CREATE TABLE paragraph_information_comp
             REFERENCES si_type (si_type_id),
     CONSTRAINT fk_paragraph_info_comp_si_def
         FOREIGN KEY (si_definition_id)
-            REFERENCES si_definition (si_definition_id),
-    CONSTRAINT fk_paragraph_info_comp_status
-        FOREIGN KEY (paragraph_status_code_id)
-            REFERENCES paragraph_status_code (paragraph_status_id)
+            REFERENCES si_definition (si_definition_id)
 );

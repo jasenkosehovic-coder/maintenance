@@ -59,16 +59,6 @@ public class ParagraphInformationComp implements java.io.Serializable {
   }
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "paragraph_status_code_id")
-  public ParagraphStatusCode getParagraphStatusCode() {
-    return this.paragraphStatusCode;
-  }
-
-  public void setParagraphStatusCode(ParagraphStatusCode paragraphStatusCode) {
-    this.paragraphStatusCode = paragraphStatusCode;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "si_definition_id")
   public SiDefinition getSiDefinition() {
     return this.siDefinition;

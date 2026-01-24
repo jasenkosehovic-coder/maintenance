@@ -80,15 +80,6 @@ VALUES ('Manual Revision'),
        ('Records Verification'),
        ('Repair');
 
-INSERT INTO paragraph_status_code (code, is_closed)
-VALUES ('Open', FALSE),
-       ('Closed', TRUE),
-       ('Not Applicable', TRUE),
-       ('Repetitive', FALSE),
-       ('Superseded', TRUE),
-       ('Completed', TRUE),
-       ('Canceled', TRUE);
-
 
 INSERT INTO countries (name, code, code3, numeric_code) VALUES
 ('Afghanistan','AF','AFG','004'),
