@@ -390,17 +390,6 @@ CREATE TABLE access_panel
             REFERENCES model (model_id)
 );
 
-CREATE TABLE zone
-(
-    zone_id           INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name              VARCHAR(255),
-    description       TEXT,
-    sys_created_by    VARCHAR(255),
-    sys_created_date  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    sys_modified_by   VARCHAR(255),
-    sys_modified_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
 CREATE TABLE task_types
 (
     task_type_id      INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -449,7 +438,6 @@ CREATE TABLE task_definition
     tolerance_hours        INT,
     make_id                INT,
     model_id               INT,
-    zone_id                INT,
     sys_created_by         VARCHAR(255),
     sys_created_date       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     sys_modified_by        VARCHAR(255),
@@ -468,10 +456,7 @@ CREATE TABLE task_definition
             REFERENCES make (make_id),
     CONSTRAINT fk_task_model
         FOREIGN KEY (model_id)
-            REFERENCES model (model_id),
-    CONSTRAINT fk_task_zone
-        FOREIGN KEY (zone_id)
-            REFERENCES zone (zone_id)
+            REFERENCES model (model_id)
 );
 
 CREATE TABLE task_access_panel

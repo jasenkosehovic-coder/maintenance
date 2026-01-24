@@ -102,16 +102,6 @@ public class TaskDefinition implements java.io.Serializable {
     this.taskTypes = taskTypes;
   }
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "zone_id")
-  public Zone getZone() {
-    return this.zone;
-  }
-
-  public void setZone(Zone zone) {
-    this.zone = zone;
-  }
-
   @Column(name = "task_number")
   public String getTaskNumber() {
     return this.taskNumber;
