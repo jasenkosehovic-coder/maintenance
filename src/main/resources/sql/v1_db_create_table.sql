@@ -120,7 +120,7 @@ CREATE TABLE `user_roles`
     CONSTRAINT `fk_user_roles_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `authorizations`
+CREATE TABLE `user_authorizations`
 (
     `authorization_id`          int          NOT NULL AUTO_INCREMENT,
     `role_id`                   int          NOT NULL,
@@ -360,16 +360,6 @@ CREATE TABLE defect_component
             REFERENCES skill (skill_id)
 );
 
-CREATE TABLE critical_inspection
-(
-    crit_ins_id       INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    type              VARCHAR(255),
-    sys_created_by    VARCHAR(255),
-    sys_created_date  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    sys_modified_by   VARCHAR(255),
-    sys_modified_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
 CREATE TABLE section
 (
     section_id        INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -437,7 +427,6 @@ CREATE TABLE task_definition
     company_text           TEXT,
     component_action       VARCHAR(255),
     task_type_id           INT, -- Dodan foreign key za task_types tabelu
-    critical_inspection_id INT,
     effectivity            VARCHAR(255),
     source                 VARCHAR(255),
     interval_type          VARCHAR(255),
@@ -468,9 +457,6 @@ CREATE TABLE task_definition
     CONSTRAINT fk_task_type
         FOREIGN KEY (task_type_id)
             REFERENCES task_types (task_type_id),
-    CONSTRAINT fk_task_critical_inspection
-        FOREIGN KEY (critical_inspection_id)
-            REFERENCES critical_inspection (crit_ins_id),
     CONSTRAINT fk_task_section
         FOREIGN KEY (section_id)
             REFERENCES section (section_id),

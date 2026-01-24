@@ -18,7 +18,6 @@ import java.util.Set;
 public class TaskDefinition implements java.io.Serializable {
 
   private int taskId;
-  private CriticalInspection criticalInspection;
   private Section section;
   private Skill skill;
   private TaskTypes taskTypes;
@@ -71,16 +70,6 @@ public class TaskDefinition implements java.io.Serializable {
 
   public void setTaskId(int taskId) {
     this.taskId = taskId;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "critical_inspection_id")
-  public CriticalInspection getCriticalInspection() {
-    return this.criticalInspection;
-  }
-
-  public void setCriticalInspection(CriticalInspection criticalInspection) {
-    this.criticalInspection = criticalInspection;
   }
 
   @ManyToOne(fetch = FetchType.LAZY)

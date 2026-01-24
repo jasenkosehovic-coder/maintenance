@@ -22,11 +22,6 @@ VALUES ('A', 'Minor scheduled line maintenance and simple defect rectification',
         FALSE),
        ('C', 'Base maintenance', TRUE);
 
-INSERT INTO critical_inspection (type)
-VALUES ('Independent inspection'),
-       ('Re-inspection'),
-       ('Leak check');
-
 INSERT INTO section (name, description)
 VALUES (1, 'Introduction'),
        (2, 'Systems and Powerplant'),
