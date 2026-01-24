@@ -137,17 +137,17 @@ export class AtlFormComponent implements OnInit {
       }),
       includeOilService: [false],
       oilService: this.fb.group({
-        hydraulicOilAddedQt: [0, [Validators.min(0)]],
+        hydraulicOilAddedQt: [{ value: 0, disabled: true }, [Validators.min(0)]],
         engineOilSelection: this.fb.group({
           engineId: [''],
-          quantity: [0, [Validators.required, Validators.min(0.01)]]
+          quantity: [{ value: 0, disabled: true }]
         }),
         engineOil: this.fb.array([])
       }),
       includeDefect: [false],
       defect: this.fb.group({
         ataChapter: [''],
-        defectNotes: [''],
+        defectNotes: ['', Validators.required],
         discrepancyNotes: [''],
         correctiveAction: this.fb.group({
           notes: [''],
@@ -159,6 +159,7 @@ export class AtlFormComponent implements OnInit {
       includeMel: [false],
       mel: this.fb.group({
         referenceId: [{ value: '', disabled: true }, Validators.required],
+        reference: [{ value: '', disabled: true }, Validators.required],
         category: [{ value: '', disabled: true }],
         catCy: [{ value: null, disabled: true }, [Validators.min(0)]],
         catTime: [{ value: '', disabled: true }, [Validators.pattern(/^\d{1,3}:[0-5]\d$/)]],
@@ -202,7 +203,10 @@ export class AtlFormComponent implements OnInit {
     });
 
     this.atlForm.get('includeOilService')?.valueChanges.subscribe(enabled => {
-      if (!enabled) {
+      const oilGroup = this.atlForm.get('oilService') as FormGroup;
+      if (enabled) {
+        oilGroup.enable({ emitEvent: false });
+      } else {
         this.resetOilService();
       }
     });
@@ -842,6 +846,11 @@ export class AtlFormComponent implements OnInit {
     return this.atlForm.get(`oilService.engineOilSelection.${controlName}`);
   }
 
+  isEngineQuantityInvalid(): boolean {
+    const quantity = this.getOilSelectionControl('quantity')?.value;
+    return Number(quantity) <= 0;
+  }
+
   addEngineOilEntry(): void {
     const selectionGroup = this.atlForm.get('oilService.engineOilSelection') as FormGroup;
     const engineId = selectionGroup.get('engineId')?.value;
@@ -986,7 +995,7 @@ export class AtlFormComponent implements OnInit {
 
   private setMaintenanceEntryState(isMaintenance: boolean): void {
     this.dateLabel = isMaintenance ? 'Maintenance date' : 'Flight date';
-    
+
     const controlNames = [
       'flightNumber',
       'flightType',
