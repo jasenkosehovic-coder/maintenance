@@ -138,7 +138,7 @@ public class AircraftService {
         aircraft.setRegistration(request.getRegistration());
         aircraft.setSerial(request.getSerial());
         aircraft.setAircraftStatus(request.getAircraftStatus());
-        aircraft.setAmmReference(request.getAmmReference());
+        aircraft.setAmpReference(request.getAmpReference());
         aircraft.setManufactureDate(request.getManufactureDate());
         aircraft.setMtowKg(request.getMtowKg());
         aircraft.setTotalCycles(request.getTotalCycles());
@@ -193,7 +193,7 @@ public class AircraftService {
                 aircraft.getRegistration(),
                 aircraft.getSerial(),
                 aircraft.getAircraftStatus(),
-                aircraft.getAmmReference(),
+                aircraft.getAmpReference(),
                 aircraft.getManufactureDate(),
                 aircraft.getMtowKg(),
                 aircraft.getTotalCycles(),

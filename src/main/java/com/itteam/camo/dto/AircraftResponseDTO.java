@@ -17,7 +17,7 @@ public class AircraftResponseDTO {
   private String registration;
   private String serial;
   private String aircraftStatus;
-  private String ammReference;
+  private String ampReference;
   private LocalDate manufactureDate;
   private Double mtowKg;
   private Integer totalCycles;

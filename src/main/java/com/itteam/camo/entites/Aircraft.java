@@ -30,7 +30,7 @@ public class Aircraft implements java.io.Serializable {
   private String registration;
   private String serial;
   private String aircraftStatus;
-  private String ammReference;
+  private String ampReference;
   private LocalDate manufactureDate;
   private Double mtowKg;
   private Integer totalCycles;
@@ -124,13 +124,13 @@ public class Aircraft implements java.io.Serializable {
     this.aircraftStatus = aircraftStatus;
   }
 
-  @Column(name = "amm_reference")
-  public String getAmmReference() {
-    return this.ammReference;
+  @Column(name = "amp_reference")
+  public String getAmpReference() {
+    return this.ampReference;
   }
 
-  public void setAmmReference(String ammReference) {
-    this.ammReference = ammReference;
+  public void setAmpReference(String ampReference) {
+    this.ampReference = ampReference;
   }
 
   @Column(name = "manufacture_date", length = 10)

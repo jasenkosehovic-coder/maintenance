@@ -13,7 +13,7 @@ interface AircraftResponse {
   registration: string;
   serial: string;
   aircraftStatus?: string | null;
-  ammReference?: string | null;
+  ampReference?: string | null;
   manufactureDate?: string | null;
   mtowKg?: number | null;
   totalCycles?: number | null;
@@ -35,7 +35,7 @@ interface AircraftRequest {
   registration: string;
   serial: string;
   aircraftStatus: string | null;
-  ammReference: string | null;
+  ampReference: string | null;
   manufactureDate: string | null;
   mtowKg: number | null;
   totalCycles: number | null;
@@ -67,7 +67,7 @@ export class AircraftsComponent {
     'registration',
     'serial',
     'aircraftStatus',
-    'ammReference',
+    'ampReference',
     'mtowKg',
     'manufactureDate',
     'totalCycles',
@@ -88,7 +88,7 @@ export class AircraftsComponent {
     'registration',
     'serial',
     'aircraftStatus',
-    'ammReference',
+    'ampReference',
     'mtowKg',
     'manufactureDate',
     'totalCycles',
@@ -169,11 +169,11 @@ export class AircraftsComponent {
       placeholder: 'Status'
     },
     {
-      key: 'ammReference',
-      label: 'AMM Reference',
+      key: 'ampReference',
+      label: 'AMP Reference',
       type: 'text',
       visible: true,
-      placeholder: 'AMM reference'
+      placeholder: 'AMP reference'
     },
     {
       key: 'mtowKg',
@@ -353,7 +353,7 @@ export class AircraftsComponent {
       registration: row.registration,
       serial: row.serial,
       aircraftStatus: row.aircraftStatus || null,
-      ammReference: row.ammReference || null,
+      ampReference: row.ampReference || null,
       manufactureDate: row.manufactureDate || null,
       mtowKg: this.toNumberOrNull(row.mtowKg),
       totalCycles: this.toNumberOrNull(row.totalCycles),
