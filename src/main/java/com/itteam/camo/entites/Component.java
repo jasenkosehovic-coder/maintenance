@@ -37,18 +37,18 @@ public class Component implements java.io.Serializable {
     private String parentSerialNumber;
     private LocalDate manufacturingDate;
     private String name;
+    private String status;
+    private LocalDate installDate;
+    private Integer installCycles;
+    private String installHours;
     private Integer totalCycles;
     private String totalHours;
-    private Integer installCycles;
-    private LocalDate installDate;
-    private String installHours;
-    private Boolean active;
     private String replaceComponentSerial;
-    private String status;
-    private Integer maxCycles;
-    private LocalDate maxDate;
-    private String maxHours;
+    private LocalDate dueDate;
+    private Integer limitCycles;
+    private String limitHours;
     private String ata;
+    private Boolean active;
     private String sysCreatedBy;
     @CreatedDate
     @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
@@ -299,31 +299,31 @@ public class Component implements java.io.Serializable {
         this.status = status;
     }
 
-    @Column(name = "max_cycles")
-    public Integer getMaxCycles() {
-        return this.maxCycles;
+    @Column(name = "limit_cycles")
+    public Integer getLimitCycles() {
+        return this.limitCycles;
     }
 
-    public void setMaxCycles(Integer maxCycles) {
-        this.maxCycles = maxCycles;
+    public void setLimitCycles(Integer limitCycles) {
+        this.limitCycles = limitCycles;
     }
 
-    @Column(name = "max_date", length = 10)
-    public LocalDate getMaxDate() {
-        return this.maxDate;
+    @Column(name = "due_date", length = 10)
+    public LocalDate getDueDate() {
+        return this.dueDate;
     }
 
-    public void setMaxDate(LocalDate maxDate) {
-        this.maxDate = maxDate;
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
     }
 
-    @Column(name = "max_hours", length = 20)
-    public String getMaxHours() {
-        return this.maxHours;
+    @Column(name = "limit_hours", length = 20)
+    public String getLimitHours() {
+        return this.limitHours;
     }
 
-    public void setMaxHours(String maxHours) {
-        this.maxHours = maxHours;
+    public void setLimitHours(String limitHours) {
+        this.limitHours = limitHours;
     }
 
     @Column(name = "ata", length = 20)

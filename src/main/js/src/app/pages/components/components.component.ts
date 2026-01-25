@@ -23,16 +23,16 @@ interface ComponentResponse {
   parentSerialNumber?: string | null;
   manufacturingDate?: string | null;
   name?: string | null;
-  totalCycles?: number | null;
-  totalHours?: string | null;
+  csn?: number | null;
+  tsn?: string | null;
   installCycles?: number | null;
   installDate?: string | null;
   installHours?: string | null;
   active?: boolean | null;
   status?: string | null;
-  maxCycles?: number | null;
-  maxDate?: string | null;
-  maxHours?: string | null;
+  limitCycles?: number | null;
+  dueDate?: string | null;
+  limitHours?: string | null;
   ata?: string | null;
 }
 
@@ -47,16 +47,16 @@ interface ComponentRequest {
   parentSerialNumber: string | null;
   manufacturingDate: string | null;
   name: string | null;
-  totalCycles: number | null;
-  totalHours: string | null;
+  csn: number | null;
+  tsn: string | null;
   installCycles: number | null;
   installDate: string | null;
   installHours: string | null;
   active: boolean | null;
   status: string | null;
-  maxCycles: number | null;
-  maxDate: string | null;
-  maxHours: string | null;
+  limitCycles: number | null;
+  dueDate: string | null;
+  limitHours: string | null;
   ata: string | null;
 }
 
@@ -84,11 +84,11 @@ export class ComponentsComponent {
     'installDate',
     'installCycles',
     'installHours',
-    'totalCycles',
-    'totalHours',
-    'maxDate',
-    'maxCycles',
-    'maxHours',
+    'csn',
+    'tsn',
+    'dueDate',
+    'limitCycles',
+    'limitHours',
     'ata',
     'active'
   ];
@@ -107,11 +107,11 @@ export class ComponentsComponent {
     'installDate',
     'installCycles',
     'installHours',
-    'totalCycles',
-    'totalHours',
-    'maxDate',
-    'maxCycles',
-    'maxHours',
+    'csn',
+    'tsn',
+    'dueDate',
+    'limitCycles',
+    'limitHours',
     'ata',
     'active'
   ];
@@ -219,16 +219,16 @@ export class ComponentsComponent {
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'totalCycles',
-      label: 'Total Cycles',
+      key: 'csn',
+      label: 'CSN',
       type: 'number',
       visible: true,
       min: 0,
-      placeholder: 'Total cycles'
+      placeholder: 'CSN'
     },
     {
-      key: 'totalHours',
-      label: 'Total Hours',
+      key: 'tsn',
+      label: 'TSN',
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
@@ -238,16 +238,16 @@ export class ComponentsComponent {
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'maxCycles',
-      label: 'Max Cycles',
+      key: 'limitCycles',
+      label: 'Limit Cycles',
       type: 'number',
       visible: true,
       min: 0,
-      placeholder: 'Max cycles'
+      placeholder: 'Limit cycles'
     },
     {
-      key: 'maxHours',
-      label: 'Max Hours',
+      key: 'limitHours',
+      label: 'Limit Hours',
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
@@ -257,8 +257,8 @@ export class ComponentsComponent {
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'maxDate',
-      label: 'Max Date',
+      key: 'dueDate',
+      label: 'Due Date',
       type: 'date',
       visible: true,
       placeholder: 'DD-MM-YYYY'
@@ -391,16 +391,16 @@ export class ComponentsComponent {
       parentSerialNumber: row.parentSerialNumber || null,
       manufacturingDate: row.manufacturingDate || null,
       name: row.name || null,
-      totalCycles: this.toNumberOrNull(row.totalCycles),
-      totalHours: row.totalHours || null,
+      csn: this.toNumberOrNull(row.csn),
+      tsn: row.tsn || null,
       installCycles: this.toNumberOrNull(row.installCycles),
       installDate: row.installDate || null,
       installHours: row.installHours || null,
       active: row.active ?? true,
       status: row.status || null,
-      maxCycles: this.toNumberOrNull(row.maxCycles),
-      maxDate: row.maxDate || null,
-      maxHours: row.maxHours || null,
+      limitCycles: this.toNumberOrNull(row.limitCycles),
+      dueDate: row.dueDate || null,
+      limitHours: row.limitHours || null,
       ata: row.ata || null
     };
   }
