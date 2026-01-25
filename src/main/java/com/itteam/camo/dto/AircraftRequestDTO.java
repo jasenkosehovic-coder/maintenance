@@ -24,6 +24,8 @@ public class AircraftRequestDTO {
   private LocalDate phaseInDate;
   private Integer phaseInCycles;
   private String phaseInHours;
+  private Integer dsgCycles;
+  private String dsgHours;
   private Integer cautionCycles;
   private String cautionHours;
   private Integer cautionDays;

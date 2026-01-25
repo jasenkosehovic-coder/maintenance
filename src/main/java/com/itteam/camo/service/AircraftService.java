@@ -146,6 +146,8 @@ public class AircraftService {
         aircraft.setPhaseInDate(request.getPhaseInDate());
         aircraft.setPhaseInCycles(request.getPhaseInCycles());
         aircraft.setPhaseInHours(request.getPhaseInHours());
+        aircraft.setDsgCycles(request.getDsgCycles());
+        aircraft.setDsgHours(request.getDsgHours());
         aircraft.setCautionCycles(request.getCautionCycles());
         aircraft.setCautionHours(request.getCautionHours());
         aircraft.setCautionDays(request.getCautionDays());
@@ -201,6 +203,8 @@ public class AircraftService {
                 aircraft.getPhaseInDate(),
                 aircraft.getPhaseInCycles(),
                 aircraft.getPhaseInHours(),
+                aircraft.getDsgCycles(),
+                aircraft.getDsgHours(),
                 aircraft.getCautionCycles(),
                 aircraft.getCautionHours(),
                 aircraft.getCautionDays(),

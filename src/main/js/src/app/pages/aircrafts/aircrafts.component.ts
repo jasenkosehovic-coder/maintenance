@@ -21,6 +21,8 @@ interface AircraftResponse {
   phaseInDate?: string | null;
   phaseInCycles?: number | null;
   phaseInHours?: string | null;
+  dsgCycles?: number | null;
+  dsgHours?: string | null;
   cautionCycles?: number | null;
   cautionHours?: string | null;
   cautionDays?: number | null;
@@ -43,6 +45,8 @@ interface AircraftRequest {
   phaseInDate: string | null;
   phaseInCycles: number | null;
   phaseInHours: string | null;
+  dsgCycles: number | null;
+  dsgHours: string | null;
   cautionCycles: number | null;
   cautionHours: string | null;
   cautionDays: number | null;
@@ -245,7 +249,25 @@ export class AircraftsComponent {
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
-
+    },
+    {
+      key: 'dsgCycles',
+      label: 'DSG Cycles',
+      type: 'number',
+      min: 0,
+      visible: true,
+      placeholder: 'DSG cycles'
+    },
+    {
+      key: 'dsgHours',
+      label: 'DSG Hours',
+      type: 'text',
+      visible: true,
+      placeholder: 'HH:MM format',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
     },
     {
       key: 'cautionDays',
@@ -373,6 +395,8 @@ export class AircraftsComponent {
       phaseInDate: row.phaseInDate || null,
       phaseInCycles: this.toNumberOrNull(row.phaseInCycles),
       phaseInHours: row.phaseInHours || null,
+      dsgCycles: this.toNumberOrNull(row.dsgCycles),
+      dsgHours: row.dsgHours || null,
       cautionCycles: this.toNumberOrNull(row.cautionCycles),
       cautionHours: row.cautionHours || null,
       cautionDays: this.toNumberOrNull(row.cautionDays),

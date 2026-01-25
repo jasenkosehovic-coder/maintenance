@@ -38,6 +38,8 @@ public class Aircraft implements java.io.Serializable {
   private LocalDate phaseInDate;
   private Integer phaseInCycles;
   private String phaseInHours;
+  private Integer dsgCycles;
+  private String dsgHours;
   private Integer cautionCycles;
   private String cautionHours;
   private Integer cautionDays;
@@ -264,6 +266,24 @@ public class Aircraft implements java.io.Serializable {
 
   public void setPhaseInHours(String phaseInHours) {
     this.phaseInHours = phaseInHours;
+  }
+
+  @Column(name = "dsg_cycles")
+  public Integer getDsgCycles() {
+    return dsgCycles;
+  }
+
+  public void setDsgCycles(Integer dsgCycles) {
+    this.dsgCycles = dsgCycles;
+  }
+
+  @Column(name = "dsg_hours", length = 20)
+  public String getDsgHours() {
+    return dsgHours;
+  }
+
+  public void setDsgHours(String dsgHours) {
+    this.dsgHours = dsgHours;
   }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "aircraft")
