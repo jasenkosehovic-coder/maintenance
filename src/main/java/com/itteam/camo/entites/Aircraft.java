@@ -40,7 +40,7 @@ public class Aircraft implements java.io.Serializable {
   private String installHours;
   private Integer cautionCycles;
   private String cautionHours;
-  private Integer cautionDate;
+  private Integer cautionDays;
   private String sysCreatedBy;
   @CreatedDate
   @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
@@ -230,13 +230,13 @@ public class Aircraft implements java.io.Serializable {
     this.active = active;
   }
 
-  @Column(name = "caution_date")
-  public Integer getCautionDate() {
-    return cautionDate;
+  @Column(name = "caution_days")
+  public Integer getCautionDays() {
+    return cautionDays;
   }
 
-  public void setCautionDate(Integer cautionDate) {
-    this.cautionDate = cautionDate;
+  public void setCautionDays(Integer cautionDays) {
+    this.cautionDays = cautionDays;
   }
 
   @Column(name = "install_date", length = 10)

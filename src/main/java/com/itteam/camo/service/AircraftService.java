@@ -148,7 +148,7 @@ public class AircraftService {
         aircraft.setInstallHours(request.getInstallHours());
         aircraft.setCautionCycles(request.getCautionCycles());
         aircraft.setCautionHours(request.getCautionHours());
-        aircraft.setCautionDate(request.getCautionDate());
+        aircraft.setCautionDays(request.getCautionDays());
 
         if (isCreate) {
             aircraft.setCompanies(resolveCompany(request.getCompanyId(), user));
@@ -203,7 +203,7 @@ public class AircraftService {
                 aircraft.getInstallHours(),
                 aircraft.getCautionCycles(),
                 aircraft.getCautionHours(),
-                aircraft.getCautionDate(),
+                aircraft.getCautionDays(),
                 companyId,
                 aircraft.isActive(),
                 userAircrafts != null ? userAircrafts.isDefaultAircraft() : null

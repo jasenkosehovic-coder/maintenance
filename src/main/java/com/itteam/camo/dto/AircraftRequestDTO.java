@@ -26,7 +26,7 @@ public class AircraftRequestDTO {
   private String installHours;
   private Integer cautionCycles;
   private String cautionHours;
-  private Integer cautionDate;
+  private Integer cautionDays;
   private Integer companyId;
   private Boolean active;
   private Boolean defaultAircraft;

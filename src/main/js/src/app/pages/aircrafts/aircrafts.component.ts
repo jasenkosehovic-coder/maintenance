@@ -23,7 +23,7 @@ interface AircraftResponse {
   installHours?: string | null;
   cautionCycles?: number | null;
   cautionHours?: string | null;
-  cautionDate?: number | null;
+  cautionDays?: number | null;
   companyId?: number | null;
   active?: boolean | null;
   defaultAircraft?: boolean | null;
@@ -45,7 +45,7 @@ interface AircraftRequest {
   installHours: string | null;
   cautionCycles: number | null;
   cautionHours: string | null;
-  cautionDate: number | null;
+  cautionDays: number | null;
   companyId: number | null;
   active: boolean | null;
   defaultAircraft: boolean | null;
@@ -237,12 +237,12 @@ export class AircraftsComponent {
 
     },
     {
-      key: 'cautionDate',
-      label: 'Caution Date',
+      key: 'cautionDays',
+      label: 'Caution Days',
       type: 'number',
       min: 0,
       visible: true,
-      placeholder: 'Caution date'
+      placeholder: 'Caution days'
     },
     {
       key: 'cautionCycles',
@@ -364,7 +364,7 @@ export class AircraftsComponent {
       installHours: row.installHours || null,
       cautionCycles: this.toNumberOrNull(row.cautionCycles),
       cautionHours: row.cautionHours || null,
-      cautionDate: row.cautionDate || null,
+      cautionDays: this.toNumberOrNull(row.cautionDays),
       companyId: this.authService.getCompanyId(),
       active: row.active ?? true,
       defaultAircraft: row.defaultAircraft ?? false
