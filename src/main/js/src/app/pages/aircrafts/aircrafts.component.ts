@@ -23,7 +23,7 @@ interface AircraftResponse {
   installHours?: string | null;
   cautionCycles?: number | null;
   cautionHours?: string | null;
-  cautionDate?: string | null;
+  cautionDate?: number | null;
   companyId?: number | null;
   active?: boolean | null;
   defaultAircraft?: boolean | null;
@@ -45,7 +45,7 @@ interface AircraftRequest {
   installHours: string | null;
   cautionCycles: number | null;
   cautionHours: string | null;
-  cautionDate: string | null;
+  cautionDate: number | null;
   companyId: number | null;
   active: boolean | null;
   defaultAircraft: boolean | null;
@@ -239,9 +239,10 @@ export class AircraftsComponent {
     {
       key: 'cautionDate',
       label: 'Caution Date',
-      type: 'date',
+      type: 'number',
+      min: 0,
       visible: true,
-      placeholder: 'DD-MM-YYYY'
+      placeholder: 'Caution date'
     },
     {
       key: 'cautionCycles',
