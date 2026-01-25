@@ -203,7 +203,7 @@ export class ComponentsComponent {
       visible: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
-      pattern: '^\\d{1,5}:[0-5]\\d$',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
@@ -222,7 +222,7 @@ export class ComponentsComponent {
       visible: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
-      pattern: '^\\d{1,5}:[0-5]\\d$',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
@@ -241,7 +241,7 @@ export class ComponentsComponent {
       visible: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
-      pattern: '^\\d{1,5}:[0-5]\\d$',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
