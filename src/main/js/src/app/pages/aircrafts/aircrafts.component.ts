@@ -16,8 +16,8 @@ interface AircraftResponse {
   ampReference?: string | null;
   manufactureDate?: string | null;
   mtowKg?: number | null;
-  totalCycles?: number | null;
-  totalHours?: string | null;
+  csn?: number | null;
+  tsn?: string | null;
   phaseInDate?: string | null;
   phaseInCycles?: number | null;
   phaseInHours?: string | null;
@@ -40,8 +40,8 @@ interface AircraftRequest {
   ampReference: string | null;
   manufactureDate: string | null;
   mtowKg: number | null;
-  totalCycles: number | null;
-  totalHours: string | null;
+  csn: number | null;
+  tsn: string | null;
   phaseInDate: string | null;
   phaseInCycles: number | null;
   phaseInHours: string | null;
@@ -195,16 +195,16 @@ export class AircraftsComponent {
       placeholder: 'DD-MM-YYYY'
     },
     {
-      key: 'totalCycles',
-      label: 'Total Cycles',
+      key: 'csn',
+      label: 'CSN',
       type: 'number',
       min: 0,
       visible: true,
-      placeholder: 'Total cycles'
+      placeholder: 'CSN'
     },
     {
-      key: 'totalHours',
-      label: 'Total Hours',
+      key: 'tsn',
+      label: 'TSN',
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
@@ -390,8 +390,8 @@ export class AircraftsComponent {
       ampReference: row.ampReference || null,
       manufactureDate: row.manufactureDate || null,
       mtowKg: this.toNumberOrNull(row.mtowKg),
-      totalCycles: this.toNumberOrNull(row.totalCycles),
-      totalHours: row.totalHours || null,
+      csn: this.toNumberOrNull(row.csn),
+      tsn: row.tsn || null,
       phaseInDate: row.phaseInDate || null,
       phaseInCycles: this.toNumberOrNull(row.phaseInCycles),
       phaseInHours: row.phaseInHours || null,

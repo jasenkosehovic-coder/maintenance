@@ -33,8 +33,8 @@ public class Aircraft implements java.io.Serializable {
   private String ampReference;
   private LocalDate manufactureDate;
   private Double mtowKg;
-  private Integer totalCycles;
-  private String totalHours;
+  private Integer csn;
+  private String tsn;
   private LocalDate phaseInDate;
   private Integer phaseInCycles;
   private String phaseInHours;
@@ -153,22 +153,22 @@ public class Aircraft implements java.io.Serializable {
     this.mtowKg = mtowKg;
   }
 
-  @Column(name = "total_cycles")
-  public Integer getTotalCycles() {
-    return this.totalCycles;
+  @Column(name = "cycle_since_new")
+  public Integer getCsn() {
+    return this.csn;
   }
 
-  public void setTotalCycles(Integer totalCycles) {
-    this.totalCycles = totalCycles;
+  public void setCsn(Integer csn) {
+    this.csn = csn;
   }
 
-  @Column(name = "total_hours", length = 20)
-  public String getTotalHours() {
-    return this.totalHours;
+  @Column(name = "time_since_new", length = 20)
+  public String getTsn() {
+    return this.tsn;
   }
 
-  public void setTotalHours(String totalHours) {
-    this.totalHours = totalHours;
+  public void setTsn(String tsn) {
+    this.tsn = tsn;
   }
 
   @Column(name = "caution_cycles")

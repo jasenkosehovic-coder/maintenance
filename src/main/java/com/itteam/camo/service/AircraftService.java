@@ -141,8 +141,8 @@ public class AircraftService {
         aircraft.setAmpReference(request.getAmpReference());
         aircraft.setManufactureDate(request.getManufactureDate());
         aircraft.setMtowKg(request.getMtowKg());
-        aircraft.setTotalCycles(request.getTotalCycles());
-        aircraft.setTotalHours(request.getTotalHours());
+        aircraft.setCsn(request.getCsn());
+        aircraft.setTsn(request.getTsn());
         aircraft.setPhaseInDate(request.getPhaseInDate());
         aircraft.setPhaseInCycles(request.getPhaseInCycles());
         aircraft.setPhaseInHours(request.getPhaseInHours());
@@ -198,8 +198,8 @@ public class AircraftService {
                 aircraft.getAmpReference(),
                 aircraft.getManufactureDate(),
                 aircraft.getMtowKg(),
-                aircraft.getTotalCycles(),
-                aircraft.getTotalHours(),
+                aircraft.getCsn(),
+                aircraft.getTsn(),
                 aircraft.getPhaseInDate(),
                 aircraft.getPhaseInCycles(),
                 aircraft.getPhaseInHours(),

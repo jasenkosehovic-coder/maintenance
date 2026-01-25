@@ -20,8 +20,8 @@ public class AircraftResponseDTO {
   private String ampReference;
   private LocalDate manufactureDate;
   private Double mtowKg;
-  private Integer totalCycles;
-  private String totalHours;
+  private Integer csn;
+  private String tsn;
   private LocalDate phaseInDate;
   private Integer phaseInCycles;
   private String phaseInHours;
