@@ -270,9 +270,10 @@ export class ComponentsComponent {
       visible: true,
       required: true,
       options: [
-        { label: 'Installed', value: 'INSTALLED' },
-        { label: 'Not Installed', value: 'NOT_INSTALLED' },
-        { label: 'In Stock', value: 'IN_STOCK' }
+        { label: 'Overhauled', value: 'OVERH' },
+        { label: 'Repaired', value: 'REPA' },
+        { label: 'Tested', value: 'TEST' },
+        { label: 'New', value: 'NEW' }
       ],
       placeholder: 'Select status',
       requiredMessage: 'Status is required.'
