@@ -18,11 +18,8 @@ import java.util.Set;
 public class TaskDefinition implements java.io.Serializable {
 
   private int taskId;
-  private CriticalInspection criticalInspection;
-  private Section section;
   private Skill skill;
   private TaskTypes taskTypes;
-  private Zone zone;
   private String taskNumber;
   private String title;
   private String description;
@@ -74,26 +71,6 @@ public class TaskDefinition implements java.io.Serializable {
   }
 
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "critical_inspection_id")
-  public CriticalInspection getCriticalInspection() {
-    return this.criticalInspection;
-  }
-
-  public void setCriticalInspection(CriticalInspection criticalInspection) {
-    this.criticalInspection = criticalInspection;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "section_id")
-  public Section getSection() {
-    return this.section;
-  }
-
-  public void setSection(Section section) {
-    this.section = section;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "skill_id")
   public Skill getSkill() {
     return this.skill;
@@ -111,16 +88,6 @@ public class TaskDefinition implements java.io.Serializable {
 
   public void setTaskTypes(TaskTypes taskTypes) {
     this.taskTypes = taskTypes;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "zone_id")
-  public Zone getZone() {
-    return this.zone;
-  }
-
-  public void setZone(Zone zone) {
-    this.zone = zone;
   }
 
   @Column(name = "task_number")

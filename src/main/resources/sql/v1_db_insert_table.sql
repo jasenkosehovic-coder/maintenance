@@ -22,21 +22,6 @@ VALUES ('A', 'Minor scheduled line maintenance and simple defect rectification',
         FALSE),
        ('C', 'Base maintenance', TRUE);
 
-INSERT INTO critical_inspection (type)
-VALUES ('Independent inspection'),
-       ('Re-inspection'),
-       ('Leak check');
-
-INSERT INTO section (name, description)
-VALUES (1, 'Introduction'),
-       (2, 'Systems and Powerplant'),
-       (3, 'Structures'),
-       (4, 'Zonal Inspections'),
-       (5, 'Life limited parts'),
-       (6, 'Airworthiness Direktives or Inspection Service Bulletin repettitive tasks'),
-       (7, 'STC and motifications derived tasks'),
-       (8, 'Structual repairs tasks');
-
 INSERT INTO task_types (task_code, task_name, task_description)
 VALUES ('SVC', 'Service', 'Refers to tasks like checking fluid levels, draining traps, or refilling a system.'),
        ('CHK', 'Check', 'A general inspection to verify the condition or presence of an item.'),
@@ -84,15 +69,6 @@ VALUES ('Manual Revision'),
        ('Part Replacement'),
        ('Records Verification'),
        ('Repair');
-
-INSERT INTO paragraph_status_code (code, is_closed)
-VALUES ('Open', FALSE),
-       ('Closed', TRUE),
-       ('Not Applicable', TRUE),
-       ('Repetitive', FALSE),
-       ('Superseded', TRUE),
-       ('Completed', TRUE),
-       ('Canceled', TRUE);
 
 
 INSERT INTO countries (name, code, code3, numeric_code) VALUES

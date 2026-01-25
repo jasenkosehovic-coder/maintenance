@@ -19,7 +19,6 @@ public class ParagraphInformationComp implements java.io.Serializable {
 
   private int paragraphInfoCompId;
   private Component component;
-  private ParagraphStatusCode paragraphStatusCode;
   private SiDefinition siDefinition;
   private SiType siType;
   private String identifier;
@@ -56,16 +55,6 @@ public class ParagraphInformationComp implements java.io.Serializable {
 
   public void setComponent(Component component) {
     this.component = component;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "paragraph_status_code_id")
-  public ParagraphStatusCode getParagraphStatusCode() {
-    return this.paragraphStatusCode;
-  }
-
-  public void setParagraphStatusCode(ParagraphStatusCode paragraphStatusCode) {
-    this.paragraphStatusCode = paragraphStatusCode;
   }
 
   @ManyToOne(fetch = FetchType.LAZY)

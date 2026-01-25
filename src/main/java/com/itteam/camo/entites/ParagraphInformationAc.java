@@ -18,7 +18,6 @@ import java.util.Set;
 public class ParagraphInformationAc implements java.io.Serializable {
 
   private int paragraphInformationAcId;
-  private ParagraphStatusCode paragraphStatusCode;
   private String issueNumber;
   private String remarks;
   private Float lastAccHours;
@@ -43,16 +42,6 @@ public class ParagraphInformationAc implements java.io.Serializable {
 
   public void setParagraphInformationAcId(int paragraphInformationAcId) {
     this.paragraphInformationAcId = paragraphInformationAcId;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "paragraph_status_code_id")
-  public ParagraphStatusCode getParagraphStatusCode() {
-    return this.paragraphStatusCode;
-  }
-
-  public void setParagraphStatusCode(ParagraphStatusCode paragraphStatusCode) {
-    this.paragraphStatusCode = paragraphStatusCode;
   }
 
   @Column(name = "issue_number")

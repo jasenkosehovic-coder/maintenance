@@ -120,7 +120,7 @@ CREATE TABLE `user_roles`
     CONSTRAINT `fk_user_roles_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `authorizations`
+CREATE TABLE `user_authorizations`
 (
     `authorization_id`          int          NOT NULL AUTO_INCREMENT,
     `role_id`                   int          NOT NULL,
@@ -360,27 +360,6 @@ CREATE TABLE defect_component
             REFERENCES skill (skill_id)
 );
 
-CREATE TABLE critical_inspection
-(
-    crit_ins_id       INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    type              VARCHAR(255),
-    sys_created_by    VARCHAR(255),
-    sys_created_date  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    sys_modified_by   VARCHAR(255),
-    sys_modified_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
-CREATE TABLE section
-(
-    section_id        INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name              VARCHAR(255),
-    description       TEXT,
-    sys_created_by    VARCHAR(255),
-    sys_created_date  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    sys_modified_by   VARCHAR(255),
-    sys_modified_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
 CREATE TABLE access_panel
 (
     access_panel_id   INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -398,17 +377,6 @@ CREATE TABLE access_panel
     CONSTRAINT fk_access_panel_model
         FOREIGN KEY (model_id)
             REFERENCES model (model_id)
-);
-
-CREATE TABLE zone
-(
-    zone_id           INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    name              VARCHAR(255),
-    description       TEXT,
-    sys_created_by    VARCHAR(255),
-    sys_created_date  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    sys_modified_by   VARCHAR(255),
-    sys_modified_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE task_types
@@ -437,11 +405,9 @@ CREATE TABLE task_definition
     company_text           TEXT,
     component_action       VARCHAR(255),
     task_type_id           INT, -- Dodan foreign key za task_types tabelu
-    critical_inspection_id INT,
     effectivity            VARCHAR(255),
     source                 VARCHAR(255),
     interval_type          VARCHAR(255),
-    section_id             INT,
     skill_id               INT,
     ata                    VARCHAR(255),
     cdccl                  BOOLEAN,
@@ -460,7 +426,6 @@ CREATE TABLE task_definition
     tolerance_hours        INT,
     make_id                INT,
     model_id               INT,
-    zone_id                INT,
     sys_created_by         VARCHAR(255),
     sys_created_date       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     sys_modified_by        VARCHAR(255),
@@ -468,12 +433,6 @@ CREATE TABLE task_definition
     CONSTRAINT fk_task_type
         FOREIGN KEY (task_type_id)
             REFERENCES task_types (task_type_id),
-    CONSTRAINT fk_task_critical_inspection
-        FOREIGN KEY (critical_inspection_id)
-            REFERENCES critical_inspection (crit_ins_id),
-    CONSTRAINT fk_task_section
-        FOREIGN KEY (section_id)
-            REFERENCES section (section_id),
     CONSTRAINT fk_task_skill
         FOREIGN KEY (skill_id)
             REFERENCES skill (skill_id),
@@ -482,10 +441,7 @@ CREATE TABLE task_definition
             REFERENCES make (make_id),
     CONSTRAINT fk_task_model
         FOREIGN KEY (model_id)
-            REFERENCES model (model_id),
-    CONSTRAINT fk_task_zone
-        FOREIGN KEY (zone_id)
-            REFERENCES zone (zone_id)
+            REFERENCES model (model_id)
 );
 
 CREATE TABLE task_access_panel
@@ -808,23 +764,11 @@ CREATE TABLE paragraph_information
             REFERENCES compliance_task_type (compliance_task_type_id)
 );
 
-CREATE TABLE paragraph_status_code
-(
-    paragraph_status_id INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    code                VARCHAR(255) NOT NULL,
-    is_closed           BOOLEAN,
-    sys_created_by      VARCHAR(255),
-    sys_created_date    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    sys_modified_by     VARCHAR(255),
-    sys_modified_date   TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
 CREATE TABLE paragraph_information_ac
 (
     paragraph_information_ac_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     issue_number                VARCHAR(255),
     remarks                     TEXT,
-    paragraph_status_code_id    INT,
     last_acc_hours              FLOAT,
     last_acc_cycles             INT,
     last_acc_date               DATE,
@@ -834,10 +778,7 @@ CREATE TABLE paragraph_information_ac
     sys_created_by              VARCHAR(255),
     sys_created_date            TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     sys_modified_by             VARCHAR(255),
-    sys_modified_date           TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_paragraph_info_ac_status
-        FOREIGN KEY (paragraph_status_code_id)
-            REFERENCES paragraph_status_code (paragraph_status_id)
+    sys_modified_date           TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE paragraph_information_comp
@@ -848,7 +789,6 @@ CREATE TABLE paragraph_information_comp
     si_definition_id         INT,
     identifier               VARCHAR(255),
     remarks                  TEXT,
-    paragraph_status_code_id INT,
     last_acc_hours           FLOAT,
     last_acc_cycles          INT,
     last_acc_date            DATE,
@@ -867,8 +807,5 @@ CREATE TABLE paragraph_information_comp
             REFERENCES si_type (si_type_id),
     CONSTRAINT fk_paragraph_info_comp_si_def
         FOREIGN KEY (si_definition_id)
-            REFERENCES si_definition (si_definition_id),
-    CONSTRAINT fk_paragraph_info_comp_status
-        FOREIGN KEY (paragraph_status_code_id)
-            REFERENCES paragraph_status_code (paragraph_status_id)
+            REFERENCES si_definition (si_definition_id)
 );
