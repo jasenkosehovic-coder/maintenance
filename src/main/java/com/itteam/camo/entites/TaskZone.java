@@ -19,7 +19,6 @@ public class TaskZone implements java.io.Serializable {
 
   private int taskZoneId;
   private TaskDefinition taskDefinition;
-  private Zone zone;
   private String notes;
   private String sysCreatedBy;
   private LocalDateTime sysCreatedDate;
@@ -47,16 +46,6 @@ public class TaskZone implements java.io.Serializable {
 
   public void setTaskDefinition(TaskDefinition taskDefinition) {
     this.taskDefinition = taskDefinition;
-  }
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "zone_id")
-  public Zone getZone() {
-    return this.zone;
-  }
-
-  public void setZone(Zone zone) {
-    this.zone = zone;
   }
 
   @Column(name = "notes", length = 65535)

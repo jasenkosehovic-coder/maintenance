@@ -20,7 +20,6 @@ public class TaskDefinition implements java.io.Serializable {
   private int taskId;
   private Skill skill;
   private TaskTypes taskTypes;
-  private Zone zone;
   private String taskNumber;
   private String title;
   private String description;

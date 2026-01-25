@@ -19,7 +19,6 @@ public class ParagraphInformationComp implements java.io.Serializable {
 
   private int paragraphInfoCompId;
   private Component component;
-  private ParagraphStatusCode paragraphStatusCode;
   private SiDefinition siDefinition;
   private SiType siType;
   private String identifier;
