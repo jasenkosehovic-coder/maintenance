@@ -32,7 +32,6 @@ public class Aircraft implements java.io.Serializable {
   private String aircraftStatus;
   private String ammReference;
   private LocalDate manufactureDate;
-  private String mpdReference;
   private Double mtowKg;
   private Integer totalCycles;
   private String totalHours;
@@ -141,15 +140,6 @@ public class Aircraft implements java.io.Serializable {
 
   public void setManufactureDate(LocalDate manufactureDate) {
     this.manufactureDate = manufactureDate;
-  }
-
-  @Column(name = "mpd_reference")
-  public String getMpdReference() {
-    return this.mpdReference;
-  }
-
-  public void setMpdReference(String mpdReference) {
-    this.mpdReference = mpdReference;
   }
 
   @Column(name = "mtow_kg", columnDefinition = "DECIMAL(22,2)")

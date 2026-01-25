@@ -15,7 +15,6 @@ interface AircraftResponse {
   aircraftStatus?: string | null;
   ammReference?: string | null;
   manufactureDate?: string | null;
-  mpdReference?: string | null;
   mtowKg?: number | null;
   totalCycles?: number | null;
   totalHours?: string | null;
@@ -38,7 +37,6 @@ interface AircraftRequest {
   aircraftStatus: string | null;
   ammReference: string | null;
   manufactureDate: string | null;
-  mpdReference: string | null;
   mtowKg: number | null;
   totalCycles: number | null;
   totalHours: string | null;
@@ -70,7 +68,6 @@ export class AircraftsComponent {
     'serial',
     'aircraftStatus',
     'ammReference',
-    'mpdReference',
     'mtowKg',
     'manufactureDate',
     'totalCycles',
@@ -92,7 +89,6 @@ export class AircraftsComponent {
     'serial',
     'aircraftStatus',
     'ammReference',
-    'mpdReference',
     'mtowKg',
     'manufactureDate',
     'totalCycles',
@@ -162,9 +158,13 @@ export class AircraftsComponent {
       type: 'select',
       visible: true,
       options: [
-        { label: 'FLY', value: 'FLY' },
-        { label: 'SERVICE', value: 'SERVICE' },
-        { label: 'GARAGE', value: 'GARAGE' }
+        { label: 'Airworthy', value: 'AIR' },
+        { label: 'Non airworthy', value: 'NONAIR' },
+        { label: 'In maintenance', value: 'MNT' },
+        { label: 'Parked', value: 'PARK' },
+        { label: 'Stored', value: 'STOR' },
+        { label: 'Sancioned', value: 'SANC' },
+        { label: 'AOG', value: 'AOG' }
       ],
       placeholder: 'Status'
     },
@@ -174,13 +174,6 @@ export class AircraftsComponent {
       type: 'text',
       visible: true,
       placeholder: 'AMM reference'
-    },
-    {
-      key: 'mpdReference',
-      label: 'MPD Reference',
-      type: 'text',
-      visible: true,
-      placeholder: 'MPD reference'
     },
     {
       key: 'mtowKg',
@@ -362,7 +355,6 @@ export class AircraftsComponent {
       aircraftStatus: row.aircraftStatus || null,
       ammReference: row.ammReference || null,
       manufactureDate: row.manufactureDate || null,
-      mpdReference: row.mpdReference || null,
       mtowKg: this.toNumberOrNull(row.mtowKg),
       totalCycles: this.toNumberOrNull(row.totalCycles),
       totalHours: row.totalHours || null,
