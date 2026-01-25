@@ -29,6 +29,7 @@ public class Component implements java.io.Serializable {
     private Companies companies;
     private Positions positions;
     private Users users;
+    private String partNumber;
     private String serialNumber;
     private String makeName;
     private String modelName;
@@ -116,6 +117,15 @@ public class Component implements java.io.Serializable {
 
     public void setUsers(Users users) {
         this.users = users;
+    }
+
+    @Column(name = "part_number", length = 50)
+    public String getPartNumber() {
+        return this.partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 
     @Column(name = "serial_number", nullable = false, length = 50)

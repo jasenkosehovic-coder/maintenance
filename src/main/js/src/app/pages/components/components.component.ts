@@ -15,6 +15,7 @@ interface PositionOptionResponse {
 interface ComponentResponse {
   componentId: number;
   positionId: number | null;
+  partNumber: string | null;
   serialNumber: string;
   makeName?: string | null;
   modelName?: string | null;
@@ -38,6 +39,7 @@ interface ComponentResponse {
 interface ComponentRequest {
   positionId: number | null;
   aircraftId: number | null;
+  partNumber: string | null;
   serialNumber: string;
   makeName: string | null;
   modelName: string | null;
@@ -69,11 +71,13 @@ interface ComponentRequest {
 })
 export class ComponentsComponent {
   headers = [
-    'positionId',
+    'partNumber',
     'serialNumber',
+    'positionId',
     'name',
     'makeName',
     'modelName',
+    'status',
     'parentPartNumber',
     'parentSerialNumber',
     'manufacturingDate',
@@ -82,20 +86,21 @@ export class ComponentsComponent {
     'installHours',
     'totalCycles',
     'totalHours',
+    'maxDate',
     'maxCycles',
     'maxHours',
-    'maxDate',
-    'status',
     'ata',
     'active'
   ];
 
   filter = [
-    'positionId',
+    'partNumber',
     'serialNumber',
+    'positionId',
     'name',
     'makeName',
     'modelName',
+    'status',
     'parentPartNumber',
     'parentSerialNumber',
     'manufacturingDate',
@@ -104,10 +109,9 @@ export class ComponentsComponent {
     'installHours',
     'totalCycles',
     'totalHours',
+    'maxDate',
     'maxCycles',
     'maxHours',
-    'maxDate',
-    'status',
     'ata',
     'active'
   ];
@@ -129,6 +133,13 @@ export class ComponentsComponent {
       visible: true,
       options: [],
       placeholder: 'Select position'
+    },
+    {
+      key: 'partNumber',
+      label: 'Part Number',
+      type: 'text',
+      visible: true,
+      placeholder: 'Part number'
     },
     {
       key: 'serialNumber',
@@ -371,6 +382,7 @@ export class ComponentsComponent {
     return {
       positionId: row.positionId ?? null,
       aircraftId: this.authService.getSelectedAircraftId(),
+      partNumber: row.partNumber || null,
       serialNumber: row.serialNumber,
       makeName: row.makeName || null,
       modelName: row.modelName || null,
