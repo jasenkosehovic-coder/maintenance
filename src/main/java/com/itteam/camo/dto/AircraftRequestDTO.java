@@ -21,9 +21,9 @@ public class AircraftRequestDTO {
   private Double mtowKg;
   private Integer totalCycles;
   private String totalHours;
-  private LocalDate installDate;
-  private Integer installCycles;
-  private String installHours;
+  private LocalDate phaseInDate;
+  private Integer phaseInCycles;
+  private String phaseInHours;
   private Integer cautionCycles;
   private String cautionHours;
   private Integer cautionDays;

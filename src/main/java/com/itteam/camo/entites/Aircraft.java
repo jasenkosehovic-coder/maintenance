@@ -35,9 +35,9 @@ public class Aircraft implements java.io.Serializable {
   private Double mtowKg;
   private Integer totalCycles;
   private String totalHours;
-  private LocalDate installDate;
-  private Integer installCycles;
-  private String installHours;
+  private LocalDate phaseInDate;
+  private Integer phaseInCycles;
+  private String phaseInHours;
   private Integer cautionCycles;
   private String cautionHours;
   private Integer cautionDays;
@@ -239,31 +239,31 @@ public class Aircraft implements java.io.Serializable {
     this.cautionDays = cautionDays;
   }
 
-  @Column(name = "install_date", length = 10)
-  public LocalDate getInstallDate() {
-    return installDate;
+  @Column(name = "phase_in_date", length = 10)
+  public LocalDate getPhaseInDate() {
+    return phaseInDate;
   }
 
-  public void setInstallDate(LocalDate installDate) {
-    this.installDate = installDate;
+  public void setPhaseInDate(LocalDate phaseInDate) {
+    this.phaseInDate = phaseInDate;
   }
 
-  @Column(name = "install_cycles")
-  public Integer getInstallCycles() {
-    return installCycles;
+  @Column(name = "phase_in_cycles")
+  public Integer getPhaseInCycles() {
+    return phaseInCycles;
   }
 
-  public void setInstallCycles(Integer installCycles) {
-    this.installCycles = installCycles;
+  public void setPhaseInCycles(Integer phaseInCycles) {
+    this.phaseInCycles = phaseInCycles;
   }
 
-  @Column(name = "install_hours", length = 20)
-  public String getInstallHours() {
-    return installHours;
+  @Column(name = "phase_in_hours", length = 20)
+  public String getPhaseInHours() {
+    return phaseInHours;
   }
 
-  public void setInstallHours(String installHours) {
-    this.installHours = installHours;
+  public void setPhaseInHours(String phaseInHours) {
+    this.phaseInHours = phaseInHours;
   }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "aircraft")

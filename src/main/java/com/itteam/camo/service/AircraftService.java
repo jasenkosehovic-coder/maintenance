@@ -143,9 +143,9 @@ public class AircraftService {
         aircraft.setMtowKg(request.getMtowKg());
         aircraft.setTotalCycles(request.getTotalCycles());
         aircraft.setTotalHours(request.getTotalHours());
-        aircraft.setInstallDate(request.getInstallDate());
-        aircraft.setInstallCycles(request.getInstallCycles());
-        aircraft.setInstallHours(request.getInstallHours());
+        aircraft.setPhaseInDate(request.getPhaseInDate());
+        aircraft.setPhaseInCycles(request.getPhaseInCycles());
+        aircraft.setPhaseInHours(request.getPhaseInHours());
         aircraft.setCautionCycles(request.getCautionCycles());
         aircraft.setCautionHours(request.getCautionHours());
         aircraft.setCautionDays(request.getCautionDays());
@@ -198,9 +198,9 @@ public class AircraftService {
                 aircraft.getMtowKg(),
                 aircraft.getTotalCycles(),
                 aircraft.getTotalHours(),
-                aircraft.getInstallDate(),
-                aircraft.getInstallCycles(),
-                aircraft.getInstallHours(),
+                aircraft.getPhaseInDate(),
+                aircraft.getPhaseInCycles(),
+                aircraft.getPhaseInHours(),
                 aircraft.getCautionCycles(),
                 aircraft.getCautionHours(),
                 aircraft.getCautionDays(),

@@ -18,9 +18,9 @@ interface AircraftResponse {
   mtowKg?: number | null;
   totalCycles?: number | null;
   totalHours?: string | null;
-  installDate?: string | null;
-  installCycles?: number | null;
-  installHours?: string | null;
+  phaseInDate?: string | null;
+  phaseInCycles?: number | null;
+  phaseInHours?: string | null;
   cautionCycles?: number | null;
   cautionHours?: string | null;
   cautionDays?: number | null;
@@ -40,9 +40,9 @@ interface AircraftRequest {
   mtowKg: number | null;
   totalCycles: number | null;
   totalHours: string | null;
-  installDate: string | null;
-  installCycles: number | null;
-  installHours: string | null;
+  phaseInDate: string | null;
+  phaseInCycles: number | null;
+  phaseInHours: string | null;
   cautionCycles: number | null;
   cautionHours: string | null;
   cautionDays: number | null;
@@ -72,10 +72,10 @@ export class AircraftsComponent {
     'manufactureDate',
     'totalCycles',
     'totalHours',
-    'installDate',
-    'installCycles',
-    'installHours',
-    'cautionDate',
+    'phaseInDate',
+    'phaseInCycles',
+    'phaseInHours',
+    'cautionDays',
     'cautionCycles',
     'cautionHours',
     'active',
@@ -93,10 +93,10 @@ export class AircraftsComponent {
     'manufactureDate',
     'totalCycles',
     'totalHours',
-    'installDate',
-    'installCycles',
-    'installHours',
-    'cautionDate',
+    'phaseInDate',
+    'phaseInCycles',
+    'phaseInHours',
+    'cautionDays',
     'cautionCycles',
     'cautionHours',
     'active',
@@ -205,24 +205,35 @@ export class AircraftsComponent {
       visible: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
+      patternMessage: 'Use HH:MM format (123456:59).',
+      generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'phaseInHours',
+      label: 'PhaseIn Hours',
+      type: 'text',
+      visible: true,
+      placeholder: 'HH:MM format',
+      defaultValue: '00:00',
       pattern: '^\\d{1,5}:[0-5]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'installDate',
-      label: 'Install Date',
+      key: 'phaseInDate',
+      label: 'PhaseIn Date',
       type: 'date',
       visible: true,
       placeholder: 'DD-MM-YYYY'
     },
     {
-      key: 'installCycles',
-      label: 'Install Cycles',
+      key: 'phaseInCycles',
+      label: 'PhaseIn Cycles',
       type: 'number',
       visible: true,
       min: 0,
-      placeholder: 'Install cycles'
+      placeholder: 'PhaseIn cycles'
     },
     {
       key: 'installHours',
@@ -359,9 +370,9 @@ export class AircraftsComponent {
       mtowKg: this.toNumberOrNull(row.mtowKg),
       totalCycles: this.toNumberOrNull(row.totalCycles),
       totalHours: row.totalHours || null,
-      installDate: row.installDate || null,
-      installCycles: this.toNumberOrNull(row.installCycles),
-      installHours: row.installHours || null,
+      phaseInDate: row.phaseInDate || null,
+      phaseInCycles: this.toNumberOrNull(row.phaseInCycles),
+      phaseInHours: row.phaseInHours || null,
       cautionCycles: this.toNumberOrNull(row.cautionCycles),
       cautionHours: row.cautionHours || null,
       cautionDays: this.toNumberOrNull(row.cautionDays),
