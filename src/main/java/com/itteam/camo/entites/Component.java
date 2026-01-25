@@ -41,12 +41,16 @@ public class Component implements java.io.Serializable {
     private LocalDate installDate;
     private Integer installCycles;
     private String installHours;
-    private Integer totalCycles;
-    private String totalHours;
-    private String replaceComponentSerial;
+    private Integer csn;
+    private String tsn;
+    private Integer csi;
+    private String tsi;
+    private Integer cso;
+    private String tso;
     private LocalDate dueDate;
     private Integer limitCycles;
     private String limitHours;
+    private String replaceComponentSerial;
     private String ata;
     private Boolean active;
     private String sysCreatedBy;
@@ -191,22 +195,58 @@ public class Component implements java.io.Serializable {
         this.name = name;
     }
 
-    @Column(name = "total_cycles")
-    public Integer getTotalCycles() {
-        return this.totalCycles;
+    @Column(name = "cycles_since_new")
+    public Integer getCsn() {
+        return this.csn;
     }
 
-    public void setTotalCycles(Integer totalCycles) {
-        this.totalCycles = totalCycles;
+    public void setCsn(Integer csn) {
+        this.csn = csn;
     }
 
-    @Column(name = "total_hours", length = 20)
-    public String getTotalHours() {
-        return this.totalHours;
+    @Column(name = "time_since_new", length = 20)
+    public String getTsn() {
+        return this.tsn;
     }
 
-    public void setTotalHours(String totalHours) {
-        this.totalHours = totalHours;
+    public void setTsn(String tsn) {
+        this.tsn = tsn;
+    }
+
+    @Column(name = "cycles_since_install")
+    public Integer getCsi() {
+        return this.csi;
+    }
+
+    public void setCsi(Integer csi) {
+        this.csi = csi;
+    }
+
+    @Column(name = "time_since_install", length = 20)
+    public String getTsi() {
+        return this.tsi;
+    }
+
+    public void setTsi(String tsi) {
+        this.tsi = tsi;
+    }
+
+    @Column(name = "cycles_since_overhaul")
+    public Integer getCso() {
+        return this.cso;
+    }
+
+    public void setCso(Integer cso) {
+        this.cso = cso;
+    }
+
+    @Column(name = "time_since_overhaul", length = 20)
+    public String getTso() {
+        return this.tso;
+    }
+
+    public void setTso(String tso) {
+        this.tso = tso;
     }
 
     @Column(name = "install_cycles")

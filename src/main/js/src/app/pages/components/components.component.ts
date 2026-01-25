@@ -25,6 +25,10 @@ interface ComponentResponse {
   name?: string | null;
   csn?: number | null;
   tsn?: string | null;
+  csi?: number | null;
+  tsi?: string | null;
+  cso?: number | null;
+  tso?: string | null;
   installCycles?: number | null;
   installDate?: string | null;
   installHours?: string | null;
@@ -49,6 +53,10 @@ interface ComponentRequest {
   name: string | null;
   csn: number | null;
   tsn: string | null;
+  csi: number | null;
+  tsi: string | null;
+  cso: number | null;
+  tso: string | null;
   installCycles: number | null;
   installDate: string | null;
   installHours: string | null;
@@ -86,6 +94,10 @@ export class ComponentsComponent {
     'installHours',
     'csn',
     'tsn',
+    'csi',
+    'tsi',
+    'cso',
+    'tso',
     'dueDate',
     'limitCycles',
     'limitHours',
@@ -109,6 +121,10 @@ export class ComponentsComponent {
     'installHours',
     'csn',
     'tsn',
+    'csi',
+    'tsi',
+    'cso',
+    'tso',
     'dueDate',
     'limitCycles',
     'limitHours',
@@ -229,6 +245,44 @@ export class ComponentsComponent {
     {
       key: 'tsn',
       label: 'TSN',
+      type: 'text',
+      visible: true,
+      placeholder: 'HH:MM format',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'csi',
+      label: 'CSI',
+      type: 'number',
+      visible: true,
+      min: 0,
+      placeholder: 'CSI'
+    },
+    {
+      key: 'tsi',
+      label: 'TSI',
+      type: 'text',
+      visible: true,
+      placeholder: 'HH:MM format',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'cso',
+      label: 'CSO',
+      type: 'number',
+      visible: true,
+      min: 0,
+      placeholder: 'CSO'
+    },
+    {
+      key: 'tso',
+      label: 'TSO',
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
@@ -393,6 +447,10 @@ export class ComponentsComponent {
       name: row.name || null,
       csn: this.toNumberOrNull(row.csn),
       tsn: row.tsn || null,
+      csi: this.toNumberOrNull(row.csi),
+      tsi: row.tsi || null,
+      cso: this.toNumberOrNull(row.cso),
+      tso: row.tso || null,
       installCycles: this.toNumberOrNull(row.installCycles),
       installDate: row.installDate || null,
       installHours: row.installHours || null,
