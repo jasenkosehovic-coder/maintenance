@@ -108,7 +108,7 @@ public class Users implements java.io.Serializable {
     this.lastName = lastName;
   }
 
-  @Column(name = "sys_created_by")
+  @Column(name = "sys_created_by", length = 50)
   public String getSysCreatedBy() {
     return this.sysCreatedBy;
   }
@@ -125,7 +125,7 @@ public class Users implements java.io.Serializable {
     this.sysCreatedDate = sysCreatedDate;
   }
 
-  @Column(name = "sys_modified_by")
+  @Column(name = "sys_modified_by", length = 50)
   public String getSysModifiedBy() {
     return this.sysModifiedBy;
   }

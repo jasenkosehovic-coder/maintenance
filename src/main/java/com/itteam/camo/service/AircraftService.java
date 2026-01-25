@@ -138,18 +138,19 @@ public class AircraftService {
         aircraft.setRegistration(request.getRegistration());
         aircraft.setSerial(request.getSerial());
         aircraft.setAircraftStatus(request.getAircraftStatus());
-        aircraft.setAmmReference(request.getAmmReference());
+        aircraft.setAmpReference(request.getAmpReference());
         aircraft.setManufactureDate(request.getManufactureDate());
-        aircraft.setMpdReference(request.getMpdReference());
         aircraft.setMtowKg(request.getMtowKg());
-        aircraft.setTotalCycles(request.getTotalCycles());
-        aircraft.setTotalHours(request.getTotalHours());
-        aircraft.setInstallDate(request.getInstallDate());
-        aircraft.setInstallCycles(request.getInstallCycles());
-        aircraft.setInstallHours(request.getInstallHours());
+        aircraft.setCsn(request.getCsn());
+        aircraft.setTsn(request.getTsn());
+        aircraft.setPhaseInDate(request.getPhaseInDate());
+        aircraft.setPhaseInCycles(request.getPhaseInCycles());
+        aircraft.setPhaseInHours(request.getPhaseInHours());
+        aircraft.setDsgCycles(request.getDsgCycles());
+        aircraft.setDsgHours(request.getDsgHours());
         aircraft.setCautionCycles(request.getCautionCycles());
         aircraft.setCautionHours(request.getCautionHours());
-        aircraft.setCautionDate(request.getCautionDate());
+        aircraft.setCautionDays(request.getCautionDays());
 
         if (isCreate) {
             aircraft.setCompanies(resolveCompany(request.getCompanyId(), user));
@@ -194,18 +195,19 @@ public class AircraftService {
                 aircraft.getRegistration(),
                 aircraft.getSerial(),
                 aircraft.getAircraftStatus(),
-                aircraft.getAmmReference(),
+                aircraft.getAmpReference(),
                 aircraft.getManufactureDate(),
-                aircraft.getMpdReference(),
                 aircraft.getMtowKg(),
-                aircraft.getTotalCycles(),
-                aircraft.getTotalHours(),
-                aircraft.getInstallDate(),
-                aircraft.getInstallCycles(),
-                aircraft.getInstallHours(),
+                aircraft.getCsn(),
+                aircraft.getTsn(),
+                aircraft.getPhaseInDate(),
+                aircraft.getPhaseInCycles(),
+                aircraft.getPhaseInHours(),
+                aircraft.getDsgCycles(),
+                aircraft.getDsgHours(),
                 aircraft.getCautionCycles(),
                 aircraft.getCautionHours(),
-                aircraft.getCautionDate(),
+                aircraft.getCautionDays(),
                 companyId,
                 aircraft.isActive(),
                 userAircrafts != null ? userAircrafts.isDefaultAircraft() : null

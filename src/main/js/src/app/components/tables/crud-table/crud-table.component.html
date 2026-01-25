@@ -133,6 +133,7 @@
         <tr *ngFor="let row of pagedData; trackBy: trackByRowIndex"
           (click)="onRowClick(row, $event)"
           [class.row-selected]="isSelected(row)"
+          [ngClass]="rowStyleClass ? rowStyleClass(row) : {}"
           style="cursor: pointer;">
           <!-- row checkbox -->
           <td class="col-checkbox">

@@ -13,18 +13,19 @@ interface AircraftResponse {
   registration: string;
   serial: string;
   aircraftStatus?: string | null;
-  ammReference?: string | null;
+  ampReference?: string | null;
   manufactureDate?: string | null;
-  mpdReference?: string | null;
   mtowKg?: number | null;
-  totalCycles?: number | null;
-  totalHours?: string | null;
-  installDate?: string | null;
-  installCycles?: number | null;
-  installHours?: string | null;
+  csn?: number | null;
+  tsn?: string | null;
+  phaseInDate?: string | null;
+  phaseInCycles?: number | null;
+  phaseInHours?: string | null;
+  dsgCycles?: number | null;
+  dsgHours?: string | null;
   cautionCycles?: number | null;
   cautionHours?: string | null;
-  cautionDate?: string | null;
+  cautionDays?: number | null;
   companyId?: number | null;
   active?: boolean | null;
   defaultAircraft?: boolean | null;
@@ -36,18 +37,19 @@ interface AircraftRequest {
   registration: string;
   serial: string;
   aircraftStatus: string | null;
-  ammReference: string | null;
+  ampReference: string | null;
   manufactureDate: string | null;
-  mpdReference: string | null;
   mtowKg: number | null;
-  totalCycles: number | null;
-  totalHours: string | null;
-  installDate: string | null;
-  installCycles: number | null;
-  installHours: string | null;
+  csn: number | null;
+  tsn: string | null;
+  phaseInDate: string | null;
+  phaseInCycles: number | null;
+  phaseInHours: string | null;
+  dsgCycles: number | null;
+  dsgHours: string | null;
   cautionCycles: number | null;
   cautionHours: string | null;
-  cautionDate: string | null;
+  cautionDays: number | null;
   companyId: number | null;
   active: boolean | null;
   defaultAircraft: boolean | null;
@@ -69,16 +71,17 @@ export class AircraftsComponent {
     'registration',
     'serial',
     'aircraftStatus',
-    'ammReference',
-    'mpdReference',
+    'ampReference',
     'mtowKg',
     'manufactureDate',
-    'totalCycles',
-    'totalHours',
-    'installDate',
-    'installCycles',
-    'installHours',
-    'cautionDate',
+    'phaseInDate',
+    'phaseInCycles',
+    'phaseInHours',
+    'csn',
+    'tsn',
+    'dsgCycles',
+    'dsgHours',
+    'cautionDays',
     'cautionCycles',
     'cautionHours',
     'active',
@@ -91,16 +94,17 @@ export class AircraftsComponent {
     'registration',
     'serial',
     'aircraftStatus',
-    'ammReference',
-    'mpdReference',
+    'ampReference',
     'mtowKg',
     'manufactureDate',
-    'totalCycles',
-    'totalHours',
-    'installDate',
-    'installCycles',
-    'installHours',
-    'cautionDate',
+    'phaseInDate',
+    'phaseInCycles',
+    'phaseInHours',
+    'csn',
+    'tsn',
+    'dsgCycles',
+    'dsgHours',
+    'cautionDays',
     'cautionCycles',
     'cautionHours',
     'active',
@@ -162,25 +166,22 @@ export class AircraftsComponent {
       type: 'select',
       visible: true,
       options: [
-        { label: 'FLY', value: 'FLY' },
-        { label: 'SERVICE', value: 'SERVICE' },
-        { label: 'GARAGE', value: 'GARAGE' }
+        { label: 'Airworthy', value: 'AIR' },
+        { label: 'Non airworthy', value: 'NONAIR' },
+        { label: 'In maintenance', value: 'MNT' },
+        { label: 'Parked', value: 'PARK' },
+        { label: 'Stored', value: 'STOR' },
+        { label: 'Sancioned', value: 'SANC' },
+        { label: 'AOG', value: 'AOG' }
       ],
       placeholder: 'Status'
     },
     {
-      key: 'ammReference',
-      label: 'AMM Reference',
+      key: 'ampReference',
+      label: 'AMP Reference',
       type: 'text',
       visible: true,
-      placeholder: 'AMM reference'
-    },
-    {
-      key: 'mpdReference',
-      label: 'MPD Reference',
-      type: 'text',
-      visible: true,
-      placeholder: 'MPD reference'
+      placeholder: 'AMP reference'
     },
     {
       key: 'mtowKg',
@@ -198,57 +199,83 @@ export class AircraftsComponent {
       placeholder: 'DD-MM-YYYY'
     },
     {
-      key: 'totalCycles',
-      label: 'Total Cycles',
+      key: 'csn',
+      label: 'CSN',
       type: 'number',
+      readOnly: true,
       min: 0,
       visible: true,
-      placeholder: 'Total cycles'
+      placeholder: 'CSN'
     },
     {
-      key: 'totalHours',
-      label: 'Total Hours',
+      key: 'tsn',
+      label: 'TSN',
       type: 'text',
       visible: true,
+      readOnly: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
-      pattern: '^\\d{1,5}:[0-5]\\d$',
-      patternMessage: 'Use HH:MM format (12345:59).',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
+      patternMessage: 'Use HH:MM format (123456:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'installDate',
-      label: 'Install Date',
+      key: 'phaseInDate',
+      label: 'PhaseIn Date',
       type: 'date',
+      readOnly: true,
       visible: true,
       placeholder: 'DD-MM-YYYY'
     },
     {
-      key: 'installCycles',
-      label: 'Install Cycles',
+      key: 'phaseInCycles',
+      label: 'PhaseIn Cycles',
       type: 'number',
       visible: true,
+      readOnly: true,
       min: 0,
-      placeholder: 'Install cycles'
+      placeholder: 'PhaseIn cycles'
     },
     {
-      key: 'installHours',
-      label: 'Install Hours',
+      key: 'phaseInHours',
+      label: 'PhaseIn Hours',
       type: 'text',
       visible: true,
+      readOnly: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
-      pattern: '^\\d{1,5}:[0-5]\\d$',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
-
     },
     {
-      key: 'cautionDate',
-      label: 'Caution Date',
-      type: 'date',
+      key: 'dsgCycles',
+      label: 'DSG Cycles',
+      type: 'number',
+      min: 0,
       visible: true,
-      placeholder: 'DD-MM-YYYY'
+      readOnly: true,
+      placeholder: 'DSG cycles'
+    },
+    {
+      key: 'dsgHours',
+      label: 'DSG Hours',
+      type: 'text',
+      visible: true,
+      readOnly: true,
+      placeholder: 'HH:MM format',
+      defaultValue: '00:00',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'cautionDays',
+      label: 'Caution Days',
+      type: 'number',
+      min: 0,
+      visible: true,
+      placeholder: 'Caution days'
     },
     {
       key: 'cautionCycles',
@@ -265,7 +292,7 @@ export class AircraftsComponent {
       visible: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
-      pattern: '^\\d{1,5}:[0-5]\\d$',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
@@ -360,18 +387,19 @@ export class AircraftsComponent {
       registration: row.registration,
       serial: row.serial,
       aircraftStatus: row.aircraftStatus || null,
-      ammReference: row.ammReference || null,
+      ampReference: row.ampReference || null,
       manufactureDate: row.manufactureDate || null,
-      mpdReference: row.mpdReference || null,
       mtowKg: this.toNumberOrNull(row.mtowKg),
-      totalCycles: this.toNumberOrNull(row.totalCycles),
-      totalHours: row.totalHours || null,
-      installDate: row.installDate || null,
-      installCycles: this.toNumberOrNull(row.installCycles),
-      installHours: row.installHours || null,
+      csn: this.toNumberOrNull(row.csn),
+      tsn: row.tsn || null,
+      phaseInDate: row.phaseInDate || null,
+      phaseInCycles: this.toNumberOrNull(row.phaseInCycles),
+      phaseInHours: row.phaseInHours || null,
+      dsgCycles: this.toNumberOrNull(row.dsgCycles),
+      dsgHours: row.dsgHours || null,
       cautionCycles: this.toNumberOrNull(row.cautionCycles),
       cautionHours: row.cautionHours || null,
-      cautionDate: row.cautionDate || null,
+      cautionDays: this.toNumberOrNull(row.cautionDays),
       companyId: this.authService.getCompanyId(),
       active: row.active ?? true,
       defaultAircraft: row.defaultAircraft ?? false
@@ -384,5 +412,28 @@ export class AircraftsComponent {
     }
     const num = Number(value);
     return Number.isNaN(num) ? null : num;
+  }
+
+  isRowHighlighted(row: any): boolean {
+    if (!row) return false;
+    const dsgCycles = this.toNumberOrNull(row.dsgCycles) || 0;
+    const csn = this.toNumberOrNull(row.csn) || 0;
+    const dsgHours = row.dsgHours || '00:00';
+    const tsn = row.tsn || '00:00';
+    const dsgHH = this.extractHours(dsgHours);
+    const tsnHH = this.extractHours(tsn);
+    return csn >= dsgCycles || tsnHH >= dsgHH;
+  }
+
+  getRowClasses(row: any): any {
+    return {
+      'row-highlighted': this.isRowHighlighted(row)
+    };
+  }
+
+  private extractHours(timeString: string): number {
+    if (!timeString || typeof timeString !== 'string') return 0;
+    const parts = timeString.split(':');
+    return parseInt(parts[0], 10) || 0;
   }
 }

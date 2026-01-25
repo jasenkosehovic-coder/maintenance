@@ -55,6 +55,7 @@ export class CrudTableComponent implements AfterViewInit {
   @Input() externalEdit = false;
   @Input() externalSave = false;
   @Input() externalDelete = false;
+  @Input() rowStyleClass: ((row: any) => any) | null = null;
 
   /** spinner & disable request-a */
   @Input() saving = false;

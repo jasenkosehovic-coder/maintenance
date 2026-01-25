@@ -30,18 +30,19 @@ public class Aircraft implements java.io.Serializable {
   private String registration;
   private String serial;
   private String aircraftStatus;
-  private String ammReference;
+  private String ampReference;
   private LocalDate manufactureDate;
-  private String mpdReference;
   private Double mtowKg;
-  private Integer totalCycles;
-  private String totalHours;
-  private LocalDate installDate;
-  private Integer installCycles;
-  private String installHours;
+  private Integer csn;
+  private String tsn;
+  private LocalDate phaseInDate;
+  private Integer phaseInCycles;
+  private String phaseInHours;
+  private Integer dsgCycles;
+  private String dsgHours;
   private Integer cautionCycles;
   private String cautionHours;
-  private LocalDate cautionDate;
+  private Integer cautionDays;
   private String sysCreatedBy;
   @CreatedDate
   @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
@@ -125,13 +126,13 @@ public class Aircraft implements java.io.Serializable {
     this.aircraftStatus = aircraftStatus;
   }
 
-  @Column(name = "amm_reference")
-  public String getAmmReference() {
-    return this.ammReference;
+  @Column(name = "amp_reference")
+  public String getAmpReference() {
+    return this.ampReference;
   }
 
-  public void setAmmReference(String ammReference) {
-    this.ammReference = ammReference;
+  public void setAmpReference(String ampReference) {
+    this.ampReference = ampReference;
   }
 
   @Column(name = "manufacture_date", length = 10)
@@ -143,15 +144,6 @@ public class Aircraft implements java.io.Serializable {
     this.manufactureDate = manufactureDate;
   }
 
-  @Column(name = "mpd_reference")
-  public String getMpdReference() {
-    return this.mpdReference;
-  }
-
-  public void setMpdReference(String mpdReference) {
-    this.mpdReference = mpdReference;
-  }
-
   @Column(name = "mtow_kg", columnDefinition = "DECIMAL(22,2)")
   public Double getMtowKg() {
     return this.mtowKg;
@@ -161,22 +153,22 @@ public class Aircraft implements java.io.Serializable {
     this.mtowKg = mtowKg;
   }
 
-  @Column(name = "total_cycles")
-  public Integer getTotalCycles() {
-    return this.totalCycles;
+  @Column(name = "cycle_since_new")
+  public Integer getCsn() {
+    return this.csn;
   }
 
-  public void setTotalCycles(Integer totalCycles) {
-    this.totalCycles = totalCycles;
+  public void setCsn(Integer csn) {
+    this.csn = csn;
   }
 
-  @Column(name = "total_hours", length = 20)
-  public String getTotalHours() {
-    return this.totalHours;
+  @Column(name = "time_since_new", length = 20)
+  public String getTsn() {
+    return this.tsn;
   }
 
-  public void setTotalHours(String totalHours) {
-    this.totalHours = totalHours;
+  public void setTsn(String tsn) {
+    this.tsn = tsn;
   }
 
   @Column(name = "caution_cycles")
@@ -197,7 +189,7 @@ public class Aircraft implements java.io.Serializable {
     this.cautionHours = cautionHours;
   }
 
-  @Column(name = "sys_created_by")
+  @Column(name = "sys_created_by", length = 50)
   public String getSysCreatedBy() {
     return this.sysCreatedBy;
   }
@@ -214,7 +206,7 @@ public class Aircraft implements java.io.Serializable {
     this.sysCreatedDate = sysCreatedDate;
   }
 
-  @Column(name = "sys_modified_by")
+  @Column(name = "sys_modified_by", length = 50)
   public String getSysModifiedBy() {
     return this.sysModifiedBy;
   }
@@ -240,40 +232,58 @@ public class Aircraft implements java.io.Serializable {
     this.active = active;
   }
 
-  @Column(name = "caution_date", length = 10)
-  public LocalDate getCautionDate() {
-    return cautionDate;
+  @Column(name = "caution_days")
+  public Integer getCautionDays() {
+    return cautionDays;
   }
 
-  public void setCautionDate(LocalDate cautionDate) {
-    this.cautionDate = cautionDate;
+  public void setCautionDays(Integer cautionDays) {
+    this.cautionDays = cautionDays;
   }
 
-  @Column(name = "install_date", length = 10)
-  public LocalDate getInstallDate() {
-    return installDate;
+  @Column(name = "phase_in_date", length = 10)
+  public LocalDate getPhaseInDate() {
+    return phaseInDate;
   }
 
-  public void setInstallDate(LocalDate installDate) {
-    this.installDate = installDate;
+  public void setPhaseInDate(LocalDate phaseInDate) {
+    this.phaseInDate = phaseInDate;
   }
 
-  @Column(name = "install_cycles")
-  public Integer getInstallCycles() {
-    return installCycles;
+  @Column(name = "phase_in_cycles")
+  public Integer getPhaseInCycles() {
+    return phaseInCycles;
   }
 
-  public void setInstallCycles(Integer installCycles) {
-    this.installCycles = installCycles;
+  public void setPhaseInCycles(Integer phaseInCycles) {
+    this.phaseInCycles = phaseInCycles;
   }
 
-  @Column(name = "install_hours", length = 20)
-  public String getInstallHours() {
-    return installHours;
+  @Column(name = "phase_in_hours", length = 20)
+  public String getPhaseInHours() {
+    return phaseInHours;
   }
 
-  public void setInstallHours(String installHours) {
-    this.installHours = installHours;
+  public void setPhaseInHours(String phaseInHours) {
+    this.phaseInHours = phaseInHours;
+  }
+
+  @Column(name = "dsg_cycles")
+  public Integer getDsgCycles() {
+    return dsgCycles;
+  }
+
+  public void setDsgCycles(Integer dsgCycles) {
+    this.dsgCycles = dsgCycles;
+  }
+
+  @Column(name = "dsg_hours", length = 20)
+  public String getDsgHours() {
+    return dsgHours;
+  }
+
+  public void setDsgHours(String dsgHours) {
+    this.dsgHours = dsgHours;
   }
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "aircraft")

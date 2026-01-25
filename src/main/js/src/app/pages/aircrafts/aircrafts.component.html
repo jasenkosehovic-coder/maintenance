@@ -6,6 +6,7 @@
   [actions]="actions"
   [externalDelete]="true"
   [externalSave]="true"
+  [rowStyleClass]="getRowClasses.bind(this)"
   exportName="Aircrafts table export"
   (add)="onAdd($event)"
   (edit)="onEdit($event)"
