@@ -70,7 +70,7 @@ public class UserRoles implements java.io.Serializable {
     this.users = users;
   }
 
-  @Column(name = "sys_created_by")
+  @Column(name = "sys_created_by", length = 50)
   public String getSysCreatedBy() {
     return this.sysCreatedBy;
   }
@@ -87,7 +87,7 @@ public class UserRoles implements java.io.Serializable {
     this.sysCreatedDate = sysCreatedDate;
   }
 
-  @Column(name = "sys_modified_by")
+  @Column(name = "sys_modified_by", length = 50 )
   public String getSysModifiedBy() {
     return this.sysModifiedBy;
   }

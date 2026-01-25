@@ -74,11 +74,13 @@ export class AircraftsComponent {
     'ampReference',
     'mtowKg',
     'manufactureDate',
-    'totalCycles',
-    'totalHours',
     'phaseInDate',
     'phaseInCycles',
     'phaseInHours',
+    'csn',
+    'tsn',
+    'dsgCycles',
+    'dsgHours',
     'cautionDays',
     'cautionCycles',
     'cautionHours',
@@ -95,11 +97,13 @@ export class AircraftsComponent {
     'ampReference',
     'mtowKg',
     'manufactureDate',
-    'totalCycles',
-    'totalHours',
     'phaseInDate',
     'phaseInCycles',
     'phaseInHours',
+    'csn',
+    'tsn',
+    'dsgCycles',
+    'dsgHours',
     'cautionDays',
     'cautionCycles',
     'cautionHours',
@@ -198,6 +202,7 @@ export class AircraftsComponent {
       key: 'csn',
       label: 'CSN',
       type: 'number',
+      readOnly: true,
       min: 0,
       visible: true,
       placeholder: 'CSN'
@@ -207,6 +212,7 @@ export class AircraftsComponent {
       label: 'TSN',
       type: 'text',
       visible: true,
+      readOnly: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
@@ -214,20 +220,10 @@ export class AircraftsComponent {
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'phaseInHours',
-      label: 'PhaseIn Hours',
-      type: 'text',
-      visible: true,
-      placeholder: 'HH:MM format',
-      defaultValue: '00:00',
-      pattern: '^\\d{1,6}:[0-6]\\d$',
-      patternMessage: 'Use HH:MM format (12345:59).',
-      generalErrorMessage: 'Invalid hours value.'
-    },
-    {
       key: 'phaseInDate',
       label: 'PhaseIn Date',
       type: 'date',
+      readOnly: true,
       visible: true,
       placeholder: 'DD-MM-YYYY'
     },
@@ -236,14 +232,16 @@ export class AircraftsComponent {
       label: 'PhaseIn Cycles',
       type: 'number',
       visible: true,
+      readOnly: true,
       min: 0,
       placeholder: 'PhaseIn cycles'
     },
     {
-      key: 'installHours',
-      label: 'Install Hours',
+      key: 'phaseInHours',
+      label: 'PhaseIn Hours',
       type: 'text',
       visible: true,
+      readOnly: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
@@ -256,6 +254,7 @@ export class AircraftsComponent {
       type: 'number',
       min: 0,
       visible: true,
+      readOnly: true,
       placeholder: 'DSG cycles'
     },
     {
@@ -263,6 +262,7 @@ export class AircraftsComponent {
       label: 'DSG Hours',
       type: 'text',
       visible: true,
+      readOnly: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
@@ -412,5 +412,28 @@ export class AircraftsComponent {
     }
     const num = Number(value);
     return Number.isNaN(num) ? null : num;
+  }
+
+  isRowHighlighted(row: any): boolean {
+    if (!row) return false;
+    const dsgCycles = this.toNumberOrNull(row.dsgCycles) || 0;
+    const csn = this.toNumberOrNull(row.csn) || 0;
+    const dsgHours = row.dsgHours || '00:00';
+    const tsn = row.tsn || '00:00';
+    const dsgHH = this.extractHours(dsgHours);
+    const tsnHH = this.extractHours(tsn);
+    return csn >= dsgCycles || tsnHH >= dsgHH;
+  }
+
+  getRowClasses(row: any): any {
+    return {
+      'row-highlighted': this.isRowHighlighted(row)
+    };
+  }
+
+  private extractHours(timeString: string): number {
+    if (!timeString || typeof timeString !== 'string') return 0;
+    const parts = timeString.split(':');
+    return parseInt(parts[0], 10) || 0;
   }
 }
