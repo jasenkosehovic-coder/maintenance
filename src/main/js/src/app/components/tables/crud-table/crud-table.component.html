@@ -310,6 +310,7 @@
           [ngClass]="{'is-invalid': isFieldInvalid(crudForm, f)}" [name]="f.key" [(ngModel)]="editModel[f.key]"
           [required]="!!f.required" [items]="f.options || []" bindLabel="label" bindValue="value"
           [searchable]="true" [clearable]="!f.required" [placeholder]="f.placeholder || '-- select --'"
+          [disabled]="editMode === 'edit' && !!f.readOnly"
           [cTooltip]="isFieldInvalid(crudForm, f) ? getFieldErrorMessage(crudForm, f) : ''" cTooltipPlacement="top"
           cTooltipTrigger="hover">
         </ng-select>

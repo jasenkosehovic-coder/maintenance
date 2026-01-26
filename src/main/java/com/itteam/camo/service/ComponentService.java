@@ -62,7 +62,8 @@ public class ComponentService {
     }
 
     @Transactional
-    public ComponentResponseDTO updateComponentForUser(Integer userId, Integer componentId, ComponentRequestDTO request) {
+    public ComponentResponseDTO updateComponentForUser(Integer userId, Integer componentId,
+            ComponentRequestDTO request) {
         Component component = getComponentForUserOrThrow(userId, componentId);
         validateRequired(request);
         applyRequest(component, request, component.getUsers(), false);
@@ -85,26 +86,36 @@ public class ComponentService {
             log.error("Serial number is required for: " + request.getName());
             throw new BadRequestException("Serial number is required");
         }
+        if (isBlank(request.getPartNumber())) {
+            log.error("Part number is required for: " + request.getName());
+            throw new BadRequestException("Part number is required");
+        }
     }
 
     private void applyRequest(Component component, ComponentRequestDTO request, Users user, boolean isCreate) {
+        component.setPartNumber(request.getPartNumber());
         component.setSerialNumber(request.getSerialNumber());
         component.setMakeName(request.getMakeName());
         component.setModelName(request.getModelName());
+        component.setName(request.getName());
         component.setParentPartNumber(request.getParentPartNumber());
         component.setParentSerialNumber(request.getParentSerialNumber());
         component.setManufacturingDate(request.getManufacturingDate());
-        component.setName(request.getName());
+        component.setInstallDate(request.getInstallDate());
+        component.setInstallCycles(request.getInstallCycles());
+        component.setInstallHours(request.getInstallHours());
+        component.setCsn(request.getCsn());
+        component.setTsn(request.getTsn());
         component.setCsi(request.getCsi());
         component.setTsi(request.getTsi());
-        component.setInstallCycles(request.getInstallCycles());
-        component.setInstallDate(request.getInstallDate());
-        component.setInstallHours(request.getInstallHours());
+        component.setCso(request.getCso());
+        component.setTso(request.getTso());
         component.setStatus(request.getStatus());
         component.setLimitCycles(request.getLimitCycles());
-        component.setDueDate(request.getDueDate());
+        component.setLimitDate(request.getLimitDate());
         component.setLimitHours(request.getLimitHours());
         component.setAta(request.getAta());
+        component.setReplaceComponentSerial(request.getReplaceComponentSerial());
 
         if (request.getAircraftId() != null) {
             component.setAircraft(resolveAircraft(request.getAircraftId()));
@@ -116,7 +127,6 @@ public class ComponentService {
 
         if (isCreate) {
             component.setSysCreatedBy(user.getUserName());
-            component.setActive(true);
         } else {
             component.setSysModifiedBy(user.getUserName());
         }
@@ -177,10 +187,9 @@ public class ComponentService {
                 component.getActive(),
                 component.getStatus(),
                 component.getLimitCycles(),
-                component.getDueDate(),
+                component.getLimitDate(),
                 component.getLimitHours(),
                 component.getAta(),
-                component.getReplaceComponentSerial()
-        );
+                component.getReplaceComponentSerial());
     }
 }

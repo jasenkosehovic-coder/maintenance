@@ -100,7 +100,7 @@ export class ComponentsComponent {
     'tsi',
     'cso',
     'tso',
-    'dueDate',
+    'limitDate',
     'limitCycles',
     'limitHours',
     'ata',
@@ -128,7 +128,7 @@ export class ComponentsComponent {
     'tsi',
     'cso',
     'tso',
-    'dueDate',
+    'limitDate',
     'limitCycles',
     'limitHours',
     'ata',
@@ -147,6 +147,25 @@ export class ComponentsComponent {
 
   fields: CrudFieldConfig[] = [
     {
+      key: 'partNumber',
+      label: 'Part Number',
+      type: 'text',
+      visible: true,
+      readOnly: true,
+      required: true,
+      placeholder: 'Part number'
+    },
+    {
+      key: 'serialNumber',
+      label: 'Serial Number',
+      type: 'text',
+      visible: true,
+      readOnly: true,
+      required: true,
+      placeholder: 'Serial number',
+      requiredMessage: 'Serial number is required.'
+    },
+    {
       key: 'positionId',
       label: 'Position',
       type: 'select',
@@ -155,26 +174,12 @@ export class ComponentsComponent {
       placeholder: 'Select position'
     },
     {
-      key: 'partNumber',
-      label: 'Part Number',
-      type: 'text',
-      visible: true,
-      placeholder: 'Part number'
-    },
-    {
-      key: 'serialNumber',
-      label: 'Serial Number',
-      type: 'text',
-      visible: true,
-      required: true,
-      placeholder: 'Serial number',
-      requiredMessage: 'Serial number is required.'
-    },
-    {
       key: 'name',
       label: 'Name',
       type: 'text',
       visible: true,
+      readOnly: true,
+      required: true,
       placeholder: 'Component name'
     },
     {
@@ -190,6 +195,22 @@ export class ComponentsComponent {
       type: 'text',
       visible: true,
       placeholder: 'Model name'
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      type: 'select',
+      visible: true,
+      required: true,
+      readOnly: false,
+      options: [
+        { label: 'Overhauled', value: 'OVERH' },
+        { label: 'Repaired', value: 'REPA' },
+        { label: 'Tested', value: 'TEST' },
+        { label: 'New', value: 'NEW' }
+      ],
+      placeholder: 'Select status',
+      requiredMessage: 'Status is required.'
     },
     {
       key: 'parentPartNumber',
@@ -216,14 +237,14 @@ export class ComponentsComponent {
       key: 'installDate',
       label: 'Install Date',
       type: 'date',
-      visible: true,
+      visible: false,
       placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'installCycles',
       label: 'Install Cycles',
       type: 'number',
-      visible: true,
+      visible: false,
       min: 0,
       placeholder: 'Install cycles'
     },
@@ -231,9 +252,8 @@ export class ComponentsComponent {
       key: 'installHours',
       label: 'Install Hours',
       type: 'text',
-      visible: true,
+      visible: false,
       placeholder: 'HH:MM format',
-      defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
@@ -242,7 +262,10 @@ export class ComponentsComponent {
       key: 'csn',
       label: 'CSN',
       type: 'number',
+      defaultValue: 0,
       visible: true,
+      readOnly: true,
+      required: true,
       min: 0,
       placeholder: 'CSN'
     },
@@ -253,6 +276,8 @@ export class ComponentsComponent {
       visible: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
+      readOnly: true,
+      required: true,
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
@@ -261,7 +286,7 @@ export class ComponentsComponent {
       key: 'csi',
       label: 'CSI',
       type: 'number',
-      visible: true,
+      visible: false,
       min: 0,
       placeholder: 'CSI'
     },
@@ -269,9 +294,8 @@ export class ComponentsComponent {
       key: 'tsi',
       label: 'TSI',
       type: 'text',
-      visible: true,
+      visible: false,
       placeholder: 'HH:MM format',
-      defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
@@ -281,6 +305,7 @@ export class ComponentsComponent {
       label: 'CSO',
       type: 'number',
       visible: true,
+      readOnly: true,
       min: 0,
       placeholder: 'CSO'
     },
@@ -289,11 +314,18 @@ export class ComponentsComponent {
       label: 'TSO',
       type: 'text',
       visible: true,
+      readOnly: true,
       placeholder: 'HH:MM format',
-      defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'limitDate',
+      label: 'Limit Date',
+      type: 'date',
+      visible: true,
+      placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'limitCycles',
@@ -309,32 +341,9 @@ export class ComponentsComponent {
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
-      defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
-    },
-    {
-      key: 'limitDate',
-      label: 'Limit Date',
-      type: 'date',
-      visible: true,
-      placeholder: 'DD-MM-YYYY'
-    },
-    {
-      key: 'status',
-      label: 'Status',
-      type: 'select',
-      visible: true,
-      required: true,
-      options: [
-        { label: 'Overhauled', value: 'OVERH' },
-        { label: 'Repaired', value: 'REPA' },
-        { label: 'Tested', value: 'TEST' },
-        { label: 'New', value: 'NEW' }
-      ],
-      placeholder: 'Select status',
-      requiredMessage: 'Status is required.'
     },
     {
       key: 'ata',
@@ -347,7 +356,7 @@ export class ComponentsComponent {
       key: 'replaceComponentSerial',
       label: 'Replace Serial',
       type: 'text',
-      visible: true,
+      visible: false,
       readOnly: true,
       placeholder: 'Replace component serial'
     },
@@ -355,8 +364,8 @@ export class ComponentsComponent {
       key: 'active',
       label: 'Active',
       type: 'boolean',
-      visible: true,
-      defaultValue: true
+      visible: false,
+      defaultValue: false
     }
   ];
 
@@ -482,5 +491,49 @@ export class ComponentsComponent {
     }
     const num = Number(value);
     return Number.isNaN(num) ? null : num;
+  }
+
+  isRowHighlighted(row: any): boolean {
+    if (!row) return false;
+    
+    // Check if limit date has passed
+    if (row.limitDate) {
+      const limitDate = new Date(row.limitDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (today >= limitDate) {
+        return true;
+      }
+    }
+    
+    // Check if CSN >= limit cycles
+    const csn = this.toNumberOrNull(row.csn) || 0;
+    const limitCycles = this.toNumberOrNull(row.limitCycles) || 0;
+    if (limitCycles > 0 && csn >= limitCycles) {
+      return true;
+    }
+    
+    // Check if TSN >= limit hours
+    const tsn = row.tsn || '00:00';
+    const limitHours = row.limitHours || '00:00';
+    const tsnHH = this.extractHours(tsn);
+    const limitHH = this.extractHours(limitHours);
+    if (limitHH > 0 && tsnHH >= limitHH) {
+      return true;
+    }
+    
+    return false;
+  }
+
+  getRowClasses(row: any): any {
+    return {
+      'row-highlighted': this.isRowHighlighted(row)
+    };
+  }
+
+  private extractHours(timeString: string): number {
+    if (!timeString || typeof timeString !== 'string') return 0;
+    const parts = timeString.split(':');
+    return parseInt(parts[0], 10) || 0;
   }
 }
