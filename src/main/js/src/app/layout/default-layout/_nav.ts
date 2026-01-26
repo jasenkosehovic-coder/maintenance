@@ -17,7 +17,7 @@ export const navItems: INavDataWithRoles[] = [
   {
     name: 'Maintenance',
     url: '/pages',
-    iconComponent: { name: 'cil-bell' },
+    iconComponent: { name: 'cil-airplane-mode' },
     children: [
       {
         name: 'Aircrafts',
