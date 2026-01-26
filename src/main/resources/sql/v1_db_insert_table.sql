@@ -321,3 +321,7 @@ INSERT INTO countries (name, code, code3, numeric_code) VALUES
        ('Yemen','YE','YEM','887'),
        ('Zambia','ZM','ZMB','894'),
        ('Zimbabwe','ZW','ZWE','716');
+
+INSERT INTO camo_maintenance.companies (name,address,web,oib,mail,city,country_id,active,sys_created_by,sys_created_date,sys_modified_by,sys_modified_date,picture,picture_type) VALUES
+	 ('OD IT Team','Pogledine 38','itteamsarajevo.com','1234567890123','info@itteamsarajevo.com','Sarajevo',29,1,NULL,NULL,NULL,NULL,NULL,NULL);
+        

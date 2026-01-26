@@ -203,6 +203,7 @@ export class AircraftsComponent {
       label: 'CSN',
       type: 'number',
       readOnly: true,
+      defaultValue: 0,
       min: 0,
       visible: true,
       placeholder: 'CSN'
@@ -243,7 +244,6 @@ export class AircraftsComponent {
       visible: true,
       readOnly: true,
       placeholder: 'HH:MM format',
-      defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
