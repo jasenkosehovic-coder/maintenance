@@ -35,7 +35,7 @@ interface ComponentResponse {
   active?: boolean | null;
   status?: string | null;
   limitCycles?: number | null;
-  dueDate?: string | null;
+  limitDate?: string | null;
   limitHours?: string | null;
   ata?: string | null;
   replaceComponentSerial?: string | null;
@@ -64,7 +64,7 @@ interface ComponentRequest {
   active: boolean | null;
   status: string | null;
   limitCycles: number | null;
-  dueDate: string | null;
+  limitDate: string | null;
   limitHours: string | null;
   ata: string | null;
   replaceComponentSerial: string | null;
@@ -315,8 +315,8 @@ export class ComponentsComponent {
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'dueDate',
-      label: 'Due Date',
+      key: 'limitDate',
+      label: 'Limit Date',
       type: 'date',
       visible: true,
       placeholder: 'DD-MM-YYYY'
@@ -469,7 +469,7 @@ export class ComponentsComponent {
       active: row.active ?? true,
       status: row.status || null,
       limitCycles: this.toNumberOrNull(row.limitCycles),
-      dueDate: row.dueDate || null,
+      limitDate: row.limitDate || null,
       limitHours: row.limitHours || null,
       ata: row.ata || null,
       replaceComponentSerial: row.replaceComponentSerial || null

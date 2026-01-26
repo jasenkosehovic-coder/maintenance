@@ -47,7 +47,7 @@ public class Component implements java.io.Serializable {
     private String tsi;
     private Integer cso;
     private String tso;
-    private LocalDate dueDate;
+    private LocalDate limitDate;
     private Integer limitCycles;
     private String limitHours;
     private String replaceComponentSerial;
@@ -348,13 +348,13 @@ public class Component implements java.io.Serializable {
         this.limitCycles = limitCycles;
     }
 
-    @Column(name = "due_date", length = 10)
-    public LocalDate getDueDate() {
-        return this.dueDate;
+    @Column(name = "limit_date", length = 10)
+    public LocalDate getLimitDate() {
+        return this.limitDate;
     }
 
-    public void setDueDate(LocalDate dueDate) {
-        this.dueDate = dueDate;
+    public void setLimitDate(LocalDate limitDate) {
+        this.limitDate = limitDate;
     }
 
     @Column(name = "limit_hours", length = 20)

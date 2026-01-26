@@ -34,7 +34,7 @@ public class ComponentRequestDTO {
   private Boolean active;
   private String status;
   private Integer limitCycles;
-  private LocalDate dueDate;
+  private LocalDate limitDate;
   private String limitHours;
   private String ata;
   private String replaceComponentSerial;
