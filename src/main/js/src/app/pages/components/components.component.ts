@@ -498,28 +498,34 @@ export class ComponentsComponent {
     
     // Check if limit date has passed
     if (row.limitDate) {
-      const limitDate = new Date(row.limitDate);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      if (today >= limitDate) {
-        return true;
+      try {
+        const limitDate = this.parseDate(row.limitDate);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (today >= limitDate) {
+          return true;
+        }
+      } catch (e) {
+        console.error('Error parsing limit date:', e);
       }
     }
     
     // Check if CSN >= limit cycles
-    const csn = this.toNumberOrNull(row.csn) || 0;
-    const limitCycles = this.toNumberOrNull(row.limitCycles) || 0;
-    if (limitCycles > 0 && csn >= limitCycles) {
+    const csn = this.toNumberOrNull(row.csn);
+    const limitCycles = this.toNumberOrNull(row.limitCycles);
+    if (limitCycles !== null && limitCycles > 0 && csn !== null && csn >= limitCycles) {
       return true;
     }
     
     // Check if TSN >= limit hours
-    const tsn = row.tsn || '00:00';
-    const limitHours = row.limitHours || '00:00';
-    const tsnHH = this.extractHours(tsn);
-    const limitHH = this.extractHours(limitHours);
-    if (limitHH > 0 && tsnHH >= limitHH) {
-      return true;
+    if (row.tsn && row.limitHours) {
+      const tsn = String(row.tsn) || '00:00';
+      const limitHours = String(row.limitHours) || '00:00';
+      const tsnHH = this.extractHours(tsn);
+      const limitHH = this.extractHours(limitHours);
+      if (limitHH > 0 && tsnHH >= limitHH) {
+        return true;
+      }
     }
     
     return false;
@@ -535,5 +541,35 @@ export class ComponentsComponent {
     if (!timeString || typeof timeString !== 'string') return 0;
     const parts = timeString.split(':');
     return parseInt(parts[0], 10) || 0;
+  }
+
+  private parseDate(dateString: string | Date | any): Date {
+    if (!dateString) return new Date();
+    
+    // If it's already a Date object, return it
+    if (dateString instanceof Date) {
+      const date = new Date(dateString);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+    
+    // Convert to string
+    const dateStr = String(dateString);
+    
+    // Handle DD-MM-YYYY format
+    const parts = dateStr.split('-');
+    if (parts.length === 3) {
+      const day = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1; // months are 0-indexed
+      const year = parseInt(parts[2], 10);
+      const date = new Date(year, month, day);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+    
+    // Fallback to standard parsing
+    const date = new Date(dateStr);
+    date.setHours(0, 0, 0, 0);
+    return date;
   }
 }
