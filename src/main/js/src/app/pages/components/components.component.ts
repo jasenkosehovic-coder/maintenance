@@ -38,6 +38,7 @@ interface ComponentResponse {
   dueDate?: string | null;
   limitHours?: string | null;
   ata?: string | null;
+  replaceComponentSerial?: string | null;
 }
 
 interface ComponentRequest {
@@ -66,6 +67,7 @@ interface ComponentRequest {
   dueDate: string | null;
   limitHours: string | null;
   ata: string | null;
+  replaceComponentSerial: string | null;
 }
 
 @Component({
@@ -102,6 +104,7 @@ export class ComponentsComponent {
     'limitCycles',
     'limitHours',
     'ata',
+    'replaceComponentSerial',
     'active'
   ];
 
@@ -129,6 +132,7 @@ export class ComponentsComponent {
     'limitCycles',
     'limitHours',
     'ata',
+    'replaceComponentSerial',
     'active'
   ];
 
@@ -340,6 +344,14 @@ export class ComponentsComponent {
       placeholder: 'ATA'
     },
     {
+      key: 'replaceComponentSerial',
+      label: 'Replace Serial',
+      type: 'text',
+      visible: true,
+      readOnly: true,
+      placeholder: 'Replace component serial'
+    },
+    {
       key: 'active',
       label: 'Active',
       type: 'boolean',
@@ -459,7 +471,8 @@ export class ComponentsComponent {
       limitCycles: this.toNumberOrNull(row.limitCycles),
       dueDate: row.dueDate || null,
       limitHours: row.limitHours || null,
-      ata: row.ata || null
+      ata: row.ata || null,
+      replaceComponentSerial: row.replaceComponentSerial || null
     };
   }
 

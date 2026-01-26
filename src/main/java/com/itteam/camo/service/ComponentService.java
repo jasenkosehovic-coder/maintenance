@@ -95,15 +95,15 @@ public class ComponentService {
         component.setParentSerialNumber(request.getParentSerialNumber());
         component.setManufacturingDate(request.getManufacturingDate());
         component.setName(request.getName());
-        component.setTotalCycles(request.getTotalCycles());
-        component.setTotalHours(request.getTotalHours());
+        component.setCsi(request.getCsi());
+        component.setTsi(request.getTsi());
         component.setInstallCycles(request.getInstallCycles());
         component.setInstallDate(request.getInstallDate());
         component.setInstallHours(request.getInstallHours());
         component.setStatus(request.getStatus());
-        component.setMaxCycles(request.getMaxCycles());
-        component.setMaxDate(request.getMaxDate());
-        component.setMaxHours(request.getMaxHours());
+        component.setLimitCycles(request.getLimitCycles());
+        component.setDueDate(request.getDueDate());
+        component.setLimitHours(request.getLimitHours());
         component.setAta(request.getAta());
 
         if (request.getAircraftId() != null) {
@@ -155,6 +155,7 @@ public class ComponentService {
         return new ComponentResponseDTO(
                 component.getComponentId(),
                 positionId,
+                component.getPartNumber(),
                 component.getSerialNumber(),
                 component.getMakeName(),
                 component.getModelName(),
@@ -162,8 +163,12 @@ public class ComponentService {
                 component.getParentSerialNumber(),
                 component.getManufacturingDate(),
                 component.getName(),
-                component.getTotalCycles(),
-                component.getTotalHours(),
+                component.getCsn(),
+                component.getTsn(),
+                component.getCsi(),
+                component.getTsi(),
+                component.getCso(),
+                component.getTso(),
                 component.getInstallCycles(),
                 component.getInstallDate(),
                 component.getInstallHours(),
@@ -171,10 +176,11 @@ public class ComponentService {
                 component.getSysModifiedBy(),
                 component.getActive(),
                 component.getStatus(),
-                component.getMaxCycles(),
-                component.getMaxDate(),
-                component.getMaxHours(),
-                component.getAta()
+                component.getLimitCycles(),
+                component.getDueDate(),
+                component.getLimitHours(),
+                component.getAta(),
+                component.getReplaceComponentSerial()
         );
     }
 }

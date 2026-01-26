@@ -38,4 +38,5 @@ public class ComponentResponseDTO {
   private LocalDate dueDate;
   private String limitHours;
   private String ata;
+  private String replaceComponentSerial;
 }
