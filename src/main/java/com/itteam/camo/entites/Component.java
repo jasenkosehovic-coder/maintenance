@@ -29,6 +29,7 @@ public class Component implements java.io.Serializable {
     private Companies companies;
     private Positions positions;
     private Users users;
+    private String partNumber;
     private String serialNumber;
     private String makeName;
     private String modelName;
@@ -36,18 +37,22 @@ public class Component implements java.io.Serializable {
     private String parentSerialNumber;
     private LocalDate manufacturingDate;
     private String name;
-    private Integer totalCycles;
-    private String totalHours;
-    private Integer installCycles;
-    private LocalDate installDate;
-    private String installHours;
-    private Boolean active;
-    private String replaceComponentSerial;
     private String status;
-    private Integer maxCycles;
-    private LocalDate maxDate;
-    private String maxHours;
+    private LocalDate installDate;
+    private Integer installCycles;
+    private String installHours;
+    private Integer csn;
+    private String tsn;
+    private Integer csi;
+    private String tsi;
+    private Integer cso;
+    private String tso;
+    private LocalDate limitDate;
+    private Integer limitCycles;
+    private String limitHours;
+    private String replaceComponentSerial;
     private String ata;
+    private Boolean active;
     private String sysCreatedBy;
     @CreatedDate
     @Column(name = "sys_created_date", nullable = false, updatable = false, length = 26)
@@ -118,6 +123,15 @@ public class Component implements java.io.Serializable {
         this.users = users;
     }
 
+    @Column(name = "part_number", length = 50)
+    public String getPartNumber() {
+        return this.partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
     @Column(name = "serial_number", nullable = false, length = 50)
     public String getSerialNumber() {
         return this.serialNumber;
@@ -181,22 +195,58 @@ public class Component implements java.io.Serializable {
         this.name = name;
     }
 
-    @Column(name = "total_cycles")
-    public Integer getTotalCycles() {
-        return this.totalCycles;
+    @Column(name = "cycles_since_new")
+    public Integer getCsn() {
+        return this.csn;
     }
 
-    public void setTotalCycles(Integer totalCycles) {
-        this.totalCycles = totalCycles;
+    public void setCsn(Integer csn) {
+        this.csn = csn;
     }
 
-    @Column(name = "total_hours", length = 20)
-    public String getTotalHours() {
-        return this.totalHours;
+    @Column(name = "time_since_new", length = 20)
+    public String getTsn() {
+        return this.tsn;
     }
 
-    public void setTotalHours(String totalHours) {
-        this.totalHours = totalHours;
+    public void setTsn(String tsn) {
+        this.tsn = tsn;
+    }
+
+    @Column(name = "cycles_since_install")
+    public Integer getCsi() {
+        return this.csi;
+    }
+
+    public void setCsi(Integer csi) {
+        this.csi = csi;
+    }
+
+    @Column(name = "time_since_install", length = 20)
+    public String getTsi() {
+        return this.tsi;
+    }
+
+    public void setTsi(String tsi) {
+        this.tsi = tsi;
+    }
+
+    @Column(name = "cycles_since_overhaul")
+    public Integer getCso() {
+        return this.cso;
+    }
+
+    public void setCso(Integer cso) {
+        this.cso = cso;
+    }
+
+    @Column(name = "time_since_overhaul", length = 20)
+    public String getTso() {
+        return this.tso;
+    }
+
+    public void setTso(String tso) {
+        this.tso = tso;
     }
 
     @Column(name = "install_cycles")
@@ -289,31 +339,31 @@ public class Component implements java.io.Serializable {
         this.status = status;
     }
 
-    @Column(name = "max_cycles")
-    public Integer getMaxCycles() {
-        return this.maxCycles;
+    @Column(name = "limit_cycles")
+    public Integer getLimitCycles() {
+        return this.limitCycles;
     }
 
-    public void setMaxCycles(Integer maxCycles) {
-        this.maxCycles = maxCycles;
+    public void setLimitCycles(Integer limitCycles) {
+        this.limitCycles = limitCycles;
     }
 
-    @Column(name = "max_date", length = 10)
-    public LocalDate getMaxDate() {
-        return this.maxDate;
+    @Column(name = "limit_date", length = 10)
+    public LocalDate getLimitDate() {
+        return this.limitDate;
     }
 
-    public void setMaxDate(LocalDate maxDate) {
-        this.maxDate = maxDate;
+    public void setLimitDate(LocalDate limitDate) {
+        this.limitDate = limitDate;
     }
 
-    @Column(name = "max_hours", length = 20)
-    public String getMaxHours() {
-        return this.maxHours;
+    @Column(name = "limit_hours", length = 20)
+    public String getLimitHours() {
+        return this.limitHours;
     }
 
-    public void setMaxHours(String maxHours) {
-        this.maxHours = maxHours;
+    public void setLimitHours(String limitHours) {
+        this.limitHours = limitHours;
     }
 
     @Column(name = "ata", length = 20)

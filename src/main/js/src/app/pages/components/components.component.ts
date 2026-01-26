@@ -15,6 +15,7 @@ interface PositionOptionResponse {
 interface ComponentResponse {
   componentId: number;
   positionId: number | null;
+  partNumber: string | null;
   serialNumber: string;
   makeName?: string | null;
   modelName?: string | null;
@@ -22,22 +23,28 @@ interface ComponentResponse {
   parentSerialNumber?: string | null;
   manufacturingDate?: string | null;
   name?: string | null;
-  totalCycles?: number | null;
-  totalHours?: string | null;
+  csn?: number | null;
+  tsn?: string | null;
+  csi?: number | null;
+  tsi?: string | null;
+  cso?: number | null;
+  tso?: string | null;
   installCycles?: number | null;
   installDate?: string | null;
   installHours?: string | null;
   active?: boolean | null;
   status?: string | null;
-  maxCycles?: number | null;
-  maxDate?: string | null;
-  maxHours?: string | null;
+  limitCycles?: number | null;
+  limitDate?: string | null;
+  limitHours?: string | null;
   ata?: string | null;
+  replaceComponentSerial?: string | null;
 }
 
 interface ComponentRequest {
   positionId: number | null;
   aircraftId: number | null;
+  partNumber: string | null;
   serialNumber: string;
   makeName: string | null;
   modelName: string | null;
@@ -45,17 +52,22 @@ interface ComponentRequest {
   parentSerialNumber: string | null;
   manufacturingDate: string | null;
   name: string | null;
-  totalCycles: number | null;
-  totalHours: string | null;
+  csn: number | null;
+  tsn: string | null;
+  csi: number | null;
+  tsi: string | null;
+  cso: number | null;
+  tso: string | null;
   installCycles: number | null;
   installDate: string | null;
   installHours: string | null;
   active: boolean | null;
   status: string | null;
-  maxCycles: number | null;
-  maxDate: string | null;
-  maxHours: string | null;
+  limitCycles: number | null;
+  limitDate: string | null;
+  limitHours: string | null;
   ata: string | null;
+  replaceComponentSerial: string | null;
 }
 
 @Component({
@@ -69,46 +81,58 @@ interface ComponentRequest {
 })
 export class ComponentsComponent {
   headers = [
-    'positionId',
+    'partNumber',
     'serialNumber',
+    'positionId',
     'name',
     'makeName',
     'modelName',
+    'status',
     'parentPartNumber',
     'parentSerialNumber',
     'manufacturingDate',
     'installDate',
     'installCycles',
     'installHours',
-    'totalCycles',
-    'totalHours',
-    'maxCycles',
-    'maxHours',
-    'maxDate',
-    'status',
+    'csn',
+    'tsn',
+    'csi',
+    'tsi',
+    'cso',
+    'tso',
+    'limitDate',
+    'limitCycles',
+    'limitHours',
     'ata',
+    'replaceComponentSerial',
     'active'
   ];
 
   filter = [
-    'positionId',
+    'partNumber',
     'serialNumber',
+    'positionId',
     'name',
     'makeName',
     'modelName',
+    'status',
     'parentPartNumber',
     'parentSerialNumber',
     'manufacturingDate',
     'installDate',
     'installCycles',
     'installHours',
-    'totalCycles',
-    'totalHours',
-    'maxCycles',
-    'maxHours',
-    'maxDate',
-    'status',
+    'csn',
+    'tsn',
+    'csi',
+    'tsi',
+    'cso',
+    'tso',
+    'limitDate',
+    'limitCycles',
+    'limitHours',
     'ata',
+    'replaceComponentSerial',
     'active'
   ];
 
@@ -123,6 +147,25 @@ export class ComponentsComponent {
 
   fields: CrudFieldConfig[] = [
     {
+      key: 'partNumber',
+      label: 'Part Number',
+      type: 'text',
+      visible: true,
+      readOnly: true,
+      required: true,
+      placeholder: 'Part number'
+    },
+    {
+      key: 'serialNumber',
+      label: 'Serial Number',
+      type: 'text',
+      visible: true,
+      readOnly: true,
+      required: true,
+      placeholder: 'Serial number',
+      requiredMessage: 'Serial number is required.'
+    },
+    {
       key: 'positionId',
       label: 'Position',
       type: 'select',
@@ -131,19 +174,12 @@ export class ComponentsComponent {
       placeholder: 'Select position'
     },
     {
-      key: 'serialNumber',
-      label: 'Serial Number',
-      type: 'text',
-      visible: true,
-      required: true,
-      placeholder: 'Serial number',
-      requiredMessage: 'Serial number is required.'
-    },
-    {
       key: 'name',
       label: 'Name',
       type: 'text',
       visible: true,
+      readOnly: true,
+      required: true,
       placeholder: 'Component name'
     },
     {
@@ -159,6 +195,22 @@ export class ComponentsComponent {
       type: 'text',
       visible: true,
       placeholder: 'Model name'
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      type: 'select',
+      visible: true,
+      required: true,
+      readOnly: false,
+      options: [
+        { label: 'Overhauled', value: 'OVERH' },
+        { label: 'Repaired', value: 'REPA' },
+        { label: 'Tested', value: 'TEST' },
+        { label: 'New', value: 'NEW' }
+      ],
+      placeholder: 'Select status',
+      requiredMessage: 'Status is required.'
     },
     {
       key: 'parentPartNumber',
@@ -185,14 +237,14 @@ export class ComponentsComponent {
       key: 'installDate',
       label: 'Install Date',
       type: 'date',
-      visible: true,
+      visible: false,
       placeholder: 'DD-MM-YYYY'
     },
     {
       key: 'installCycles',
       label: 'Install Cycles',
       type: 'number',
-      visible: true,
+      visible: false,
       min: 0,
       placeholder: 'Install cycles'
     },
@@ -200,71 +252,98 @@ export class ComponentsComponent {
       key: 'installHours',
       label: 'Install Hours',
       type: 'text',
-      visible: true,
+      visible: false,
       placeholder: 'HH:MM format',
-      defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'totalCycles',
-      label: 'Total Cycles',
+      key: 'csn',
+      label: 'CSN',
       type: 'number',
+      defaultValue: 0,
       visible: true,
+      readOnly: true,
+      required: true,
       min: 0,
-      placeholder: 'Total cycles'
+      placeholder: 'CSN'
     },
     {
-      key: 'totalHours',
-      label: 'Total Hours',
+      key: 'tsn',
+      label: 'TSN',
       type: 'text',
       visible: true,
       placeholder: 'HH:MM format',
       defaultValue: '00:00',
+      readOnly: true,
+      required: true,
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'maxCycles',
-      label: 'Max Cycles',
+      key: 'csi',
+      label: 'CSI',
+      type: 'number',
+      visible: false,
+      min: 0,
+      placeholder: 'CSI'
+    },
+    {
+      key: 'tsi',
+      label: 'TSI',
+      type: 'text',
+      visible: false,
+      placeholder: 'HH:MM format',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
+    },
+    {
+      key: 'cso',
+      label: 'CSO',
       type: 'number',
       visible: true,
+      readOnly: true,
       min: 0,
-      placeholder: 'Max cycles'
+      placeholder: 'CSO'
     },
     {
-      key: 'maxHours',
-      label: 'Max Hours',
+      key: 'tso',
+      label: 'TSO',
       type: 'text',
       visible: true,
+      readOnly: true,
       placeholder: 'HH:MM format',
-      defaultValue: '00:00',
       pattern: '^\\d{1,6}:[0-6]\\d$',
       patternMessage: 'Use HH:MM format (12345:59).',
       generalErrorMessage: 'Invalid hours value.'
     },
     {
-      key: 'maxDate',
-      label: 'Max Date',
+      key: 'limitDate',
+      label: 'Limit Date',
       type: 'date',
       visible: true,
       placeholder: 'DD-MM-YYYY'
     },
     {
-      key: 'status',
-      label: 'Status',
-      type: 'select',
+      key: 'limitCycles',
+      label: 'Limit Cycles',
+      type: 'number',
       visible: true,
-      required: true,
-      options: [
-        { label: 'Installed', value: 'INSTALLED' },
-        { label: 'Not Installed', value: 'NOT_INSTALLED' },
-        { label: 'In Stock', value: 'IN_STOCK' }
-      ],
-      placeholder: 'Select status',
-      requiredMessage: 'Status is required.'
+      min: 0,
+      placeholder: 'Limit cycles'
+    },
+    {
+      key: 'limitHours',
+      label: 'Limit Hours',
+      type: 'text',
+      visible: true,
+      placeholder: 'HH:MM format',
+      pattern: '^\\d{1,6}:[0-6]\\d$',
+      patternMessage: 'Use HH:MM format (12345:59).',
+      generalErrorMessage: 'Invalid hours value.'
     },
     {
       key: 'ata',
@@ -274,11 +353,19 @@ export class ComponentsComponent {
       placeholder: 'ATA'
     },
     {
+      key: 'replaceComponentSerial',
+      label: 'Replace Serial',
+      type: 'text',
+      visible: false,
+      readOnly: true,
+      placeholder: 'Replace component serial'
+    },
+    {
       key: 'active',
       label: 'Active',
       type: 'boolean',
-      visible: true,
-      defaultValue: true
+      visible: false,
+      defaultValue: false
     }
   ];
 
@@ -371,6 +458,7 @@ export class ComponentsComponent {
     return {
       positionId: row.positionId ?? null,
       aircraftId: this.authService.getSelectedAircraftId(),
+      partNumber: row.partNumber || null,
       serialNumber: row.serialNumber,
       makeName: row.makeName || null,
       modelName: row.modelName || null,
@@ -378,17 +466,22 @@ export class ComponentsComponent {
       parentSerialNumber: row.parentSerialNumber || null,
       manufacturingDate: row.manufacturingDate || null,
       name: row.name || null,
-      totalCycles: this.toNumberOrNull(row.totalCycles),
-      totalHours: row.totalHours || null,
+      csn: this.toNumberOrNull(row.csn),
+      tsn: row.tsn || null,
+      csi: this.toNumberOrNull(row.csi),
+      tsi: row.tsi || null,
+      cso: this.toNumberOrNull(row.cso),
+      tso: row.tso || null,
       installCycles: this.toNumberOrNull(row.installCycles),
       installDate: row.installDate || null,
       installHours: row.installHours || null,
       active: row.active ?? true,
       status: row.status || null,
-      maxCycles: this.toNumberOrNull(row.maxCycles),
-      maxDate: row.maxDate || null,
-      maxHours: row.maxHours || null,
-      ata: row.ata || null
+      limitCycles: this.toNumberOrNull(row.limitCycles),
+      limitDate: row.limitDate || null,
+      limitHours: row.limitHours || null,
+      ata: row.ata || null,
+      replaceComponentSerial: row.replaceComponentSerial || null
     };
   }
 
@@ -398,5 +491,85 @@ export class ComponentsComponent {
     }
     const num = Number(value);
     return Number.isNaN(num) ? null : num;
+  }
+
+  isRowHighlighted(row: any): boolean {
+    if (!row) return false;
+    
+    // Check if limit date has passed
+    if (row.limitDate) {
+      try {
+        const limitDate = this.parseDate(row.limitDate);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (today >= limitDate) {
+          return true;
+        }
+      } catch (e) {
+        console.error('Error parsing limit date:', e);
+      }
+    }
+    
+    // Check if CSN >= limit cycles
+    const csn = this.toNumberOrNull(row.csn);
+    const limitCycles = this.toNumberOrNull(row.limitCycles);
+    if (limitCycles !== null && limitCycles > 0 && csn !== null && csn >= limitCycles) {
+      return true;
+    }
+    
+    // Check if TSN >= limit hours
+    if (row.tsn && row.limitHours) {
+      const tsn = String(row.tsn) || '00:00';
+      const limitHours = String(row.limitHours) || '00:00';
+      const tsnHH = this.extractHours(tsn);
+      const limitHH = this.extractHours(limitHours);
+      if (limitHH > 0 && tsnHH >= limitHH) {
+        return true;
+      }
+    }
+    
+    return false;
+  }
+
+  getRowClasses(row: any): any {
+    return {
+      'row-highlighted': this.isRowHighlighted(row)
+    };
+  }
+
+  private extractHours(timeString: string): number {
+    if (!timeString || typeof timeString !== 'string') return 0;
+    const parts = timeString.split(':');
+    return parseInt(parts[0], 10) || 0;
+  }
+
+  private parseDate(dateString: string | Date | any): Date {
+    if (!dateString) return new Date();
+    
+    // If it's already a Date object, return it
+    if (dateString instanceof Date) {
+      const date = new Date(dateString);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+    
+    // Convert to string
+    const dateStr = String(dateString);
+    
+    // Handle DD-MM-YYYY format
+    const parts = dateStr.split('-');
+    if (parts.length === 3) {
+      const day = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1; // months are 0-indexed
+      const year = parseInt(parts[2], 10);
+      const date = new Date(year, month, day);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+    
+    // Fallback to standard parsing
+    const date = new Date(dateStr);
+    date.setHours(0, 0, 0, 0);
+    return date;
   }
 }
