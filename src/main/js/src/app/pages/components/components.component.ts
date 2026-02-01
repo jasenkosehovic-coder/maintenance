@@ -170,6 +170,7 @@ export class ComponentsComponent {
       label: 'Position',
       type: 'select',
       visible: true,
+      readOnly: true,
       options: [],
       placeholder: 'Select position'
     },
@@ -207,6 +208,7 @@ export class ComponentsComponent {
         { label: 'Overhauled', value: 'OVERH' },
         { label: 'Repaired', value: 'REPA' },
         { label: 'Tested', value: 'TEST' },
+        { label: 'Inspected', value: 'INSP' },
         { label: 'New', value: 'NEW' }
       ],
       placeholder: 'Select status',
