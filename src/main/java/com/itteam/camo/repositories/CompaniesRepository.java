@@ -1,6 +1,6 @@
 package com.itteam.camo.repositories;
 
-import com.itteam.camo.entites.Companies;
+import com.itteam.camo.entities.Companies;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -255,7 +255,7 @@
 							<detectOptimisticLock>true</detectOptimisticLock>
 							<createCollectionForForeignKey>true</createCollectionForForeignKey>
 							<createManyToOneForForeignKey>true</createManyToOneForForeignKey>
-							<packageName>com.itteam.camo.entites</packageName>
+							<packageName>com.itteam.camo.entities</packageName>
 						</configuration>
 					</plugin>
 				</plugins>

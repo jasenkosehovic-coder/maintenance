@@ -1,10 +1,11 @@
 package com.itteam.camo.repositories;
 
-import com.itteam.camo.entites.Component;
+import java.util.List;
+
+import com.itteam.camo.entities.Component;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
 
 @Repository

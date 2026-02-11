@@ -1,7 +1,7 @@
 package com.itteam.camo.controller;
 
 import com.itteam.camo.dto.UserAircraftDTO;
-import com.itteam.camo.entites.UserAircrafts;
+import com.itteam.camo.entities.UserAircrafts;
 import com.itteam.camo.repositories.UserAircraftsRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

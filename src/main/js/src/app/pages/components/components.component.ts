@@ -21,6 +21,7 @@ interface ComponentResponse {
   modelName?: string | null;
   parentPartNumber?: string | null;
   parentSerialNumber?: string | null;
+  group?: string | null;
   manufacturingDate?: string | null;
   name?: string | null;
   csn?: number | null;
@@ -50,6 +51,7 @@ interface ComponentRequest {
   modelName: string | null;
   parentPartNumber: string | null;
   parentSerialNumber: string | null;
+  group: string | null;
   manufacturingDate: string | null;
   name: string | null;
   csn: number | null;
@@ -90,6 +92,7 @@ export class ComponentsComponent {
     'status',
     'parentPartNumber',
     'parentSerialNumber',
+    'group',
     'manufacturingDate',
     'installDate',
     'installCycles',
@@ -118,6 +121,7 @@ export class ComponentsComponent {
     'status',
     'parentPartNumber',
     'parentSerialNumber',
+    'group',
     'manufacturingDate',
     'installDate',
     'installCycles',
@@ -227,6 +231,13 @@ export class ComponentsComponent {
       type: 'text',
       visible: true,
       placeholder: 'Parent serial number'
+    },
+    {
+      key: 'group',
+      label: 'Group',
+      type: 'text',
+      visible: true,
+      placeholder: 'Group'
     },
     {
       key: 'manufacturingDate',
@@ -466,6 +477,7 @@ export class ComponentsComponent {
       modelName: row.modelName || null,
       parentPartNumber: row.parentPartNumber || null,
       parentSerialNumber: row.parentSerialNumber || null,
+      group: row.group || null,
       manufacturingDate: row.manufacturingDate || null,
       name: row.name || null,
       csn: this.toNumberOrNull(row.csn),

@@ -219,6 +219,7 @@ CREATE TABLE `component` (
   `ata` varchar(20) DEFAULT NULL,
   `parent_part_number` varchar(50) DEFAULT NULL,
   `parent_serial_number` varchar(50) DEFAULT NULL,
+  `group` varchar(100) DEFAULT NULL,
   `status` varchar(20) DEFAULT NULL,
   `aircraft_id` int(11) DEFAULT NULL,
   `company_id` int(11) DEFAULT NULL,

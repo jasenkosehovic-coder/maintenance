@@ -1,0 +1,85 @@
+package com.itteam.camo.entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+
+import java.time.LocalDateTime;
+
+@AllArgsConstructor
+@Builder
+@Entity
+@Table(name = "task_part_applicability"
+    , catalog = "camo_maintenance"
+)
+public class TaskPartApplicability implements java.io.Serializable {
+
+  private int taskPartApplicabilityId;
+  private TaskDefinition taskDefinition;
+  private String sysCreatedBy;
+  private LocalDateTime sysCreatedDate;
+  private String sysModifiedBy;
+  private LocalDateTime sysModifiedDate;
+
+  public TaskPartApplicability() {
+  }
+
+  @Id
+  @Column(name = "task_part_applicability_id", unique = true, nullable = false)
+  public int getTaskPartApplicabilityId() {
+    return this.taskPartApplicabilityId;
+  }
+
+  public void setTaskPartApplicabilityId(int taskPartApplicabilityId) {
+    this.taskPartApplicabilityId = taskPartApplicabilityId;
+  }
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "task_id")
+  public TaskDefinition getTaskDefinition() {
+    return this.taskDefinition;
+  }
+
+  public void setTaskDefinition(TaskDefinition taskDefinition) {
+    this.taskDefinition = taskDefinition;
+  }
+
+  @Column(name = "sys_created_by")
+  public String getSysCreatedBy() {
+    return this.sysCreatedBy;
+  }
+
+  public void setSysCreatedBy(String sysCreatedBy) {
+    this.sysCreatedBy = sysCreatedBy;
+  }
+
+  @Column(name = "sys_created_date", length = 19)
+  public LocalDateTime getSysCreatedDate() {
+    return this.sysCreatedDate;
+  }
+
+  public void setSysCreatedDate(LocalDateTime sysCreatedDate) {
+    this.sysCreatedDate = sysCreatedDate;
+  }
+
+  @Column(name = "sys_modified_by")
+  public String getSysModifiedBy() {
+    return this.sysModifiedBy;
+  }
+
+  public void setSysModifiedBy(String sysModifiedBy) {
+    this.sysModifiedBy = sysModifiedBy;
+  }
+
+  @Column(name = "sys_modified_date", length = 19)
+  public LocalDateTime getSysModifiedDate() {
+    return this.sysModifiedDate;
+  }
+
+  public void setSysModifiedDate(LocalDateTime sysModifiedDate) {
+    this.sysModifiedDate = sysModifiedDate;
+  }
+
+}
+
+

@@ -2,7 +2,7 @@ package com.itteam.camo.service;
 
 import static com.itteam.camo.constants.Const.*;
 
-import com.itteam.camo.entites.Users;
+import com.itteam.camo.entities.Users;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 

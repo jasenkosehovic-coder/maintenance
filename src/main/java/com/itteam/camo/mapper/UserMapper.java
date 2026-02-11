@@ -1,7 +1,7 @@
 package com.itteam.camo.mapper;
 
 import com.itteam.camo.dto.UserDTO;
-import com.itteam.camo.entites.Users;
+import com.itteam.camo.entities.Users;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Mappings;

@@ -2,7 +2,7 @@ package com.itteam.camo.service;
 
 import com.itteam.camo.constants.Const;
 import com.itteam.camo.constants.ConstMsgId;
-import com.itteam.camo.entites.UserMessage;
+import com.itteam.camo.entities.UserMessage;
 import com.itteam.camo.dto.UserMessageDTO;
 import com.itteam.camo.repositories.UserMessageRepository;
 import org.slf4j.Logger;
