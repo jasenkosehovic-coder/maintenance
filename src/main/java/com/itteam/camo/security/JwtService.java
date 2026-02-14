@@ -6,7 +6,7 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 
 import com.itteam.camo.config.JwtConfigProperties;
-import com.itteam.camo.entites.Users;
+import com.itteam.camo.entities.Users;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 

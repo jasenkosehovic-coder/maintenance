@@ -1,5 +1,65 @@
 # Copilot Instructions for CamoMaintenance
 
+## Project Overview
+CamoMaintenance is a full-stack Spring Boot and Angular application designed for maintenance management. It features JWT authentication, role-based access control, and report generation capabilities.
+
+## Architecture
+- **Backend**: Spring Boot 3.5, REST API at `/api/v1/*`, context root `/camo`
+- **Frontend**: Angular 20 with standalone components and CoreUI dashboard
+- **Database**: MySQL with Hibernate ORM
+
+### Key Components
+- **Entities**: Represent the data model, auto-generated from the database schema.
+- **DTOs**: Data Transfer Objects for communication between client and server.
+- **Repositories**: Spring Data JPA interfaces for data access.
+- **Services**: Business logic layer, handling operations and transactions.
+
+## Developer Workflows
+### Building the Project
+Run the following command to build both frontend and backend:
+```bash
+mvn clean install
+```
+
+### Running the Application
+To run the backend:
+```bash
+mvn spring-boot:run -D"spring-boot.run.profiles"=dev
+```
+Frontend can be started with:
+```bash
+cd src/main/js && npm start
+```
+
+### Testing
+- **Backend Tests**: Use Mockito and Spring Test framework.
+```bash
+mvn test
+```
+- **Frontend Tests**: Use Karma and Jasmine.
+```bash
+cd src/main/js && npm test
+```
+
+## Project-Specific Conventions
+- **DTO Naming**: Use `ComponentRequestDTO` and `ComponentResponseDTO` for component data.
+- **Repository Methods**: Naming conventions like `findBy...` for query methods.
+
+## Integration Points
+- **JWT Authentication**: Handled in `AuthController` and `AuthService`.
+- **Email Notifications**: Managed by `MailService` with async processing.
+
+## Cross-Component Communication
+- **State Management**: Use RxJS for state sharing across components.
+- **HTTP Calls**: All communication with the backend is done via REST endpoints.
+
+## Example Updates
+### Adding a New Column to the Component Table
+1. **Entity Update**: Add a new field `private String group;` in the `Component` entity class.
+2. **DTO Update**: Add the same field in `ComponentRequestDTO` and `ComponentResponseDTO`.
+3. **Repository**: Ensure the repository methods accommodate the new field if necessary.
+4. **Service**: Update service methods to handle the new field appropriately.
+
 Full-stack Spring Boot 3.5 + Angular 20 maintenance management system with JWT authentication, role-based access control, PDF/Excel report generation, and email notifications.
 
 ## Architecture Overview

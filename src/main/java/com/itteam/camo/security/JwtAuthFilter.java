@@ -1,6 +1,6 @@
 package com.itteam.camo.security;
 
-import com.itteam.camo.entites.Users;
+import com.itteam.camo.entities.Users;
 import com.itteam.camo.repositories.RevokedTokensRepository;
 import com.itteam.camo.repositories.UsersRepository;
 import jakarta.servlet.FilterChain;

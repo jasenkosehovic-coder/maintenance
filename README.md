@@ -70,10 +70,10 @@ Open the terminal on WSL Linux/Ubuntu distributions to pull the image from repos
 sudo docker run --name mysql-server \
   -e MYSQL_ROOT_PASSWORD=6asp2nk \
   -e MYSQL_DATABASE=camo_maintenance \
-  -e MYSQL_USER=jasa_amer \
-  -e MYSQL_PASSWORD=sokop123 \
+  -e MYSQL_USER=jasa \
+  -e MYSQL_PASSWORD=jasa2408 \
   -p 3306:3306 \
-  -d mysql:8.0 
+  -d mysql:8.0
 ```
 
 - run script to create db tables (execute only first time):

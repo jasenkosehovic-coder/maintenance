@@ -112,6 +112,37 @@ CREATE TABLE `roles` (
   PRIMARY KEY (`role_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE `aircraft` (
+                            `aircraft_id` int(11) NOT NULL AUTO_INCREMENT,
+                            `make_name` varchar(50) NOT NULL,
+                            `model_name` varchar(50) NOT NULL,
+                            `serial` varchar(50) NOT NULL,
+                            `registration` varchar(50) NOT NULL,
+                            `company_id` int(11) DEFAULT NULL,
+                            `status` varchar(20) DEFAULT NULL,
+                            `manufacture_date` date DEFAULT NULL,
+                            `mtow_kg` decimal(22,2) DEFAULT NULL,
+                            `amp_reference` varchar(55) DEFAULT NULL,
+                            `dsg_cycles` int(11) DEFAULT NULL,
+                            `dsg_hours` varchar(20) DEFAULT NULL,
+                            `cycle_since_new` int(11) DEFAULT NULL,
+                            `time_since_new` varchar(20) DEFAULT NULL,
+                            `phase_in_date` date DEFAULT NULL,
+                            `phase_in_cycles` int DEFAULT NULL,
+                            `phase_in_hours` varchar(20) DEFAULT NULL,
+                            `caution_days` int(11) DEFAULT NULL,
+                            `caution_cycles` int(11) DEFAULT NULL,
+                            `caution_hours` varchar(20) DEFAULT NULL,
+                            `active` tinyint(1) DEFAULT '1',
+                            `sys_created_by` varchar(50) DEFAULT NULL,
+                            `sys_created_date` datetime(6) DEFAULT NULL,
+                            `sys_modified_by` varchar(50) DEFAULT NULL,
+                            `sys_modified_date` datetime(6) DEFAULT NULL,
+                            PRIMARY KEY (`aircraft_id`),
+                            KEY `fk_aircraft_company` (`company_id`),
+                            CONSTRAINT `fk_aircraft_company` FOREIGN KEY (`company_id`) REFERENCES `companies` (`company_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE `user_roles` (
   `user_role_id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
@@ -142,34 +173,6 @@ CREATE TABLE `user_authorizations` (
   KEY `FKnycprr935d8uvp67lednhrwpg` (`role_id`),
   CONSTRAINT `FKnycprr935d8uvp67lednhrwpg` FOREIGN KEY (`role_id`) REFERENCES `roles` (`role_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-CREATE TABLE `aircraft` (
-  `aircraft_id` int(11) NOT NULL AUTO_INCREMENT,
-  `make_name` varchar(50) NOT NULL,
-  `model_name` varchar(50) NOT NULL,
-  `serial` varchar(50) NOT NULL,
-  `registration` varchar(50) NOT NULL,
-  `company_id` int(11) DEFAULT NULL,
-  `status` varchar(20) DEFAULT NULL,
-  `manufacture_date` date DEFAULT NULL,
-  `mtow_kg` decimal(22,2) DEFAULT NULL,
-  `amp_reference` varchar(55) DEFAULT NULL,
-  `dsg_cycles` int(11) DEFAULT NULL,
-  `dsg_hours` varchar(20) DEFAULT NULL,
-  `cycle_since_new` int(11) DEFAULT NULL,
-  `time_since_new` varchar(20) DEFAULT NULL,
-  `caution_days` int(11) DEFAULT NULL,
-  `caution_cycles` int(11) DEFAULT NULL,
-  `caution_hours` varchar(20) DEFAULT NULL,
-  `active` tinyint(1) DEFAULT '1',
-  `sys_created_by` varchar(50) DEFAULT NULL,
-  `sys_created_date` datetime(6) DEFAULT NULL,
-  `sys_modified_by` varchar(50) DEFAULT NULL,
-  `sys_modified_date` datetime(6) DEFAULT NULL,
-  PRIMARY KEY (`aircraft_id`),
-  KEY `fk_aircraft_company` (`company_id`),
-  CONSTRAINT `fk_aircraft_company` FOREIGN KEY (`company_id`) REFERENCES `companies` (`company_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE `user_aircrafts` (
   `user_aircraft_id` int(11) NOT NULL AUTO_INCREMENT,
@@ -216,6 +219,7 @@ CREATE TABLE `component` (
   `ata` varchar(20) DEFAULT NULL,
   `parent_part_number` varchar(50) DEFAULT NULL,
   `parent_serial_number` varchar(50) DEFAULT NULL,
+  `group` varchar(100) DEFAULT NULL,
   `status` varchar(20) DEFAULT NULL,
   `aircraft_id` int(11) DEFAULT NULL,
   `company_id` int(11) DEFAULT NULL,

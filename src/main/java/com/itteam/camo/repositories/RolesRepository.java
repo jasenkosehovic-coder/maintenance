@@ -1,6 +1,6 @@
 package com.itteam.camo.repositories;
 
-import com.itteam.camo.entites.Roles;
+import com.itteam.camo.entities.Roles;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

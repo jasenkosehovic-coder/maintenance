@@ -1,6 +1,6 @@
 package com.itteam.camo.repositories;
 
-import com.itteam.camo.entites.RevokedTokens;
+import com.itteam.camo.entities.RevokedTokens;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

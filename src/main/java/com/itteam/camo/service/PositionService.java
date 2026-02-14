@@ -3,7 +3,7 @@ package com.itteam.camo.service;
 import com.itteam.camo.dto.PositionOptionDTO;
 import com.itteam.camo.dto.PositionRequestDTO;
 import com.itteam.camo.dto.PositionResponseDTO;
-import com.itteam.camo.entites.Positions;
+import com.itteam.camo.entities.Positions;
 import com.itteam.camo.exception.BadRequestException;
 import com.itteam.camo.exception.NoContentFoundException;
 import com.itteam.camo.repositories.PositionsRepository;

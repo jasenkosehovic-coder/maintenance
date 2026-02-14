@@ -2,10 +2,10 @@ package com.itteam.camo.service;
 
 import com.itteam.camo.dto.UserRequestDTO;
 import com.itteam.camo.dto.UserResponseDTO;
-import com.itteam.camo.entites.Companies;
-import com.itteam.camo.entites.Roles;
-import com.itteam.camo.entites.UserRoles;
-import com.itteam.camo.entites.Users;
+import com.itteam.camo.entities.Companies;
+import com.itteam.camo.entities.Roles;
+import com.itteam.camo.entities.UserRoles;
+import com.itteam.camo.entities.Users;
 import com.itteam.camo.exception.BadRequestException;
 import com.itteam.camo.exception.BusinessRuleException;
 import com.itteam.camo.exception.NoContentFoundException;

@@ -1,6 +1,6 @@
 package com.itteam.camo.repositories;
 
-import com.itteam.camo.entites.Users;
+import com.itteam.camo.entities.Users;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Query;

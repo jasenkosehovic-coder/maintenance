@@ -2,11 +2,11 @@ package com.itteam.camo.service;
 
 import com.itteam.camo.dto.ComponentRequestDTO;
 import com.itteam.camo.dto.ComponentResponseDTO;
-import com.itteam.camo.entites.Component;
-import com.itteam.camo.entites.Companies;
-import com.itteam.camo.entites.Aircraft;
-import com.itteam.camo.entites.Positions;
-import com.itteam.camo.entites.Users;
+import com.itteam.camo.entities.Component;
+import com.itteam.camo.entities.Companies;
+import com.itteam.camo.entities.Aircraft;
+import com.itteam.camo.entities.Positions;
+import com.itteam.camo.entities.Users;
 import com.itteam.camo.exception.BadRequestException;
 import com.itteam.camo.exception.NoContentFoundException;
 import com.itteam.camo.repositories.AircraftRepository;
@@ -101,6 +101,7 @@ public class ComponentService {
         component.setParentPartNumber(request.getParentPartNumber());
         component.setParentSerialNumber(request.getParentSerialNumber());
         component.setManufacturingDate(request.getManufacturingDate());
+        component.setGroup(request.getGroup());
         component.setInstallDate(request.getInstallDate());
         component.setInstallCycles(request.getInstallCycles());
         component.setInstallHours(request.getInstallHours());
@@ -190,6 +191,7 @@ public class ComponentService {
                 component.getLimitDate(),
                 component.getLimitHours(),
                 component.getAta(),
-                component.getReplaceComponentSerial());
+                component.getReplaceComponentSerial(),
+                component.getGroup());
     }
 }

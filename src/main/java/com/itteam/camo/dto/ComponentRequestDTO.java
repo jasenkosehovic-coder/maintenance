@@ -38,4 +38,5 @@ public class ComponentRequestDTO {
   private String limitHours;
   private String ata;
   private String replaceComponentSerial;
+  private String group;
 }
