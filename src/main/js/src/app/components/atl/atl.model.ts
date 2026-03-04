@@ -38,7 +38,7 @@ export interface AtlOptionsResponse {
   lastAtlNumber: string;
   airports: AirportOption[];
   flightTypes: FlightTypeOption[];
-  engines: EngineOption[];
+  oilService: EngineOption[];
   ataChapters: AtaChapterOption[];
   components: ComponentOption[];
   melReferences: MelReferenceOption[];
@@ -79,7 +79,6 @@ export interface AtlPayload {
   };
   oilService?: {
     enabled: boolean;
-    hydraulicOilAddedQt: number;
     engineOil: { engineId: string; quantity: number }[];
   };
   defect?: {

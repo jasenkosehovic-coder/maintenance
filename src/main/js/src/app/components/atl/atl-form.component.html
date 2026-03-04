@@ -251,28 +251,20 @@
 
       <div class="col-12" *ngIf="atlForm.get('includeOilService')?.value" formGroupName="oilService">
         <div class="section-box">
-          <div class="row g-3 align-items-end">
-            <div class="col-md-3">
-              <label cFormLabel for="hydraulicOilAddedQt">Hydraulic oil added (QT)</label>
-              <input cFormControl id="hydraulicOilAddedQt" type="number" min="0" step="0.01"
-                formControlName="hydraulicOilAddedQt">
-            </div>
-          </div>
-
           <div class="row g-3 align-items-end mt-1" formGroupName="engineOilSelection">
             <div class="col-md-3">
-              <label cFormLabel for="engineId">Engine</label>
+              <label cFormLabel for="engineId">Oil section</label>
               <select cSelect id="engineId" formControlName="engineId">
-                <option value="" disabled>Select engine</option>
+                <option value="" disabled>Select oil section</option>
                 <option *ngFor="let engine of engines" [value]="engine.id">{{ engine.name }}</option>
               </select>
             </div>
             <div class="col-md-3">
-              <label cFormLabel for="engineQuantity">Engine oil added (QT)</label>
+              <label cFormLabel for="engineQuantity">Oil added (QT)</label>
               <input cFormControl id="engineQuantity" type="number" step="0.01" formControlName="quantity">
               <div class="invalid-feedback"
                 *ngIf="getOilSelectionControl('quantity')?.touched && isEngineQuantityInvalid()">
-                Engine oil added must be greater than 0
+                Oil added must be greater than 0
               </div>
             </div>
             <div class="col-md-2">
@@ -286,7 +278,7 @@
                 <table class="table table-sm align-middle mb-0">
                   <thead>
                     <tr>
-                      <th>Engine</th>
+                      <th>Oil section</th>
                       <th class="text-end">Oil added (QT)</th>
                       <th class="text-end">Action</th>
                     </tr>

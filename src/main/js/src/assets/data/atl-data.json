@@ -44,7 +44,7 @@
       "name": "Test Flight"
     }
   ],
-  "engines": [
+  "oilService": [
     {
       "id": "1",
       "name": "Engine 1"
@@ -55,11 +55,7 @@
     },
     {
       "id": "3",
-      "name": "Engine 3"
-    },
-    {
-      "id": "4",
-      "name": "Engine 4"
+      "name": "Hydraulic oil"
     }
   ],
   "ataChapters": [
