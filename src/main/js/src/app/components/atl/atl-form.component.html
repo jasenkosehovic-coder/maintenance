@@ -256,7 +256,7 @@
               <label cFormLabel for="engineId">Oil section</label>
               <select cSelect id="engineId" formControlName="engineId">
                 <option value="" disabled>Select oil section</option>
-                <option *ngFor="let engine of engines" [value]="engine.id">{{ engine.name }}</option>
+                <option *ngFor="let oil of oilService" [value]="oil.id">{{ oil.name }}</option>
               </select>
             </div>
             <div class="col-md-3">
