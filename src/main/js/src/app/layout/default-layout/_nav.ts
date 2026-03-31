@@ -44,6 +44,11 @@ export const navItems: INavDataWithRoles[] = [
         url: '/pages/add-atl',
         icon: 'nav-icon-bullet',
       },
+      {
+        name: 'Ulazne Fakture',
+        url: '/pages/ulazne-fakture',
+        icon: 'nav-icon-bullet',
+      },
     ]
   },
   {

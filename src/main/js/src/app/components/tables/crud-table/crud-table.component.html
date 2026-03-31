@@ -143,6 +143,11 @@
 
           <!-- actions -->
           <td class="col-actions" *ngIf="showActionsColumn">
+            <button type="button" *ngIf="actions.navigate" class="btn btn-sm btn-outline-secondary me-1"
+              [title]="actions.navigateLabel || 'Stavke'"
+              (click)="navigate.emit(row); $event.stopPropagation()">
+              <svg cIcon name="cilList" size="sm"></svg>
+            </button>
             <button type="button" *ngIf="actions.edit" class="btn btn-sm btn-outline-primary me-1"
               (click)="onEditClick(row)">
               <svg cIcon name="cilPen" size="sm" title="edit item from table"></svg>

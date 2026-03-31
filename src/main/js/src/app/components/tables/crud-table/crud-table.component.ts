@@ -5,7 +5,7 @@ import {
   ButtonCloseDirective, ButtonDirective, ModalBodyComponent, ModalComponent,
   ModalFooterComponent, ModalHeaderComponent, ModalTitleDirective, TableDirective, TooltipDirective
 } from '@coreui/angular';
-import { brandSet, cilCalendar, cilDescription, cilFilterX, cilLibraryAdd, cilPen, cilSpreadsheet, cilTrash } from '@coreui/icons';
+import { brandSet, cilCalendar, cilDescription, cilFilterX, cilLibraryAdd, cilList, cilPen, cilSpreadsheet, cilTrash } from '@coreui/icons';
 import { IconDirective, IconSetService } from '@coreui/icons-angular';
 import { CrudActionsConfig, CrudFieldConfig, CrudFieldOption, CrudFieldType } from './crud-field-config';
 import jsPDF from 'jspdf';
@@ -68,6 +68,7 @@ export class CrudTableComponent implements AfterViewInit {
   @Output() edit = new EventEmitter<any>();
   @Output() delete = new EventEmitter<any>();
   @Output() deleteMany = new EventEmitter<any[]>();
+  @Output() navigate = new EventEmitter<any>();
 
   pageSize = 5;
   currentPage = 1;
@@ -94,7 +95,7 @@ export class CrudTableComponent implements AfterViewInit {
   private dateFilters: Record<string, { from?: string; to?: string }> = {};
 
   constructor(public iconSet: IconSetService) {
-    iconSet.icons = { cilLibraryAdd, cilTrash, cilPen, cilCalendar, cilFilterX, cilSpreadsheet, cilDescription, ...brandSet };
+    iconSet.icons = { cilLibraryAdd, cilTrash, cilPen, cilCalendar, cilFilterX, cilSpreadsheet, cilDescription, cilList, ...brandSet };
   }
 
   private normalizeToArray(value: any): any[] {

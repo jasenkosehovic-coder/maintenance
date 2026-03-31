@@ -61,6 +61,20 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'ulazne-fakture',
+    loadComponent: () => import('./ulazne-fakture/ulazne-fakture.component').then(m => m.UlazneFaktureComponent),
+    data: {
+      title: 'Ulazne Fakture'
+    },
+  },
+  {
+    path: 'ulazne-fakture/:invoiceHeaderId/stavke',
+    loadComponent: () => import('./invoice-stavke/invoice-stavke.component').then(m => m.InvoiceStavkeComponent),
+    data: {
+      title: 'Stavke Fakture'
+    },
+  },
+  {
     path: '404',
     loadComponent: () => import('./page404/page404.component').then(m => m.Page404Component),
     data: {

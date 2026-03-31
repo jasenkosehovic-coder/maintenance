@@ -1,0 +1,16 @@
+<crud-table
+  [headers]="headers"
+  [data]="invoices"
+  [filterableColumns]="filter"
+  [fields]="fields"
+  [actions]="actions"
+  [externalDelete]="true"
+  [externalSave]="true"
+  [idField]="'invoiceHeaderId'"
+  exportName="Ulazne fakture"
+  (add)="onAdd($event)"
+  (edit)="onEdit($event)"
+  (delete)="onDelete($event)"
+  (deleteMany)="onDeleteMany($event)"
+  (navigate)="onNavigate($event)">
+</crud-table>

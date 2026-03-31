@@ -10,6 +10,8 @@ export interface CrudActionsConfig {
   edit?: boolean;         // edit button shown
   delete?: boolean; // delete button shown
   export?: boolean; // export button shown
+  navigate?: boolean; // custom navigate button (e.g. "Stavke")
+  navigateLabel?: string; // tooltip label for navigate button
 }
 
 export interface CrudFieldConfig {

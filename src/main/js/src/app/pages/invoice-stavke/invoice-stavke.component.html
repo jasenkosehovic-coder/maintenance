@@ -1,0 +1,25 @@
+<div class="mb-3 d-flex align-items-center gap-2">
+  <button cButton color="secondary" variant="outline" size="sm" (click)="goBack()">
+    <svg cIcon name="cilArrowLeft" size="sm"></svg>
+    Nazad na fakture
+  </button>
+  <span class="text-muted" *ngIf="invoiceHeaderId">
+    Stavke fakture #{{ invoiceHeaderId }}
+  </span>
+</div>
+
+<crud-table
+  [headers]="headers"
+  [data]="items"
+  [filterableColumns]="filter"
+  [fields]="fields"
+  [actions]="actions"
+  [externalDelete]="true"
+  [externalSave]="true"
+  [idField]="'invoiceItemId'"
+  exportName="Stavke fakture"
+  (add)="onAdd($event)"
+  (edit)="onEdit($event)"
+  (delete)="onDelete($event)"
+  (deleteMany)="onDeleteMany($event)">
+</crud-table>
