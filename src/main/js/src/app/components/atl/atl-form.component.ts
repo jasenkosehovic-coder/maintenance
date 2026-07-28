@@ -59,7 +59,7 @@ export class AtlFormComponent implements OnInit {
   atlForm!: FormGroup;
   airports: AirportOption[] = [];
   flightTypes: FlightTypeOption[] = [];
-  engines: EngineOption[] = [];
+  oilService: EngineOption[] = [];
   ataChapters: AtaChapterOption[] = [];
   components: ComponentOption[] = [];
   melReferences: MelReferenceOption[] = [];
@@ -137,7 +137,6 @@ export class AtlFormComponent implements OnInit {
       }),
       includeOilService: [false],
       oilService: this.fb.group({
-        hydraulicOilAddedQt: [{ value: 0, disabled: true }, [Validators.min(0)]],
         engineOilSelection: this.fb.group({
           engineId: [''],
           quantity: [{ value: 0, disabled: true }]
@@ -362,10 +361,6 @@ export class AtlFormComponent implements OnInit {
     this.atlForm.get('includeOilService')?.setValue(oilEnabled, { emitEvent: false });
     this.resetOilService();
     if (oilEnabled) {
-      const oilServiceGroup = this.atlForm.get('oilService') as FormGroup;
-      oilServiceGroup.patchValue({
-        hydraulicOilAddedQt: payload['oilService']?.hydraulicOilAddedQt ?? 0
-      });
       const oilEntries = Array.isArray(payload['oilService']?.engineOil) ? payload['oilService'].engineOil : [];
       const engineOilArray = this.engineOilArray;
       oilEntries.forEach((item: { engineId: string; quantity: number }) => {
@@ -466,7 +461,7 @@ export class AtlFormComponent implements OnInit {
       next: (data: AtlOptionsResponse) => {
         this.airports = data.airports;
         this.flightTypes = data.flightTypes;
-        this.engines = data.engines || [];
+        this.oilService = data.oilService || [];
         this.ataChapters = data.ataChapters || [];
         this.components = data.components || [];
         this.melReferences = data.melReferences || [];
@@ -575,7 +570,6 @@ export class AtlFormComponent implements OnInit {
       },
       includeOilService: false,
       oilService: {
-        hydraulicOilAddedQt: 0,
         engineOilSelection: {
           engineId: '',
           quantity: 0
@@ -679,7 +673,6 @@ export class AtlFormComponent implements OnInit {
       oilService: raw.includeOilService
         ? {
           enabled: true,
-          hydraulicOilAddedQt: Number(raw.oilService.hydraulicOilAddedQt) || 0,
           engineOil: raw.oilService.engineOil.map((item: { engineId: string; quantity: number }) => ({
             engineId: item.engineId,
             quantity: Number(item.quantity) || 0
@@ -687,7 +680,6 @@ export class AtlFormComponent implements OnInit {
         }
         : {
           enabled: false,
-          hydraulicOilAddedQt: 0,
           engineOil: []
         },
       defect: raw.includeDefect
@@ -831,7 +823,7 @@ export class AtlFormComponent implements OnInit {
   }
 
   getEngineName(engineId: string): string {
-    return this.engines.find(engine => engine.id === engineId)?.name || engineId;
+    return this.oilService.find(engine => engine.id === engineId)?.name || engineId;
   }
 
   get engineOilArray(): FormArray<FormGroup> {
@@ -889,7 +881,6 @@ export class AtlFormComponent implements OnInit {
   private resetOilService(): void {
     const oilServiceGroup = this.atlForm.get('oilService') as FormGroup;
     oilServiceGroup.patchValue({
-      hydraulicOilAddedQt: 0,
       engineOilSelection: {
         engineId: '',
         quantity: 0

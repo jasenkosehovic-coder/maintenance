@@ -47,7 +47,6 @@ public record AtlPayloadRequest(
 
   public record OilService(
       Boolean enabled,
-      Double hydraulicOilAddedQt,
       List<EngineOil> engineOil
   ) {
     public record EngineOil(

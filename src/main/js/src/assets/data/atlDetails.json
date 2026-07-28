@@ -33,7 +33,6 @@
     },
     "oilService": {
       "enabled": true,
-      "hydraulicOilAddedQt": 4,
       "engineOil": [
         {
           "engineId": "1",
@@ -119,7 +118,6 @@
     },
     "oilService": {
       "enabled": false,
-      "hydraulicOilAddedQt": 0,
       "engineOil": []
     },
     "defect": {
@@ -182,7 +180,6 @@
     },
     "oilService": {
       "enabled": true,
-      "hydraulicOilAddedQt": 2,
       "engineOil": [
         {
           "engineId": "1",
@@ -250,7 +247,6 @@
     },
     "oilService": {
       "enabled": false,
-      "hydraulicOilAddedQt": 0,
       "engineOil": []
     },
     "defect": {
